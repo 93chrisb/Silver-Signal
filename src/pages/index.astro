@@ -2,158 +2,219 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
-const promises = [
-  'Every lead answered in minutes, not days.',
-  'One system your team actually uses.',
-  'Senior people on every project. No juniors learning on your org.',
+const caps = [
+  {
+    n: '01', title: 'Advisory and audits', href: '/services/health-check',
+    body: 'Find out what is costing you leads and time. A Solution Architect reviews your org, data and processes and gives you a plan in priority order.',
+    tags: ['Salesforce audit', 'Roadmap', 'Licence review'],
+  },
+  {
+    n: '02', title: 'Build and implementation', href: '/services/implementation-development',
+    body: 'Speed to lead, Marketing Cloud journeys, Agentforce and integrations, built around how your team works. Fixed scope, fixed price.',
+    tags: ['Marketing Cloud', 'Data Cloud', 'Agentforce', 'Service Cloud Voice'],
+  },
+  {
+    n: '03', title: 'Run and optimise', href: '/services/managed-services',
+    body: 'Ongoing support from one senior team that already knows your org. Fixes, new features and reporting every month.',
+    tags: ['Managed services', 'Reporting', 'Admin support'],
+  },
 ];
 
-const offers = [
-  { name: 'Salesforce Audit', head: 'See exactly what is broken.', body: 'A Solution Architect reviews your org and gives you a fix list in priority order.', href: '/services/health-check' },
-  { name: 'Speed to Lead', head: 'Answer every enquiry in minutes.', body: 'Routing, auto follow-ups and reminders, built in weeks.', href: '/services/speed-to-lead' },
-  { name: 'Marketing Cloud', head: 'Send the right message at the right time.', body: 'Journeys, segments and tracking that tie back to revenue.', href: '/services/implementation-development' },
-  { name: 'Agentforce', head: 'Put AI agents to work safely.', body: 'Booking, rescheduling and qualifying, with a human in control.', href: '/services/implementation-development' },
-  { name: 'Data and Reporting', head: 'Trust your numbers again.', body: 'Clean data, real attribution and dashboards people actually open.', href: '/services/revenue-engine-build' },
-  { name: 'Ongoing Support', head: 'One senior person who knows your org.', body: 'Fixes, new features and advice when you need it.', href: '/services/managed-services' },
-];
+const worked = ['Datto', 'OPSWAT', 'Provar', 'DataMesh'];
 
 const results = [
   { v: '4 min', n: 'lead response, down from 6 hours' },
   { v: '+38%', n: 'appointments booked' },
-  { v: '$1.2M', n: 'pipeline in 12 months' },
+  { v: '$1.2M', n: 'pipeline in the first 12 months' },
 ];
 ---
 <Base
   title="Silver Signal | Boutique Salesforce Consultancy"
-  description="Capture leads, convert faster, and keep customers. Silver Signal fixes and builds Salesforce around how your team actually works."
+  description="Marketing engines that run themselves. Silver Signal designs, builds and runs Salesforce for marketing, sales and service teams."
 >
-  <section class="h-hero">
-    <div class="wrap">
-      <h1>Capture leads, convert faster, and keep customers. All in the Salesforce you already pay for.</h1>
-      <p class="h-lede">Silver Signal fixes and builds Salesforce around how your team actually works, so every lead gets followed up and every number adds up.</p>
-      <p class="h-actions">
-        <a href={site.booking} class="h-btn">Book a free audit</a>
-        <a href="#results" class="h-btn h-btn--ghost">See our work</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="h-promises">
-    <div class="wrap h-promises__grid">
-      {promises.map((p) => <p>{p}</p>)}
-    </div>
-  </section>
-
-  <section class="h-sec" id="about">
-    <div class="wrap h-narrow">
-      <h2>What is Silver Signal?</h2>
-      <p class="h-body">Silver Signal is a boutique Salesforce consultancy. We find where your setup is losing leads and wasting time, fix it, and hand it back working.</p>
-      <p class="h-strong">Marketing knows what's working. Sales follows up faster. Customers stop slipping through.</p>
-      <p class="h-label">Built Salesforce for a 2,500-user team through IPO</p>
-    </div>
-  </section>
-
-  <section class="h-dark">
-    <div class="wrap">
-      <h2>Salesforce isn't the problem. The setup is.</h2>
-      <p>Workarounds, spreadsheets and missed follow-ups cost you deals every week. We fix the build so the software does what you bought it for.</p>
-      <a href={site.booking} class="h-btn h-btn--light">Book a free audit</a>
-    </div>
-  </section>
-
-  <section class="h-sec" id="services">
-    <div class="wrap">
-      <h2>Marketing engines that run themselves.</h2>
-      <p class="h-body h-intro">Start with an audit. Fix what matters most. Keep it running as you grow.</p>
-      <div class="h-cards">
-        {offers.map((o) => (
-          <a href={o.href} class="h-card">
-            <span class="h-label">{o.name}</span>
-            <span class="h-card__head">{o.head}</span>
-            <span class="h-card__body">{o.body}</span>
-          </a>
-        ))}
+  <div class="dk">
+    <section class="dk-hero">
+      <div class="wrap dk-hero__in">
+        <div class="dk-hero__copy">
+          <span class="dk-chip">Boutique Salesforce consultancy</span>
+          <h1>Marketing engines that <span class="dk-accent">run themselves.</span></h1>
+          <p class="dk-lede">We design, build and run Salesforce for marketing, sales and service teams. Senior-led, from the first audit to the last deployment.</p>
+          <p class="dk-actions">
+            <a href={site.booking} class="dk-btn">Book an audit</a>
+            <a href="#capabilities" class="dk-btn dk-btn--line">Our capabilities</a>
+          </p>
+        </div>
+        <div class="dk-hero__art">
+          <svg viewBox="0 0 480 440" role="img" aria-label="Salesforce clouds connected around a central signal">
+            <defs><radialGradient id="dkg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2E5A8A" stop-opacity="0.55"/><stop offset="1" stop-color="#2E5A8A" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="240" cy="220" r="210" fill="url(#dkg)"/>
+            <circle cx="240" cy="220" r="115" fill="none" stroke="#3A5878" stroke-width="1"/>
+            <circle cx="240" cy="220" r="170" fill="none" stroke="#24384F" stroke-width="1" stroke-dasharray="3 6"/>
+            <g stroke="#3A5878" stroke-width="1"><line x1="240" y1="220" x2="240" y2="50"/><line x1="240" y1="220" x2="402" y2="168"/><line x1="240" y1="220" x2="340" y2="358"/><line x1="240" y1="220" x2="140" y2="358"/><line x1="240" y1="220" x2="78" y2="168"/></g>
+            <circle cx="240" cy="220" r="34" fill="#0A111C" stroke="#5B82AE" stroke-width="1.5"/><circle cx="240" cy="220" r="9" fill="#fff"/>
+            <g font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#E6EDF5" text-anchor="middle">
+              <rect x="175" y="32" width="130" height="36" rx="8" fill="#111B2A" stroke="#3A5878"/><text x="240" y="55">Marketing Cloud</text>
+              <rect x="352" y="150" width="104" height="36" rx="8" fill="#111B2A" stroke="#3A5878"/><text x="404" y="173">Data Cloud</text>
+              <rect x="285" y="340" width="112" height="36" rx="8" fill="#111B2A" stroke="#3A5878"/><text x="341" y="363">Agentforce</text>
+              <rect x="74" y="340" width="130" height="36" rx="8" fill="#111B2A" stroke="#3A5878"/><text x="139" y="363">Service Cloud</text>
+              <rect x="24" y="150" width="108" height="36" rx="8" fill="#111B2A" stroke="#3A5878"/><text x="78" y="173">Sales Cloud</text>
+            </g>
+          </svg>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="h-sec h-sec--tint" id="results">
-    <div class="wrap">
-      <h2>Real results, not promises.</h2>
-      <p class="h-body h-intro">A personal injury firm was losing enquiries to faster competitors. We rebuilt intake in Salesforce.</p>
-      <div class="h-results">
-        {results.map((r) => (
+    <section class="dk-band" id="about">
+      <div class="wrap dk-band__in">
+        <p>Silver Signal is a boutique Salesforce consultancy for the front office. We connect marketing, sales and service in one platform, so every lead is followed up and every report can be trusted.</p>
+        <a href="#capabilities" class="dk-btn dk-btn--navy">How we work</a>
+      </div>
+    </section>
+
+    <section class="dk-worked">
+      <div class="wrap dk-worked__in">
+        <div class="dk-worked__copy">
+          <h2>Where our team has run Salesforce</h2>
+          <p>In-house platform roles at software and services companies, including a 2,500-user org taken through IPO.</p>
+        </div>
+        <div class="dk-logos">
+          {worked.map((w) => <span>{w}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="dk-caps" id="capabilities">
+      <div class="wrap">
+        <h2><span class="dk-accent">Silver Signal</span> capabilities</h2>
+        <div class="dk-caps__list">
+          {caps.map((c) => (
+            <a href={c.href} class="dk-cap">
+              <span class="dk-cap__n">{c.n}</span>
+              <span class="dk-cap__body">
+                <span class="dk-cap__title">{c.title}</span>
+                <span class="dk-cap__text">{c.body}</span>
+                <span class="dk-tags">{c.tags.map((t) => <span>{t}</span>)}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="dk-band dk-work" id="results">
+      <div class="wrap">
+        <div class="dk-work__head">
           <div>
-            <p class="h-results__v">{r.v}</p>
-            <p class="h-results__n">{r.n}</p>
+            <p class="dk-kicker">Case study · Legal</p>
+            <h2>Six hours to four minutes.</h2>
+            <p class="dk-work__lede">A personal injury firm was calling new enquiries back the next morning. We rebuilt intake in Salesforce so every lead is routed and followed up in minutes.</p>
           </div>
-        ))}
+          <a href="/services/speed-to-lead" class="dk-btn dk-btn--navy">How we did it</a>
+        </div>
+        <div class="dk-stats">
+          {results.map((r) => (
+            <div><p class="dk-stats__v">{r.v}</p><p class="dk-stats__n">{r.n}</p></div>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="h-sec" id="contact">
-    <div class="wrap">
-      <h2 class="h-close">Your Salesforce should be working for you. Let's make it.</h2>
-      <p class="h-body">Free audit. A Solution Architect reviews your org and tells you what to fix first.</p>
-      <p class="h-actions">
-        <a href={site.booking} class="h-btn">Book a free audit</a>
-        <a href={site.linkedin} class="h-btn h-btn--ghost">Connect on LinkedIn</a>
-      </p>
-    </div>
-  </section>
+    <section class="dk-close" id="contact">
+      <div class="wrap dk-close__in">
+        <div>
+          <h2>Let's look at your Salesforce.</h2>
+          <p>A free audit with a Solution Architect. You get a written list of what to fix first.</p>
+        </div>
+        <a href={site.booking} class="dk-btn">Book an audit</a>
+      </div>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .h-hero, .h-sec, .h-dark, .h-promises { --navy: #1A2B40; --blue: #2E5A8A; --mist: #EEF2F7; --body: #3A4B60; }
-  h1, h2 { font-family: var(--font-body); font-weight: 600; color: var(--navy); letter-spacing: -0.02em; }
+  /* Dark header on the homepage only (this stylesheet only loads on /) */
+  :global(.hdr) { background: rgba(10,17,28,.94) !important; border-bottom-color: #1C2A3D !important; }
+  :global(.hdr__brand), :global(.hdr__brand:hover) { color: #fff !important; }
+  :global(.hdr__pill) { background: #111B2A !important; }
+  :global(.hdr__pill > a), :global(.drop__top) { color: #C9D5E3 !important; }
+  :global(.hdr__pill > a:hover), :global(.drop__top:hover), :global(.hdr__pill a[aria-current="page"]) { color: #fff !important; }
+  :global(.hdr__cta) { background: #fff !important; color: #0A111C !important; border-color: #fff !important; }
+  :global(.hdr__burger span) { background: #fff !important; }
+  @media (max-width: 980px) { :global(.drop__menu a) { color: #C9D5E3 !important; } }
 
-  .h-hero { background: var(--mist); padding-block: clamp(64px, 9vw, 112px); }
-  .h-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.1; max-width: 22ch; margin: 0 0 1.4rem; }
-  .h-lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--body); max-width: 54ch; margin: 0 0 2rem; }
-  .h-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0; }
+  .dk { --ink: #0A111C; --panel: #111B2A; --line2: #1C2A3D; --soft: #B4C2D3; --navy: #1A2B40; --blue: #2E5A8A;
+        background: var(--ink); color: #fff; }
+  .dk h1, .dk h2 { font-family: var(--font-body); font-weight: 600; color: #fff; letter-spacing: -0.02em; }
+  .dk p { max-width: none; }
+  .dk-accent { color: #7FA3CC; }
 
-  .h-btn { display: inline-block; background: var(--navy); color: #fff; border: 1.5px solid var(--navy);
-           border-radius: 8px; padding: 15px 26px; font-weight: 600; font-size: 1rem; text-decoration: none; }
-  .h-btn:hover { background: #0F1B2B; border-color: #0F1B2B; color: #fff; }
-  .h-btn--ghost { background: #fff; color: var(--navy); }
-  .h-btn--ghost:hover { background: var(--navy); color: #fff; }
-  .h-btn--light { background: #fff; color: var(--navy); border-color: #fff; }
-  .h-btn--light:hover { background: var(--mist); color: var(--navy); border-color: var(--mist); }
+  .dk-btn { display: inline-block; background: #fff; color: var(--ink); border: 1px solid #fff; border-radius: 6px;
+            padding: 15px 26px; font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; }
+  .dk-btn:hover { background: #DCE5F0; border-color: #DCE5F0; color: var(--ink); }
+  .dk-btn--line { background: transparent; color: #fff; border-color: #3A4D66; }
+  .dk-btn--line:hover { background: #111B2A; color: #fff; border-color: #5B82AE; }
+  .dk-btn--navy { background: transparent; color: var(--navy); border-color: var(--navy); }
+  .dk-btn--navy:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-  .h-promises { border-bottom: 1px solid #E1E8F1; padding-block: 48px; }
-  .h-promises__grid { display: grid; gap: 1.5rem 2.5rem; }
-  @media (min-width: 820px) { .h-promises__grid { grid-template-columns: repeat(3, 1fr); } }
-  .h-promises p { margin: 0; font-size: 1.15rem; line-height: 1.45; font-weight: 600; color: var(--navy); }
+  .dk-hero { padding-block: clamp(56px, 8vw, 104px); }
+  .dk-hero__in { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .dk-hero__in { grid-template-columns: 1.1fr 1fr; } }
+  .dk-hero__copy { display: flex; flex-direction: column; gap: 1.5rem; }
+  .dk-chip { align-self: flex-start; border: 1px solid #2A3C54; background: var(--panel); border-radius: 999px;
+             padding: 8px 16px; font-size: .9rem; color: #C9D5E3; }
+  .dk-hero h1 { font-size: clamp(2.6rem, 5.2vw, 4rem); line-height: 1.05; margin: 0; }
+  .dk-lede { font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.6; color: var(--soft); margin: 0; max-width: 34em !important; }
+  .dk-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: .4rem 0 0; }
+  .dk-hero__art svg { width: 100%; max-width: 520px; margin-inline: auto; }
 
-  .h-sec { padding-block: clamp(64px, 8vw, 96px); }
-  .h-sec--tint { background: var(--mist); }
-  .h-sec h2, .h-dark h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.15; margin: 0 0 1rem; }
-  .h-narrow > * { max-width: 720px; }
-  .h-body { font-size: 1.12rem; line-height: 1.7; color: var(--body); }
-  .h-intro { margin-bottom: 2.6rem; }
-  .h-strong { font-size: 1.12rem; line-height: 1.7; font-weight: 600; color: var(--navy); }
-  .h-label { display: block; font-size: .78rem; letter-spacing: .12em; font-weight: 600; text-transform: uppercase; color: var(--blue); margin: 1.4rem 0 0; }
+  .dk-band { background: #EEF2F7; color: var(--navy); padding-block: clamp(56px, 7vw, 80px); }
+  .dk-band h2 { color: var(--navy); }
+  .dk-band__in { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between; }
+  .dk-band__in p { flex: 1 1 520px; max-width: 760px !important; margin: 0; font-size: clamp(1.25rem, 2vw, 1.6rem);
+                   line-height: 1.45; font-weight: 500; color: var(--navy); }
 
-  .h-dark { background: var(--navy); padding-block: clamp(64px, 8vw, 96px); }
-  .h-dark h2 { color: #fff; max-width: 24ch; }
-  .h-dark p { color: #D6E0EC; font-size: 1.15rem; line-height: 1.6; max-width: 58ch; margin: 0 0 2rem; }
+  .dk-worked { padding-block: clamp(56px, 7vw, 88px); border-bottom: 1px solid var(--line2); }
+  .dk-worked__in { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 960px) { .dk-worked__in { grid-template-columns: 1fr 2fr; } }
+  .dk-worked h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.2; margin: 0 0 .8rem; }
+  .dk-worked__copy p { color: var(--soft); font-size: 1.05rem; line-height: 1.6; margin: 0; }
+  .dk-logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; }
+  @media (min-width: 700px) { .dk-logos { grid-template-columns: repeat(4, 1fr); } }
+  .dk-logos span { height: 96px; display: flex; align-items: center; justify-content: center; background: var(--panel);
+                   border: 1px solid var(--line2); border-radius: 10px; font-size: 1.15rem; font-weight: 600;
+                   color: #C9D5E3; letter-spacing: .02em; }
 
-  .h-cards { display: grid; gap: 1.1rem; }
-  @media (min-width: 720px) { .h-cards { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .h-cards { grid-template-columns: repeat(3, 1fr); } }
-  .h-card { display: flex; flex-direction: column; gap: .55rem; border: 1px solid #E1E8F1; border-radius: 12px;
-            padding: 1.8rem; text-decoration: none; transition: border-color .15s ease; }
-  .h-card:hover { border-color: var(--blue); }
-  .h-card .h-label { margin: 0; }
-  .h-card__head { font-size: 1.3rem; line-height: 1.35; font-weight: 600; color: var(--navy); }
-  .h-card__body { font-size: 1rem; line-height: 1.6; color: var(--body); }
+  .dk-caps { padding-block: clamp(64px, 8vw, 104px); }
+  .dk-caps h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0 0 2rem; }
+  .dk-caps__list { display: grid; gap: 1.4rem; }
+  .dk-cap { display: grid; background: var(--panel); border: 1px solid var(--line2); border-radius: 16px;
+            overflow: hidden; text-decoration: none; transition: border-color .15s ease; }
+  .dk-cap:hover { border-color: #3A5878; }
+  @media (min-width: 860px) { .dk-cap { grid-template-columns: 300px 1fr; } }
+  .dk-cap__n { background: #16263A; display: flex; align-items: flex-end; padding: 1.6rem 1.8rem;
+               min-height: 140px; font-size: clamp(3.5rem, 6vw, 5.5rem); line-height: 1; font-weight: 600; color: var(--blue); }
+  .dk-cap__body { display: flex; flex-direction: column; gap: .8rem; padding: clamp(1.6rem, 3vw, 2.5rem); }
+  .dk-cap__title { font-size: clamp(1.4rem, 2.2vw, 1.85rem); font-weight: 600; color: #9DB6D3; }
+  .dk-cap__text { font-size: 1.1rem; line-height: 1.6; color: #D6E0EC; }
+  .dk-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .4rem; }
+  .dk-tags span { background: var(--ink); border: 1px solid #24384F; border-radius: 6px; padding: 8px 13px;
+                  font-size: .88rem; color: #C9D5E3; }
 
-  .h-results { display: grid; gap: 1.5rem; background: #fff; border-radius: 12px; padding: clamp(1.8rem, 4vw, 3rem); }
-  @media (min-width: 720px) { .h-results { grid-template-columns: repeat(3, 1fr); } }
-  .h-results p { margin: 0; }
-  .h-results__v { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 600; color: var(--navy); line-height: 1.1; }
-  .h-results__n { font-size: 1rem; color: var(--body); margin-top: .4rem !important; }
+  .dk-work { padding-block: clamp(64px, 8vw, 104px); }
+  .dk-work__head { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: flex-end; margin-bottom: 2.4rem; }
+  .dk-work__head > div { max-width: 700px; }
+  .dk-kicker { margin: 0 0 .8rem; font-size: .85rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+  .dk-work h2 { font-size: clamp(2rem, 3.4vw, 2.7rem); line-height: 1.15; margin: 0; }
+  .dk-work__lede { margin: 1rem 0 0; font-size: 1.12rem; line-height: 1.6; color: #3A4B60; }
+  .dk-stats { display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .dk-stats { grid-template-columns: repeat(3, 1fr); } }
+  .dk-stats > div { background: #fff; border-radius: 12px; padding: 2rem; }
+  .dk-stats p { margin: 0; }
+  .dk-stats__v { font-size: clamp(2.4rem, 4vw, 3.3rem); font-weight: 600; color: var(--navy); line-height: 1.1; }
+  .dk-stats__n { margin-top: .5rem !important; font-size: 1rem; color: #3A4B60; }
 
-  .h-close { font-size: clamp(2rem, 3.8vw, 3rem) !important; max-width: 20ch; }
+  .dk-close { padding-block: clamp(72px, 9vw, 112px); }
+  .dk-close__in { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between; }
+  .dk-close h2 { font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 1rem; }
+  .dk-close p { margin: 0; font-size: 1.15rem; line-height: 1.6; color: var(--soft); }
 </style>
