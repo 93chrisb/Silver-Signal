@@ -45,6 +45,23 @@ const industries = [
   { h: 'Professional services', p: 'Client onboarding, service requests and reporting for advisory firms.' },
 ];
 
+const certs = [
+  { f: 'agentforce-specialist', n: 'Agentforce Specialist' },
+  { f: 'sales-cloud-consultant', n: 'Sales Cloud Consultant' },
+  { f: 'service-cloud-consultant', n: 'Service Cloud Consultant' },
+  { f: 'data-cloud-consultant', n: 'Data Cloud Consultant' },
+  { f: 'marketing-cloud-email-specialist', n: 'Marketing Cloud Email Specialist' },
+  { f: 'field-service-consultant', n: 'Field Service Consultant' },
+  { f: 'platform-administrator', n: 'Platform Administrator' },
+  { f: 'platform-administrator-ii', n: 'Platform Administrator II' },
+  { f: 'platform-app-builder', n: 'Platform App Builder' },
+  { f: 'business-analyst', n: 'Business Analyst' },
+  { f: 'platform-developer-i', n: 'Platform Developer I' },
+  { f: 'javascript-developer-i', n: 'JavaScript Developer I' },
+  { f: 'sharing-visibility-architect', n: 'Sharing and Visibility Architect' },
+  { f: 'identity-access-management-architect', n: 'Identity and Access Management Architect' },
+];
+
 const why = [
   { h: 'Senior people on every project', p: 'The person who scopes your project is the person who builds it. No hand-offs to a junior team.' },
   { h: 'Fixed scope and price', p: 'You know what you are getting and what it costs before any work starts.' },
@@ -103,19 +120,15 @@ const schema = [
     </section>
 
     <!-- Credentials -->
-    <section class="hp-creds" aria-label="Credentials and experience">
-      <div class="wrap hp-creds__in">
-        <div class="hp-creds__group">
-          <p class="hp-creds__label">Salesforce expertise</p>
-          <ul class="hp-badges">
-            <li>Agentforce</li>
-            <li>Sales Cloud</li>
-            <li>Service Cloud</li>
-            <li>Service Cloud Voice</li>
-            <li>Marketing Cloud</li>
-            <li>Data Cloud</li>
-            <li>Experience Cloud</li>
-          </ul>
+    <section class="hp-creds" aria-labelledby="creds-h">
+      <div class="wrap">
+        <p class="hp-creds__label" id="creds-h">Salesforce certified team</p>
+      </div>
+      <div class="hp-marquee">
+        <div class="hp-marquee__track">
+          {[...certs, ...certs].map((c, i) => (
+            <img src={`/images/certs/${c.f}.png`} alt={i < certs.length ? `Salesforce Certified ${c.n}` : ''} aria-hidden={i < certs.length ? undefined : 'true'} width="106" height="117" loading="lazy" />
+          ))}
         </div>
       </div>
     </section>
@@ -293,13 +306,18 @@ const schema = [
   .hp-audit__note { margin: .8rem 0 0; font-size: .85rem; color: #6B7A8F; text-align: center; }
 
   /* Credentials */
-  .hp-creds { border-bottom: 1px solid #E6EBF2; padding-block: 28px; }
-  .hp-creds__in { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; align-items: center; }
-  .hp-creds__group { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
-  .hp-creds__label { margin: 0; font-size: .85rem; color: #6B7A8F; }
-  .hp-badges, .hp-names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
-  .hp-badges li { font-size: .9rem; font-weight: 600; color: var(--ss-navy); border: 1px solid #D3DCE7; border-radius: 6px; padding: 6px 12px; }
-  .hp-names li { font-size: 1.15rem; font-weight: 700; color: #8A95A5; letter-spacing: .01em; }
+  .hp-creds { border-bottom: 1px solid #E6EBF2; padding-block: 28px 32px; overflow: hidden; }
+  .hp-creds__label { margin: 0 0 18px; font-size: .85rem; font-weight: 600; color: #6B7A8F; text-align: center; }
+  .hp-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+                mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .hp-marquee__track { display: flex; gap: 28px; width: max-content; animation: hp-scroll 45s linear infinite; }
+  .hp-marquee:hover .hp-marquee__track { animation-play-state: paused; }
+  .hp-marquee__track img { height: 84px; width: auto; flex: none; }
+  @keyframes hp-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 14px)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-marquee__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; padding-inline: 20px; }
+    .hp-marquee__track img[aria-hidden="true"] { display: none; }
+  }
 
   /* Sections */
   .hp-sec { padding-block: clamp(64px, 8vw, 104px); }
