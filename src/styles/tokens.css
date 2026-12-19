@@ -51,4 +51,22 @@
   --radius-lg: 8px;
   --radius-pill: 200px;
   --radius-asym: 6px 0 0 0;
+
+  /* --- Homepage dark palette (Silver Signal navy) ----------------------- */
+  --ss-ink:        #0A111C;   /* page ground                               */
+  --ss-panel:      #111B2A;   /* raised panels                             */
+  --ss-panel-2:    #16263A;
+  --ss-line:       #1C2A3D;
+  --ss-line-2:     #2A3C54;
+  --ss-line-3:     #3A5878;
+  --ss-soft:       #B4C2D3;   /* body text on dark                         */
+  --ss-softer:     #C9D5E3;
+  --ss-mist:       #EEF2F7;   /* light band                                */
+  --ss-mist-2:     #DCE5F0;
+  --ss-navy:       #1A2B40;   /* text on light                             */
+  --ss-navy-2:     #0F1B2B;
+  --ss-body:       #3A4B60;
+  --ss-blue:       #2E5A8A;
+  --ss-blue-2:     #5B82AE;
+  --ss-blue-3:     #9DB6D3;
 }
