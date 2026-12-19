@@ -1,193 +1,248 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { site } from '../data/site';
 
-const queue = [
-  { name: 'Jordan Patel', src: 'Web form', time: '9:02', active: true },
-  { name: 'Amira Hassan', src: 'Google Ads', time: '8:51' },
-  { name: 'Tom Reilly', src: 'Phone', time: '8:47' },
-  { name: 'Grace Lin', src: 'Facebook', time: '8:30' },
+const posts = (await getCollection('blog'))
+  .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf())
+  .slice(0, 3);
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const heroStats = [
+  { v: '8 years', n: 'running Salesforce in-house' },
+  { v: '2,500', n: 'users on an org taken through IPO' },
+  { v: '4 min', n: 'lead response for a law firm client' },
 ];
 
-const timeline = [
-  { t: '9:02', e: 'Enquiry received from web form' },
-  { t: '9:02', e: 'Qualified: motor vehicle, NSW' },
-  { t: '9:02', e: 'Routed to Sarah K. (available)' },
-  { t: '9:06', e: 'Call connected, 3 min 12 s' },
-  { t: '9:10', e: 'Consultation booked for Tuesday' },
+const auditItems = [
+  'A review of your org, data and automation',
+  'Where leads, time and licences are being lost',
+  'A written fix list in priority order',
+  'A 45-minute walkthrough with a Solution Architect',
 ];
 
-const flowFeatures = [
-  { h: 'Lead routing', p: 'New enquiries go to whoever is free, by case type, location or workload.' },
-  { h: 'Automatic follow-ups', p: 'No answer? A text goes out and a retry task is created, without anyone remembering to do it.' },
-  { h: 'Attribution', p: 'Every lead keeps its source, from the ad click to the signed client.' },
-  { h: 'Reporting', p: 'Dashboards that show response times and conversion by channel and by person.' },
+const services = [
+  { h: 'Salesforce audit', p: 'A senior review of your org, data and processes, with a written plan in priority order.', href: '/services/health-check' },
+  { h: 'Implementation', p: 'New Salesforce builds and rebuilds for Sales and Service Cloud, scoped and priced before work starts.', href: '/services/implementation-development' },
+  { h: 'Marketing Cloud', p: 'Journeys, segments and tracking set up so every campaign can be tied back to revenue.', href: '/services/implementation-development' },
+  { h: 'Agentforce and AI', p: 'AI agents for booking, qualifying and service requests, with a person approving what matters.', href: '/services/implementation-development' },
+  { h: 'Data and reporting', p: 'Duplicates merged, fields cleaned up, and dashboards your leadership team trusts.', href: '/services/revenue-engine-build' },
+  { h: 'Managed support', p: 'Monthly support for fixes, changes and new features from people who already know your org.', href: '/services/managed-services' },
 ];
 
-const agentPoints = [
-  { h: 'Books and reschedules', p: 'The agent reads the calendar and confirms a time with the client by text or chat.', on: true },
-  { h: 'Qualifies new enquiries', p: 'It asks the questions your intake team asks and writes the answers to the record.' },
-  { h: 'Hands over to a person', p: 'Anything outside its rules goes to your team with the full conversation attached.' },
+const steps = [
+  { h: 'Audit', p: 'We review your org and agree what success looks like.' },
+  { h: 'Scope', p: 'A fixed scope, timeline and price, signed off before any build.' },
+  { h: 'Build', p: 'Work in short sprints in a sandbox, with a demo at the end of each one.' },
+  { h: 'Go-live', p: 'Deployment, user training and documentation for your team.' },
+  { h: 'Support', p: 'Ongoing changes and improvements, or a clean hand-back to your admin.' },
 ];
 
-const stats = [
-  { v: '4 min', n: 'Lead response, down from 6 hours' },
-  { v: '+38%', n: 'Appointments booked' },
-  { v: '$1.2M', n: 'Pipeline in the first 12 months' },
-  { v: '2,500', n: 'Users on an org taken through IPO' },
+const industries = [
+  { h: 'Legal', p: 'Intake, speed to lead, case pipelines and marketing attribution for law firms.' },
+  { h: 'Technology and SaaS', p: 'Sales Cloud, quote-to-cash and integrations for software companies.' },
+  { h: 'Professional services', p: 'Client onboarding, service requests and reporting for advisory firms.' },
 ];
 
-const tools = ['Sales Cloud', 'Service Cloud', 'Marketing Cloud', 'Data Cloud', 'Agentforce', 'Service Cloud Voice',
-  'Experience Cloud', 'HubSpot', 'Outreach', 'Conga', 'PandaDoc', 'NetSuite', 'DocuSign', 'Delacon',
-  'Google Ads', 'Google Analytics', 'Vonage', 'Microsoft Entra'];
+const worked = ['Datto', 'OPSWAT', 'Provar', 'DataMesh'];
+
+const faqs = [
+  { q: 'What does Silver Signal do?', a: 'We design, build and support Salesforce for marketing, sales and service teams. That covers audits, new implementations, Marketing Cloud, Agentforce, data clean-up and ongoing support.' },
+  { q: 'Who does the work?', a: 'Every project is led by a senior Salesforce architect. You talk to the person doing the work, from the first call to go-live.' },
+  { q: 'How do engagements start?', a: 'With a free Salesforce audit. We review your org, send a written fix list and walk you through it. If you want help with the fixes, we scope them as a fixed-price project.' },
+  { q: 'How is pricing set?', a: 'Projects are fixed scope and fixed price, agreed before work starts. Ongoing support is a monthly plan sized to how much change you need.' },
+  { q: 'Which Salesforce products do you work with?', a: 'Sales Cloud, Service Cloud, Service Cloud Voice, Marketing Cloud, Data Cloud, Experience Cloud and Agentforce, plus integrations with tools like HubSpot, DocuSign, NetSuite and Google Ads.' },
+  { q: 'Can you work with our existing admin or partner?', a: 'Yes. We often work alongside an in-house admin. We document everything we build so your team can own it afterwards.' },
+];
+
+const schema = [
+  {
+    '@type': 'FAQPage',
+    '@id': `${site.url}/#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
 ---
 <Base
   title="Silver Signal | Boutique Salesforce Consultancy"
-  description="Silver Signal builds and runs Salesforce for marketing, sales and service teams. Lead routing, follow-ups, Marketing Cloud and Agentforce, led by a senior Salesforce architect."
+  description="Boutique Salesforce consultancy for marketing, sales and service teams. Audits, implementation, Marketing Cloud, Agentforce and managed support, led by a senior architect."
+  schema={schema}
 >
-  <div class="fb">
+  <div class="hp">
     <!-- Hero -->
-    <section class="fb-hero">
-      <div class="wrap">
-        <h1>Marketing engines<br /><span class="fb-grey">that run themselves.</span></h1>
-        <p class="fb-lede">We build and run Salesforce for marketing, sales and service teams. You work directly with a senior Salesforce architect on every project.</p>
-        <p class="fb-actions">
-          <a href={site.booking} class="fb-btn">Book a free audit</a>
-          <a href="#work" class="fb-btn fb-btn--soft">See what we build</a>
-        </p>
-
-        <div class="fb-frame">
-          <div class="fb-app" role="img" aria-label="Illustration of a Salesforce lead record: a new enquiry routed and called within four minutes">
-            <div class="fb-app__side">
-              <p class="fb-app__label">New leads</p>
-              {queue.map((q) => (
-                <div class:list={['fb-q', { 'fb-q--on': q.active }]}>
-                  <span class="fb-q__name">{q.name}</span>
-                  <span class="fb-q__meta">{q.src} · {q.time}</span>
-                </div>
-              ))}
-            </div>
-            <div class="fb-app__main">
-              <div class="fb-rec__head">
-                <div>
-                  <p class="fb-rec__name">Jordan Patel</p>
-                  <p class="fb-rec__sub">Motor vehicle claim · Sydney, NSW</p>
-                </div>
-                <span class="fb-pill">Contacted in 4 min</span>
-              </div>
-              <div class="fb-rec__grid">
-                <div><span>Owner</span><b>Sarah K.</b></div>
-                <div><span>Source</span><b>Web form</b></div>
-                <div><span>Campaign</span><b>Search, brand</b></div>
-                <div><span>Stage</span><b>Consult booked</b></div>
-              </div>
-              <p class="fb-app__label">Activity</p>
-              <ol class="fb-tl">
-                {timeline.map((t) => <li><span>{t.t}</span>{t.e}</li>)}
-              </ol>
-            </div>
-          </div>
+    <section class="hp-hero">
+      <div class="wrap hp-hero__in">
+        <div class="hp-hero__copy">
+          <p class="hp-over">Boutique Salesforce consultancy</p>
+          <h1>Marketing engines that run themselves.</h1>
+          <p class="hp-lede">We design, build and support Salesforce for marketing, sales and service teams. Every project is led by a senior Salesforce architect.</p>
+          <p class="hp-actions">
+            <a href={site.booking} class="hp-btn">Book a free audit</a>
+            <a href="#services" class="hp-btn hp-btn--line">Our services</a>
+          </p>
+          <dl class="hp-hstats">
+            {heroStats.map((s) => <div><dt>{s.v}</dt><dd>{s.n}</dd></div>)}
+          </dl>
         </div>
-        <p class="fb-caption">Illustration of a typical intake build. Names and data are made up.</p>
+        <aside class="hp-audit" aria-labelledby="audit-h">
+          <p class="hp-audit__tag">Free</p>
+          <h2 id="audit-h">Salesforce audit</h2>
+          <p class="hp-audit__sub">What you get:</p>
+          <ul>
+            {auditItems.map((i) => <li>{i}</li>)}
+          </ul>
+          <a href={site.booking} class="hp-btn hp-btn--full">Book your audit</a>
+          <p class="hp-audit__note">No cost and no obligation.</p>
+        </aside>
       </div>
     </section>
 
-    <!-- Workflow -->
-    <section class="fb-sec" id="work">
+    <!-- Credentials -->
+    <section class="hp-creds" aria-label="Credentials and experience">
+      <div class="wrap hp-creds__in">
+        <div class="hp-creds__group">
+          <p class="hp-creds__label">Salesforce certified</p>
+          <ul class="hp-badges">
+            <li>Platform Administrator</li>
+            <li>Platform Foundations</li>
+          </ul>
+        </div>
+        <div class="hp-creds__group">
+          <p class="hp-creds__label">Where our team has run Salesforce</p>
+          <ul class="hp-names">{worked.map((w) => <li>{w}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="hp-sec" id="services">
       <div class="wrap">
-        <div class="fb-head">
-          <div>
-            <p class="fb-eyebrow">Speed to lead</p>
-            <h2>Every enquiry answered<br /><span class="fb-grey">before it goes cold</span></h2>
-          </div>
-          <a href="/services/speed-to-lead" class="fb-more">How it works →</a>
+        <div class="hp-head">
+          <h2>What we do</h2>
+          <p>Six ways to work with us, from a one-off audit to ongoing support.</p>
         </div>
-
-        <div class="fb-frame fb-frame--flow">
-          <div class="fb-flow" role="img" aria-label="Diagram: a new enquiry is qualified, routed to an available person, and followed up automatically if nobody answers">
-            <div class="fb-node"><b>New enquiry</b><span>Web, phone, ads, chat</span></div>
-            <i class="fb-line"></i>
-            <div class="fb-node"><b>Qualified</b><span>Case type, location, urgency</span></div>
-            <i class="fb-line"></i>
-            <div class="fb-node fb-node--key"><b>Routed to who's free</b><span>Call task created · 0:00</span></div>
-            <div class="fb-split">
-              <div class="fb-branch"><em>Answered</em><div class="fb-node"><b>Consult booked</b><span>Confirmation text sent</span></div></div>
-              <div class="fb-branch"><em>No answer in 5 min</em><div class="fb-node"><b>Follow-up</b><span>Text + retry task</span></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fb-cols">
-          {flowFeatures.map((f) => (
-            <div><h3>{f.h}</h3><p>{f.p}</p></div>
+        <div class="hp-grid3">
+          {services.map((s) => (
+            <a href={s.href} class="hp-card">
+              <h3>{s.h}</h3>
+              <p>{s.p}</p>
+              <span class="hp-card__more">Learn more <span aria-hidden="true">→</span></span>
+            </a>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Agentforce -->
-    <section class="fb-sec">
-      <div class="wrap">
-        <div class="fb-head">
+    <!-- Case study -->
+    <section class="hp-sec hp-sec--navy" id="results">
+      <div class="wrap hp-case">
+        <div class="hp-case__copy">
+          <p class="hp-over hp-over--light">Case study · Legal</p>
+          <h2>Six hours to four minutes</h2>
+          <p>A personal injury firm spending heavily on paid search was calling new enquiries back the next morning. By then, many had signed with another firm.</p>
+          <p>We rebuilt intake in Salesforce. Web forms, calls and ad leads now land in one queue, are qualified on arrival, routed to whoever is free, and followed up automatically if nobody answers.</p>
+          <a href="/services/speed-to-lead" class="hp-btn hp-btn--white">Read the case study</a>
+        </div>
+        <dl class="hp-case__stats">
+          <div><dt>4 min</dt><dd>Lead response, down from 6 hours</dd></div>
+          <div><dt>+38%</dt><dd>Appointments booked</dd></div>
+          <div><dt>$1.2M</dt><dd>Pipeline in the first 12 months</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Who you'll work with -->
+    <section class="hp-sec" id="about">
+      <div class="wrap hp-team">
+        <div class="hp-head hp-head--left">
+          <h2>Who you'll work with</h2>
+          <p>Boutique means you work with senior people, not a rotating bench of juniors.</p>
+        </div>
+        <div class="hp-person">
+          <div class="hp-person__avatar" aria-hidden="true">SS</div>
           <div>
-            <p class="fb-eyebrow">Agentforce</p>
-            <h2>AI agents that do the admin<br /><span class="fb-grey">with a person in charge</span></h2>
+            <p class="hp-person__name">Your Solution Architect</p>
+            <p class="hp-person__role">Founder, Silver Signal</p>
+            <p class="hp-person__bio">Eight years running Salesforce in-house across Sales, Service, Marketing and Data Cloud. Took Datto's 2,500-user org through its IPO, and has led platform, quote-to-cash and AI work at software and services companies since.</p>
+            <a href={site.booking} class="hp-link">Book 30 minutes with the founder <span aria-hidden="true">→</span></a>
           </div>
-          <a href="/services/implementation-development" class="fb-more">Talk to us about Agentforce →</a>
-        </div>
-
-        <div class="fb-split2">
-          <div class="fb-frame fb-frame--chat">
-            <div class="fb-chat" role="img" aria-label="Illustration of an AI agent rescheduling an appointment by text">
-              <p class="fb-chat__top">Appointment assistant</p>
-              <p class="fb-msg fb-msg--them">Hi, I can't make Tuesday at 10. Is there anything later in the week?</p>
-              <p class="fb-msg fb-msg--us">No problem. I can do Thursday at 2:00pm or Friday at 9:30am with the same lawyer. Which suits you?</p>
-              <p class="fb-msg fb-msg--them">Thursday at 2 works.</p>
-              <p class="fb-msg fb-msg--us">Done. You're booked for Thursday at 2:00pm. I've sent the details by text.</p>
-              <p class="fb-chat__log">✓ Event moved · Reminder scheduled · Record updated</p>
-            </div>
-          </div>
-          <ul class="fb-points">
-            {agentPoints.map((a) => (
-              <li class:list={{ 'fb-points--on': a.on }}><b>{a.h}</b><span>{a.p}</span></li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Numbers -->
-    <section class="fb-sec fb-sec--line">
+    <!-- Process -->
+    <section class="hp-sec hp-sec--mist">
       <div class="wrap">
-        <h2>Results you can measure<br /><span class="fb-grey">in minutes and pipeline</span></h2>
-        <div class="fb-stats">
-          {stats.map((s) => <div><p class="fb-stats__v">{s.v}</p><p class="fb-stats__n">{s.n}</p></div>)}
+        <div class="hp-head">
+          <h2>How a project runs</h2>
+          <p>The same five steps on every engagement, so you always know what happens next.</p>
         </div>
-        <p class="fb-note">Figures from a personal injury firm's intake rebuild, and from running Salesforce in-house at Datto. <a href="/services/speed-to-lead">Read how it was done</a>.</p>
+        <ol class="hp-steps">
+          {steps.map((s, i) => (
+            <li><span class="hp-steps__n">{i + 1}</span><h3>{s.h}</h3><p>{s.p}</p></li>
+          ))}
+        </ol>
       </div>
     </section>
 
-    <!-- Tools -->
-    <section class="fb-sec fb-tools">
+    <!-- Industries -->
+    <section class="hp-sec">
       <div class="wrap">
-        <h2 class="fb-center">Built on the tools you already use</h2>
-        <p class="fb-center fb-sub">Salesforce at the centre, connected to the systems your team works in every day.</p>
-        <div class="fb-chips">
-          {tools.map((t) => <span>{t}</span>)}
+        <div class="hp-head">
+          <h2>Industries</h2>
+          <p>Salesforce works best when it is set up for the way your industry runs.</p>
+        </div>
+        <div class="hp-grid3">
+          {industries.map((d) => <div class="hp-card hp-card--plain"><h3>{d.h}</h3><p>{d.p}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights -->
+    <section class="hp-sec hp-sec--line">
+      <div class="wrap">
+        <div class="hp-head hp-head--row">
+          <h2>Insights</h2>
+          <a href="/blog" class="hp-link">All articles <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hp-grid3">
+          {posts.map((p) => (
+            <a href={`/blog/${p.id}/`} class="hp-post">
+              <p class="hp-post__date">{fmt(p.data.date)}</p>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="hp-sec hp-sec--mist" id="faq">
+      <div class="wrap hp-faq">
+        <h2>Questions</h2>
+        <div>
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
 
     <!-- Close -->
-    <section class="fb-close" id="contact">
-      <div class="wrap fb-close__in">
+    <section class="hp-close" id="contact">
+      <div class="wrap hp-close__in">
         <div>
-          <h2>Let's look at your Salesforce.</h2>
-          <p>Book a free audit. A Solution Architect goes through your org with you and sends a written list of what to fix first.</p>
+          <h2>Talk it through with a senior consultant</h2>
+          <p>Book a free audit or a 30-minute call. Or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
         </div>
-        <p class="fb-actions">
-          <a href={site.booking} class="fb-btn">Book a free audit</a>
-          <a href="/contact" class="fb-btn fb-btn--soft">Contact us</a>
+        <p class="hp-actions">
+          <a href={site.booking} class="hp-btn hp-btn--white">Book a free audit</a>
+          <a href="/contact" class="hp-btn hp-btn--ghostlight">Contact us</a>
         </p>
       </div>
     </section>
@@ -195,119 +250,132 @@ const tools = ['Sales Cloud', 'Service Cloud', 'Marketing Cloud', 'Data Cloud', 
 </Base>
 
 <style>
-  .fb { background: #fff; color: var(--ss-navy); }
-  .fb h1, .fb h2, .fb h3 { font-family: var(--font-body); color: var(--ss-navy); font-weight: 500; letter-spacing: -0.025em; }
-  .fb p { max-width: none; }
-  .fb-grey { color: #8A95A5; }
-  .fb-center { text-align: center; margin-inline: auto; }
+  .hp { color: var(--ss-navy); background: #fff; }
+  .hp h1, .hp h2, .hp h3 { font-family: var(--font-body); color: var(--ss-navy); letter-spacing: -0.02em; }
+  .hp p { max-width: none; }
+  .hp-over { font-size: .9rem; font-weight: 600; color: var(--ss-blue); margin: 0 0 1rem; }
+  .hp-over--light { color: var(--ss-blue-3); }
 
-  .fb-btn { display: inline-block; background: var(--ss-navy); color: #fff; border-radius: 999px; padding: 11px 20px;
-            font-size: .95rem; font-weight: 500; text-decoration: none; border: 1px solid var(--ss-navy); }
-  .fb-btn:hover { background: var(--ss-navy-2); color: #fff; }
-  .fb-btn--soft { background: #F1F4F8; color: var(--ss-navy); border-color: #F1F4F8; }
-  .fb-btn--soft:hover { background: var(--ss-mist-2); color: var(--ss-navy); }
-  .fb-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+  .hp-btn { display: inline-block; background: var(--ss-navy); color: #fff; border: 1.5px solid var(--ss-navy); border-radius: 6px;
+            padding: 13px 22px; font-weight: 600; font-size: .98rem; text-decoration: none; text-align: center; }
+  .hp-btn:hover { background: var(--ss-navy-2); border-color: var(--ss-navy-2); color: #fff; }
+  .hp-btn--line { background: #fff; color: var(--ss-navy); }
+  .hp-btn--line:hover { background: var(--ss-mist); color: var(--ss-navy); }
+  .hp-btn--white { background: #fff; color: var(--ss-navy); border-color: #fff; }
+  .hp-btn--white:hover { background: var(--ss-mist-2); border-color: var(--ss-mist-2); color: var(--ss-navy); }
+  .hp-btn--ghostlight { background: transparent; color: #fff; border-color: var(--ss-blue-2); }
+  .hp-btn--ghostlight:hover { background: var(--ss-panel); color: #fff; }
+  .hp-btn--full { display: block; width: 100%; }
+  .hp-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0; }
+  .hp-link { font-weight: 600; color: var(--ss-blue); text-decoration: none; }
+  .hp-link:hover { color: var(--ss-navy); text-decoration: underline; }
 
   /* Hero */
-  .fb-hero { padding-block: clamp(56px, 8vw, 96px) clamp(48px, 6vw, 80px); }
-  .fb-hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); line-height: 1.04; margin: 0 0 1.3rem; }
-  .fb-lede { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.6; color: var(--ss-body); max-width: 36em !important; margin: 0 0 1.8rem; }
+  .hp-hero { background: var(--ss-mist); padding-block: clamp(56px, 7vw, 96px); }
+  .hp-hero__in { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 980px) { .hp-hero__in { grid-template-columns: 1.35fr 1fr; gap: 4rem; } }
+  .hp-hero h1 { font-size: clamp(2.4rem, 4.8vw, 3.7rem); line-height: 1.06; font-weight: 700; margin: 0 0 1.2rem; max-width: 15ch; }
+  .hp-lede { font-size: clamp(1.08rem, 1.4vw, 1.22rem); line-height: 1.6; color: var(--ss-body); margin: 0 0 1.8rem; max-width: 34em !important; }
+  .hp-hstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 2.6rem 0 0; padding-top: 1.8rem; border-top: 1px solid #D3DCE7; }
+  .hp-hstats dt { font-size: clamp(1.4rem, 2.2vw, 1.8rem); font-weight: 700; color: var(--ss-navy); }
+  .hp-hstats dd { margin: .2rem 0 0; font-size: .88rem; line-height: 1.4; color: var(--ss-body); }
 
-  .fb-frame { margin-top: clamp(40px, 5vw, 64px); border-radius: 18px; padding: clamp(14px, 3vw, 44px);
-              background: linear-gradient(135deg, var(--ss-blue) 0%, #4F7FB8 55%, #DCE5F0 100%); }
-  .fb-app { display: grid; background: #fff; border-radius: 12px; overflow: hidden;
-            box-shadow: 0 20px 50px rgba(15, 27, 43, .25); font-size: .9rem; }
-  @media (min-width: 820px) { .fb-app { grid-template-columns: 240px 1fr; } }
-  .fb-app__side { background: #F6F8FB; border-right: 1px solid #E6EBF2; padding: 18px 12px; display: none; }
-  @media (min-width: 820px) { .fb-app__side { display: block; } }
-  .fb-app__label { font-size: .75rem; font-weight: 600; color: #6B7A8F; margin: 0 6px 10px; }
-  .fb-q { display: flex; flex-direction: column; padding: 10px; border-radius: 8px; margin-bottom: 4px; }
-  .fb-q--on { background: #fff; box-shadow: 0 1px 3px rgba(15, 27, 43, .08); }
-  .fb-q__name { font-weight: 600; color: var(--ss-navy); }
-  .fb-q__meta { font-size: .78rem; color: #6B7A8F; }
-  .fb-app__main { padding: clamp(18px, 3vw, 28px); }
-  .fb-rec__head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
-  .fb-rec__name { font-size: 1.25rem; font-weight: 600; margin: 0; color: var(--ss-navy); }
-  .fb-rec__sub { margin: 2px 0 0; color: #6B7A8F; font-size: .88rem; }
-  .fb-pill { background: #E5F4EC; color: #1F6B45; font-weight: 600; font-size: .8rem; padding: 6px 10px; border-radius: 999px; }
-  .fb-rec__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: #E6EBF2; border: 1px solid #E6EBF2;
-                  border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
-  @media (min-width: 640px) { .fb-rec__grid { grid-template-columns: repeat(4, 1fr); } }
-  .fb-rec__grid div { background: #fff; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
-  .fb-rec__grid span { font-size: .74rem; color: #6B7A8F; }
-  .fb-rec__grid b { font-weight: 600; color: var(--ss-navy); font-size: .88rem; }
-  .fb-tl { list-style: none; margin: 0; padding: 0 0 0 6px; }
-  .fb-tl li { position: relative; padding: 0 0 12px 22px; color: var(--ss-body); }
-  .fb-tl li::before { content: ""; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--ss-blue-2); }
-  .fb-tl li::after { content: ""; position: absolute; left: 3.5px; top: 16px; bottom: 0; width: 1px; background: #DCE3EC; }
-  .fb-tl li:last-child::after { display: none; }
-  .fb-tl span { display: inline-block; width: 44px; color: #6B7A8F; font-variant-numeric: tabular-nums; }
-  .fb-caption { margin: 12px 0 0; font-size: .8rem; color: #8A95A5; }
+  .hp-audit { background: #fff; border: 1px solid #DCE3EC; border-radius: 12px; padding: clamp(24px, 3vw, 34px);
+              box-shadow: 0 12px 32px rgba(26, 43, 64, .08); }
+  .hp-audit__tag { display: inline-block; margin: 0 0 .6rem; font-size: .8rem; font-weight: 700; color: #1F6B45;
+                   background: #E5F4EC; border-radius: 4px; padding: 3px 8px; }
+  .hp-audit h2 { font-size: 1.6rem; font-weight: 700; margin: 0 0 .9rem; }
+  .hp-audit__sub { margin: 0 0 .6rem; font-weight: 600; color: var(--ss-body); }
+  .hp-audit ul { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: .65rem; }
+  .hp-audit li { position: relative; padding-left: 28px; line-height: 1.45; color: var(--ss-navy); }
+  .hp-audit li::before { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border-radius: 50%;
+                         background: var(--ss-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .hp-audit__note { margin: .8rem 0 0; font-size: .85rem; color: #6B7A8F; text-align: center; }
+
+  /* Credentials */
+  .hp-creds { border-bottom: 1px solid #E6EBF2; padding-block: 28px; }
+  .hp-creds__in { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; align-items: center; }
+  .hp-creds__group { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+  .hp-creds__label { margin: 0; font-size: .85rem; color: #6B7A8F; }
+  .hp-badges, .hp-names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+  .hp-badges li { font-size: .9rem; font-weight: 600; color: var(--ss-navy); border: 1px solid #D3DCE7; border-radius: 6px; padding: 6px 12px; }
+  .hp-names li { font-size: 1.15rem; font-weight: 700; color: #8A95A5; letter-spacing: .01em; }
 
   /* Sections */
-  .fb-sec { padding-block: clamp(64px, 8vw, 112px); }
-  .fb-sec--line { border-top: 1px solid #E6EBF2; border-bottom: 1px solid #E6EBF2; }
-  .fb-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: flex-end; }
-  .fb-eyebrow { display: flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 500; color: #6B7A8F; margin: 0 0 .9rem; }
-  .fb-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--ss-blue); }
-  .fb h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.1; margin: 0; }
-  .fb-more { font-size: .92rem; font-weight: 500; color: var(--ss-navy); text-decoration: none; padding-bottom: 6px; }
-  .fb-more:hover { color: var(--ss-blue); }
+  .hp-sec { padding-block: clamp(64px, 8vw, 104px); }
+  .hp-sec--mist { background: var(--ss-mist); }
+  .hp-sec--line { border-top: 1px solid #E6EBF2; }
+  .hp-sec--navy { background: var(--ss-navy); }
+  .hp-head { text-align: center; max-width: 720px; margin: 0 auto clamp(32px, 4vw, 52px); }
+  .hp-head--left { text-align: left; margin-inline: 0; }
+  .hp-head--row { display: flex; justify-content: space-between; align-items: baseline; max-width: none; text-align: left; }
+  .hp-head h2, .hp-sec h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.15; font-weight: 700; margin: 0; }
+  .hp-head p { margin: .8rem 0 0; font-size: 1.08rem; line-height: 1.6; color: var(--ss-body); }
 
-  /* Flow */
-  .fb-frame--flow { padding: clamp(20px, 4vw, 56px); }
-  .fb-flow { background: #F6F8FB; border-radius: 12px; padding: clamp(20px, 4vw, 40px); display: flex; flex-direction: column; align-items: center; }
-  .fb-node { background: #fff; border: 1px solid #DCE3EC; border-radius: 10px; padding: 12px 18px; min-width: 220px; text-align: center;
-             box-shadow: 0 1px 2px rgba(15, 27, 43, .05); }
-  .fb-node b { display: block; font-weight: 600; color: var(--ss-navy); }
-  .fb-node span { font-size: .82rem; color: #6B7A8F; }
-  .fb-node--key { border-color: var(--ss-blue-2); box-shadow: 0 0 0 3px rgba(91, 130, 174, .15); }
-  .fb-line { display: block; width: 1px; height: 26px; background: #B8C4D3; }
-  .fb-split { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 40px; margin-top: 26px; position: relative; }
-  .fb-branch { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .fb-branch em { font-style: normal; font-size: .78rem; color: #6B7A8F; background: #fff; border: 1px solid #E6EBF2; border-radius: 999px; padding: 3px 10px; }
-  .fb-cols { display: grid; gap: 1.6rem; margin-top: 2.4rem; }
-  @media (min-width: 720px) { .fb-cols { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .fb-cols { grid-template-columns: repeat(4, 1fr); } }
-  .fb-cols h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; margin: 0 0 .4rem; }
-  .fb-cols p { font-size: .94rem; line-height: 1.55; color: #6B7A8F; margin: 0; }
+  .hp-grid3 { display: grid; gap: 1.1rem; }
+  @media (min-width: 720px) { .hp-grid3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .hp-grid3 { grid-template-columns: repeat(3, 1fr); } }
+  .hp-card { display: flex; flex-direction: column; gap: .6rem; background: #fff; border: 1px solid #DCE3EC; border-radius: 10px;
+             padding: 28px; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
+  a.hp-card:hover { border-color: var(--ss-blue-2); box-shadow: 0 8px 24px rgba(26, 43, 64, .08); }
+  .hp-card h3 { font-size: 1.2rem; font-weight: 700; margin: 0; }
+  .hp-card p { margin: 0; color: var(--ss-body); line-height: 1.6; flex: 1; }
+  .hp-card__more { font-weight: 600; color: var(--ss-blue); font-size: .95rem; margin-top: .4rem; }
+  .hp-card--plain { background: var(--ss-mist); border-color: transparent; }
 
-  /* Agent */
-  .fb-split2 { display: grid; gap: 2.4rem; align-items: center; margin-top: clamp(32px, 4vw, 56px); }
-  @media (min-width: 960px) { .fb-split2 { grid-template-columns: 1.1fr 1fr; } }
-  .fb-frame--chat { margin-top: 0; }
-  .fb-chat { background: #fff; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
-             box-shadow: 0 20px 50px rgba(15, 27, 43, .25); font-size: .92rem; }
-  .fb-chat__top { margin: 0 0 6px; font-weight: 600; text-align: center; color: var(--ss-navy); font-size: .88rem; }
-  .fb-msg { margin: 0; padding: 10px 14px; border-radius: 14px; line-height: 1.45; max-width: 85% !important; }
-  .fb-msg--them { align-self: flex-end; background: var(--ss-navy); color: #fff; border-bottom-right-radius: 4px; }
-  .fb-msg--us { align-self: flex-start; background: #F1F4F8; color: var(--ss-navy); border-bottom-left-radius: 4px; }
-  .fb-chat__log { margin: 6px 0 0; font-size: .78rem; color: #1F6B45; text-align: center; }
-  .fb-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
-  .fb-points li { position: relative; padding-left: 26px; display: flex; flex-direction: column; gap: .3rem; }
-  .fb-points li::before { content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 2px;
-                          border: 1.5px solid #B8C4D3; transform: rotate(45deg); }
-  .fb-points b { font-weight: 600; color: var(--ss-navy); }
-  .fb-points span { color: #6B7A8F; line-height: 1.55; }
-  .fb-points--on::before { background: var(--ss-blue); border-color: var(--ss-blue) !important; }
+  /* Case study */
+  .hp-case { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 980px) { .hp-case { grid-template-columns: 1.2fr 1fr; gap: 5rem; } }
+  .hp-case h2 { color: #fff; margin-bottom: 1.2rem; }
+  .hp-case__copy p { color: var(--ss-soft); font-size: 1.08rem; line-height: 1.65; margin: 0 0 1rem; }
+  .hp-case__copy .hp-btn { margin-top: 1rem; }
+  .hp-case__stats { margin: 0; display: grid; gap: 1px; background: var(--ss-line-3); border-radius: 10px; overflow: hidden; }
+  .hp-case__stats div { background: #22364F; padding: 24px 28px; }
+  .hp-case__stats dt { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; color: #fff; line-height: 1.1; }
+  .hp-case__stats dd { margin: .3rem 0 0; color: var(--ss-soft); }
 
-  /* Stats */
-  .fb-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; margin-top: 2.6rem; }
-  @media (min-width: 900px) { .fb-stats { grid-template-columns: repeat(4, 1fr); } }
-  .fb-stats > div { border-left: 1px solid #DCE3EC; padding-left: 16px; }
-  .fb-stats p { margin: 0; }
-  .fb-stats__v { font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 500; letter-spacing: -0.02em; color: var(--ss-navy); }
-  .fb-stats__n { font-size: .85rem; color: #6B7A8F; margin-top: .3rem !important; }
-  .fb-note { margin: 2.2rem 0 0; font-size: .85rem; color: #8A95A5; }
-  .fb-note a { color: var(--ss-body); }
+  /* Team */
+  .hp-team { display: grid; gap: 2.4rem; align-items: center; }
+  @media (min-width: 980px) { .hp-team { grid-template-columns: 1fr 1.4fr; gap: 4rem; } }
+  .hp-person { display: flex; flex-wrap: wrap; gap: 1.6rem; background: var(--ss-mist); border-radius: 12px; padding: clamp(24px, 3vw, 36px); }
+  .hp-person__avatar { flex: none; width: 88px; height: 88px; border-radius: 50%; background: var(--ss-navy); color: #fff;
+                       display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 700; }
+  .hp-person > div:last-child { flex: 1 1 280px; }
+  .hp-person__name { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--ss-navy); }
+  .hp-person__role { margin: .2rem 0 1rem; color: var(--ss-blue); font-weight: 600; }
+  .hp-person__bio { margin: 0 0 1.2rem; color: var(--ss-body); line-height: 1.65; }
 
-  /* Tools */
-  .fb-sub { color: #6B7A8F; font-size: 1.05rem; margin: 1rem auto 2.2rem; max-width: 34em !important; }
-  .fb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 980px; margin-inline: auto; }
-  .fb-chips span { background: #F6F8FB; border: 1px solid #E6EBF2; border-radius: 10px; padding: 10px 16px; font-size: .92rem; color: var(--ss-navy); }
+  /* Steps */
+  .hp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 720px) { .hp-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .hp-steps { grid-template-columns: repeat(5, 1fr); } }
+  .hp-steps li { background: #fff; border-radius: 10px; padding: 24px; }
+  .hp-steps__n { display: inline-flex; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ss-blue);
+                 color: var(--ss-blue); font-weight: 700; align-items: center; justify-content: center; margin-bottom: .9rem; }
+  .hp-steps h3 { font-size: 1.1rem; font-weight: 700; margin: 0 0 .4rem; }
+  .hp-steps p { margin: 0; color: var(--ss-body); line-height: 1.55; font-size: .95rem; }
+
+  /* Posts */
+  .hp-post { display: flex; flex-direction: column; gap: .5rem; text-decoration: none; padding-top: 1.2rem; border-top: 2px solid var(--ss-navy); }
+  .hp-post__date { margin: 0; font-size: .85rem; color: #6B7A8F; }
+  .hp-post h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.35; margin: 0; }
+  .hp-post p:last-child { margin: 0; color: var(--ss-body); line-height: 1.55; font-size: .95rem; }
+  .hp-post:hover h3 { color: var(--ss-blue); }
+
+  /* FAQ */
+  .hp-faq { display: grid; gap: 2rem; }
+  @media (min-width: 980px) { .hp-faq { grid-template-columns: 1fr 2fr; gap: 4rem; } }
+  .hp-faq details { border-bottom: 1px solid #D3DCE7; padding: 1.1rem 0; }
+  .hp-faq summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; color: var(--ss-navy); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .hp-faq summary::-webkit-details-marker { display: none; }
+  .hp-faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--ss-blue); }
+  .hp-faq details[open] summary::after { content: "–"; }
+  .hp-faq details p { margin: .8rem 0 0; color: var(--ss-body); line-height: 1.65; }
 
   /* Close */
-  .fb-close { border-top: 1px solid #E6EBF2; padding-block: clamp(64px, 8vw, 104px); }
-  .fb-close__in { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; }
-  .fb-close p:not(.fb-actions) { margin: 1rem 0 0; font-size: 1.05rem; line-height: 1.6; color: var(--ss-body); max-width: 34em !important; }
+  .hp-close { background: var(--ss-navy); padding-block: clamp(64px, 8vw, 96px); }
+  .hp-close__in { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; }
+  .hp-close h2 { color: #fff; font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 700; margin: 0 0 .8rem; }
+  .hp-close p:not(.hp-actions) { margin: 0; color: var(--ss-soft); font-size: 1.08rem; }
+  .hp-close a:not(.hp-btn) { color: #fff; }
 </style>
