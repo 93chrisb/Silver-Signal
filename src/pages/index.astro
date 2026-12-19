@@ -47,19 +47,20 @@ const industries = [
 
 const certs = [
   { f: 'agentforce-specialist', n: 'Agentforce Specialist' },
-  { f: 'sales-cloud-consultant', n: 'Sales Cloud Consultant' },
-  { f: 'service-cloud-consultant', n: 'Service Cloud Consultant' },
-  { f: 'data-cloud-consultant', n: 'Data Cloud Consultant' },
-  { f: 'marketing-cloud-email-specialist', n: 'Marketing Cloud Email Specialist' },
-  { f: 'field-service-consultant', n: 'Field Service Consultant' },
+  { f: 'sales-consultant', n: 'Agentforce Sales Consultant' },
+  { f: 'service-consultant', n: 'Agentforce Service Consultant' },
+  { f: 'data-360-consultant', n: 'Data 360 Consultant' },
+  { f: 'marketing-cloud-next-consultant', n: 'Marketing Cloud Next Consultant' },
+  { f: 'marketing-cloud-engagement-specialist', n: 'Marketing Cloud Engagement Specialist' },
+  { f: 'field-service-consultant', n: 'Agentforce Field Service and Operations Consultant' },
   { f: 'platform-administrator', n: 'Platform Administrator' },
   { f: 'platform-administrator-ii', n: 'Platform Administrator II' },
   { f: 'platform-app-builder', n: 'Platform App Builder' },
   { f: 'business-analyst', n: 'Business Analyst' },
-  { f: 'platform-developer-i', n: 'Platform Developer I' },
-  { f: 'javascript-developer-i', n: 'JavaScript Developer I' },
-  { f: 'sharing-visibility-architect', n: 'Sharing and Visibility Architect' },
-  { f: 'identity-access-management-architect', n: 'Identity and Access Management Architect' },
+  { f: 'platform-developer', n: 'Platform Developer' },
+  { f: 'javascript-developer', n: 'JavaScript Developer' },
+  { f: 'sharing-visibility-architect', n: 'Platform Sharing and Visibility Architect' },
+  { f: 'identity-access-management-architect', n: 'Platform Identity and Access Management Architect' },
 ];
 
 const why = [
@@ -127,7 +128,7 @@ const schema = [
       <div class="hp-marquee">
         <div class="hp-marquee__track">
           {[...certs, ...certs].map((c, i) => (
-            <img src={`/images/certs/${c.f}.png`} alt={i < certs.length ? `Salesforce Certified ${c.n}` : ''} aria-hidden={i < certs.length ? undefined : 'true'} width="240" height="240" loading="lazy" />
+            <img src={`/images/certs/${c.f}.webp`} alt={i < certs.length ? `Salesforce Certified ${c.n}` : ''} aria-hidden={i < certs.length ? undefined : 'true'} width="240" height="240" loading="lazy" />
           ))}
         </div>
       </div>
