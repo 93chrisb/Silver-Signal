@@ -1,200 +1,159 @@
 ---
 import Base from '../layouts/Base.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import CertMarquee from '../components/CertMarquee.astro';
-import Faq from '../components/Faq.astro';
-import Cta from '../components/Cta.astro';
-import { services, engagements, site } from '../data/site';
+import { site } from '../data/site';
 
-const faqs = [
-  {
-    q: 'Are you a Salesforce partner?',
-    a: 'No. Independent. No reseller margin on your licences, no pressure to expand your contract.',
-  },
-  {
-    q: 'How small is too small?',
-    a: 'Under about ten people in Salesforce, most of what we do is more machinery than you need. Say so on the call and we will point you somewhere cheaper.',
-  },
-  {
-    q: 'Do you work with our existing admin or agency?',
-    a: 'Usually, yes. An in-house admin who knows the business is the most valuable person in the room. We unblock that person rather than replace them.',
-  },
-  {
-    q: 'What happens when the engagement ends?',
-    a: 'You keep the org, the documentation and the deployment history. No managed-service contract to sign to keep it running.',
-  },
-  {
-    q: 'Which clouds do you work in?',
-    a: 'Sales, Service, Marketing and Experience Cloud, plus the integration work around them. We organise by the problem, not by the licence you bought.',
-  },
+const promises = [
+  'Every lead answered in minutes, not days.',
+  'One system your team actually uses.',
+  'Senior people on every project. No juniors learning on your org.',
 ];
 
-const schema = [
-  {
-    '@type': 'FAQPage',
-    '@id': `${site.url}/#faq`,
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  },
+const offers = [
+  { name: 'Salesforce Audit', head: 'See exactly what is broken.', body: 'A Solution Architect reviews your org and gives you a fix list in priority order.', href: '/services/health-check' },
+  { name: 'Speed to Lead', head: 'Answer every enquiry in minutes.', body: 'Routing, auto follow-ups and reminders, built in weeks.', href: '/services/speed-to-lead' },
+  { name: 'Marketing Cloud', head: 'Send the right message at the right time.', body: 'Journeys, segments and tracking that tie back to revenue.', href: '/services/implementation-development' },
+  { name: 'Agentforce', head: 'Put AI agents to work safely.', body: 'Booking, rescheduling and qualifying, with a human in control.', href: '/services/implementation-development' },
+  { name: 'Data and Reporting', head: 'Trust your numbers again.', body: 'Clean data, real attribution and dashboards people actually open.', href: '/services/revenue-engine-build' },
+  { name: 'Ongoing Support', head: 'One senior person who knows your org.', body: 'Fixes, new features and advice when you need it.', href: '/services/managed-services' },
+];
+
+const results = [
+  { v: '4 min', n: 'lead response, down from 6 hours' },
+  { v: '+38%', n: 'appointments booked' },
+  { v: '$1.2M', n: 'pipeline in 12 months' },
 ];
 ---
 <Base
-  title="Silver Signal Partners | Salesforce Consulting for Revenue Teams"
-  description="Independent Salesforce consultancy. We fix the CRM your pipeline runs on, then hand it back working."
-  schema={schema}
+  title="Silver Signal | Boutique Salesforce Consultancy"
+  description="Capture leads, convert faster, and keep customers. Silver Signal fixes and builds Salesforce around how your team actually works."
 >
-  <section class="hero">
-    <div class="wrap hero__inner">
-      <h1>Do you want to make better decisions for your business?</h1>
-      <p class="lede hero__lede">
-        We took Datto's Salesforce to IPO scale. Now we do it for smaller teams.
-      </p>
-      <p class="hero__actions">
-        <a href={site.booking} class="btn hero__cta">Book an audit</a>
-        <a href="#services" class="btn btn--ghost">How we work</a>
+  <section class="h-hero">
+    <div class="wrap">
+      <h1>Capture leads, convert faster, and keep customers. All in the Salesforce you already pay for.</h1>
+      <p class="h-lede">Silver Signal fixes and builds Salesforce around how your team actually works, so every lead gets followed up and every number adds up.</p>
+      <p class="h-actions">
+        <a href={site.booking} class="h-btn">Book a free audit</a>
+        <a href="#results" class="h-btn h-btn--ghost">See our work</a>
       </p>
     </div>
   </section>
 
-  <CertMarquee />
+  <section class="h-promises">
+    <div class="wrap h-promises__grid">
+      {promises.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
 
-  <section class="section" id="problem">
+  <section class="h-sec" id="about">
+    <div class="wrap h-narrow">
+      <h2>What is Silver Signal?</h2>
+      <p class="h-body">Silver Signal is a boutique Salesforce consultancy. We find where your setup is losing leads and wasting time, fix it, and hand it back working.</p>
+      <p class="h-strong">Marketing knows what's working. Sales follows up faster. Customers stop slipping through.</p>
+      <p class="h-label">Built Salesforce for a 2,500-user team through IPO</p>
+    </div>
+  </section>
+
+  <section class="h-dark">
     <div class="wrap">
-      <p class="eyebrow">01 — Where it breaks</p>
-      <h2>The software is fine. The build is the problem.</h2>
-      <div class="grid grid--3" style="margin-top:2.6rem;">
-        <div class="card">
-          <h3>Data your team works around</h3>
-          <p>Three fields that mean the same thing. Required fields filled with a full stop to beat validation. The real forecast lives in a spreadsheet.</p>
-        </div>
-        <div class="card">
-          <h3>Process in people's heads</h3>
-          <p>Routing that made sense with four reps. Handoffs happening in DMs. One person who knows why the automation fires on Tuesdays, and they're on leave.</p>
-        </div>
-        <div class="card">
-          <h3>A backlog with no owner</h3>
-          <p>Requests queued behind a part-time admin. Integrations failing quietly. Changes deployed straight to production.</p>
-        </div>
+      <h2>Salesforce isn't the problem. The setup is.</h2>
+      <p>Workarounds, spreadsheets and missed follow-ups cost you deals every week. We fix the build so the software does what you bought it for.</p>
+      <a href={site.booking} class="h-btn h-btn--light">Book a free audit</a>
+    </div>
+  </section>
+
+  <section class="h-sec" id="services">
+    <div class="wrap">
+      <h2>Marketing engines that run themselves.</h2>
+      <p class="h-body h-intro">Start with an audit. Fix what matters most. Keep it running as you grow.</p>
+      <div class="h-cards">
+        {offers.map((o) => (
+          <a href={o.href} class="h-card">
+            <span class="h-label">{o.name}</span>
+            <span class="h-card__head">{o.head}</span>
+            <span class="h-card__body">{o.body}</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section section--raised" id="services">
+  <section class="h-sec h-sec--tint" id="results">
     <div class="wrap">
-      <p class="eyebrow">02 — Services</p>
-      <h2>The Salesforce practice.</h2>
-      <p class="lede" style="margin-bottom:3rem;">Nine ways to bring us in, plus outcome-focused engagements when the problem already has a name.</p>
-      <div class="grid grid--3">
-        {services.map((s) => <ServiceCard service={s} />)}
-      </div>
-
-      <p class="eyebrow" style="margin-top:3.6rem;">Specific engagements</p>
-      <div class="grid grid--2">
-        {engagements.map((s) => <ServiceCard service={s} />)}
+      <h2>Real results, not promises.</h2>
+      <p class="h-body h-intro">A personal injury firm was losing enquiries to faster competitors. We rebuilt intake in Salesforce.</p>
+      <div class="h-results">
+        {results.map((r) => (
+          <div>
+            <p class="h-results__v">{r.v}</p>
+            <p class="h-results__n">{r.n}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section" id="proof">
+  <section class="h-sec" id="contact">
     <div class="wrap">
-      <p class="eyebrow">03 — Proof</p>
-      <h2><span class="grad">Six hours</span> to four minutes.</h2>
-      <div class="proof">
-        <div>
-          <p class="lede">
-            A personal injury firm running seven figures a year through paid. Leads arrived, cooled in a shared inbox, retained a competitor.
-          </p>
-          <p>
-            We rebuilt intake inside Salesforce. Qualification on arrival. Routing to a named calendar. One record from ad click to signed retainer. No new headcount.
-          </p>
-        </div>
-        <div class="stats">
-          <div class="stat"><p class="stat__k">Response</p><p class="stat__v">4 min</p><p class="stat__n">from six hours</p></div>
-          <div class="stat"><p class="stat__k">Conversion</p><p class="stat__v">+38%</p><p class="stat__n">appointments vs baseline</p></div>
-          <div class="stat"><p class="stat__k">Pipeline</p><p class="stat__v">$1.2M</p><p class="stat__n">attributed, first 12 months</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--raised" id="ai">
-    <div class="wrap">
-      <p class="eyebrow">04 — Applied AI</p>
-      <h2>Where AI earns its place.</h2>
-      <p class="lede" style="margin-bottom:2.4rem;">Boring parts, done well.</p>
-      <div class="grid grid--2">
-        <ul class="rows">
-          <li><strong>Migration mapping.</strong> Reading a legacy schema, proposing the field-by-field mapping. A human signs off every row.</li>
-          <li><strong>Apex and Flow scaffolding.</strong> First-draft classes and test coverage against your existing patterns, reviewed like any other code.</li>
-        </ul>
-        <ul class="rows">
-          <li><strong>Documentation nobody was going to write.</strong> What the automation does, why it exists, what breaks if you change it.</li>
-          <li><strong>Intake qualification.</strong> Inside products we build for you, where a model reads an inbound enquiry and routes it.</li>
-        </ul>
-      </div>
-      <p class="muted" style="margin-top:1.6rem;">
-        No model has unattended write access to your production org. Rule, not preference.
+      <h2 class="h-close">Your Salesforce should be working for you. Let's make it.</h2>
+      <p class="h-body">Free audit. A Solution Architect reviews your org and tells you what to fix first.</p>
+      <p class="h-actions">
+        <a href={site.booking} class="h-btn">Book a free audit</a>
+        <a href={site.linkedin} class="h-btn h-btn--ghost">Connect on LinkedIn</a>
       </p>
     </div>
   </section>
-
-  <section class="section" id="how">
-    <div class="wrap">
-      <p class="eyebrow">05 — How engagements run</p>
-      <h2>Diagnose, fix, hand back.</h2>
-      <ol class="steps">
-        <li>
-          <span class="steps__n">01</span>
-          <div>
-            <h3>Diagnose</h3>
-            <p>We go through the org, the metadata, the way your team actually works, then tell you what is wrong in writing. Sometimes the report says it isn't worth the fix. You get told that too.</p>
-          </div>
-        </li>
-        <li>
-          <span class="steps__n">02</span>
-          <div>
-            <h3>Fix</h3>
-            <p>Scoped work against an agreed definition of done. Built in a sandbox. Deployed on a schedule you approve.</p>
-          </div>
-        </li>
-        <li>
-          <span class="steps__n">03</span>
-          <div>
-            <h3>Hand back</h3>
-            <p>Documentation, deployment history, and a walkthrough with whoever owns it next. The engagement ends.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <Faq items={faqs} />
-  <Cta />
 </Base>
 
 <style>
-  .hero { padding-block: clamp(80px, 12vw, 160px) clamp(56px, 8vw, 96px); background: var(--bg);
-          text-align: center; }
-  .hero__inner { max-width: 900px; margin-inline: auto; }
-  .hero h1 { margin: 0 auto 1.6rem; max-width: 20ch; }
-  .hero__lede { max-width: 48ch; margin: 0 auto 2rem; font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; margin: 0; justify-content: center; }
-  .hero__cta { padding: 14px 32px; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; }
+  .h-hero, .h-sec, .h-dark, .h-promises { --navy: #1A2B40; --blue: #2E5A8A; --mist: #EEF2F7; --body: #3A4B60; }
+  h1, h2 { font-family: var(--font-body); font-weight: 600; color: var(--navy); letter-spacing: -0.02em; }
 
-  .proof { display: grid; gap: 3rem; margin-top: 2.6rem; }
-  @media (min-width: 940px) { .proof { grid-template-columns: 1.15fr 1fr; gap: 4rem; } }
+  .h-hero { background: var(--mist); padding-block: clamp(64px, 9vw, 112px); }
+  .h-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.1; max-width: 22ch; margin: 0 0 1.4rem; }
+  .h-lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--body); max-width: 54ch; margin: 0 0 2rem; }
+  .h-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0; }
 
-  .steps { list-style: none; counter-reset: s; margin: 2.4rem 0 0; padding: 0;
-           display: grid; gap: 0; }
-  .steps li { padding: 2rem 0; border-top: 1px solid var(--line-strong);
-              display: grid; gap: .3rem 2.5rem; }
-  .steps li:last-child { border-bottom: 1px solid var(--line-strong); }
-  @media (min-width: 820px) { .steps li { grid-template-columns: 90px 1fr; } }
-  .steps__n { font-family: var(--font-body); font-size: .78rem; color: var(--ink-muted);
-              padding-top: .35rem; letter-spacing: .06em; }
-  .steps h3 { margin: 0 0 .5rem; color: var(--ink); }
-  .steps p { margin: 0; }
+  .h-btn { display: inline-block; background: var(--navy); color: #fff; border: 1.5px solid var(--navy);
+           border-radius: 8px; padding: 15px 26px; font-weight: 600; font-size: 1rem; text-decoration: none; }
+  .h-btn:hover { background: #0F1B2B; border-color: #0F1B2B; color: #fff; }
+  .h-btn--ghost { background: #fff; color: var(--navy); }
+  .h-btn--ghost:hover { background: var(--navy); color: #fff; }
+  .h-btn--light { background: #fff; color: var(--navy); border-color: #fff; }
+  .h-btn--light:hover { background: var(--mist); color: var(--navy); border-color: var(--mist); }
+
+  .h-promises { border-bottom: 1px solid #E1E8F1; padding-block: 48px; }
+  .h-promises__grid { display: grid; gap: 1.5rem 2.5rem; }
+  @media (min-width: 820px) { .h-promises__grid { grid-template-columns: repeat(3, 1fr); } }
+  .h-promises p { margin: 0; font-size: 1.15rem; line-height: 1.45; font-weight: 600; color: var(--navy); }
+
+  .h-sec { padding-block: clamp(64px, 8vw, 96px); }
+  .h-sec--tint { background: var(--mist); }
+  .h-sec h2, .h-dark h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.15; margin: 0 0 1rem; }
+  .h-narrow > * { max-width: 720px; }
+  .h-body { font-size: 1.12rem; line-height: 1.7; color: var(--body); }
+  .h-intro { margin-bottom: 2.6rem; }
+  .h-strong { font-size: 1.12rem; line-height: 1.7; font-weight: 600; color: var(--navy); }
+  .h-label { display: block; font-size: .78rem; letter-spacing: .12em; font-weight: 600; text-transform: uppercase; color: var(--blue); margin: 1.4rem 0 0; }
+
+  .h-dark { background: var(--navy); padding-block: clamp(64px, 8vw, 96px); }
+  .h-dark h2 { color: #fff; max-width: 24ch; }
+  .h-dark p { color: #D6E0EC; font-size: 1.15rem; line-height: 1.6; max-width: 58ch; margin: 0 0 2rem; }
+
+  .h-cards { display: grid; gap: 1.1rem; }
+  @media (min-width: 720px) { .h-cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .h-cards { grid-template-columns: repeat(3, 1fr); } }
+  .h-card { display: flex; flex-direction: column; gap: .55rem; border: 1px solid #E1E8F1; border-radius: 12px;
+            padding: 1.8rem; text-decoration: none; transition: border-color .15s ease; }
+  .h-card:hover { border-color: var(--blue); }
+  .h-card .h-label { margin: 0; }
+  .h-card__head { font-size: 1.3rem; line-height: 1.35; font-weight: 600; color: var(--navy); }
+  .h-card__body { font-size: 1rem; line-height: 1.6; color: var(--body); }
+
+  .h-results { display: grid; gap: 1.5rem; background: #fff; border-radius: 12px; padding: clamp(1.8rem, 4vw, 3rem); }
+  @media (min-width: 720px) { .h-results { grid-template-columns: repeat(3, 1fr); } }
+  .h-results p { margin: 0; }
+  .h-results__v { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 600; color: var(--navy); line-height: 1.1; }
+  .h-results__n { font-size: 1rem; color: var(--body); margin-top: .4rem !important; }
+
+  .h-close { font-size: clamp(2rem, 3.8vw, 3rem) !important; max-width: 20ch; }
 </style>
