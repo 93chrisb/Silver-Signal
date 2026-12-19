@@ -1,6 +1,6 @@
 export const site = {
-  name: 'Silver Signal Partners',
-  legalName: 'Silver Signal Ltd',
+  name: 'Silver Signal',
+  legalName: 'Silver Signal AI Ltd',
   shortName: 'Silver Signal',
   url: 'https://silversignal.ai',
   tagline: 'Salesforce-led revenue systems.',
@@ -13,7 +13,7 @@ export const site = {
   ogImage: 'https://silversignal.ai/images/og-image.png',
   gaMeasurementId: 'G-WNGPJLDX7Y',
   address: {
-    line1: 'Silver Signal Ltd',
+    line1: 'Silver Signal AI Ltd',
     line2: 'Suite RA01, 195-197 Wood Street',
     line3: 'London E17 3NU, United Kingdom',
   },

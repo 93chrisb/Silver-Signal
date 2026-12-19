@@ -10,9 +10,9 @@ const fmt = (d: string) =>
   new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const heroStats = [
-  { v: '8 years', n: 'running Salesforce in-house' },
-  { v: '2,500', n: 'users on an org taken through IPO' },
-  { v: '4 min', n: 'lead response for a law firm client' },
+  { v: 'Fixed price', n: 'scope and cost agreed before work starts' },
+  { v: 'Senior-led', n: 'every project led by a Solution Architect' },
+  { v: '4 min', n: 'lead response achieved for a law firm client' },
 ];
 
 const auditItems = [
@@ -45,7 +45,11 @@ const industries = [
   { h: 'Professional services', p: 'Client onboarding, service requests and reporting for advisory firms.' },
 ];
 
-const worked = ['Datto', 'OPSWAT', 'Provar', 'DataMesh'];
+const why = [
+  { h: 'Senior people on every project', p: 'The person who scopes your project is the person who builds it. No hand-offs to a junior team.' },
+  { h: 'Fixed scope and price', p: 'You know what you are getting and what it costs before any work starts.' },
+  { h: 'Documented and handed back', p: 'Everything we build is documented, so your team can own it or we can keep supporting it.' },
+];
 
 const faqs = [
   { q: 'What does Silver Signal do?', a: 'We design, build and support Salesforce for marketing, sales and service teams. That covers audits, new implementations, Marketing Cloud, Agentforce, data clean-up and ongoing support.' },
@@ -108,10 +112,6 @@ const schema = [
             <li>Platform Foundations</li>
           </ul>
         </div>
-        <div class="hp-creds__group">
-          <p class="hp-creds__label">Where our team has run Salesforce</p>
-          <ul class="hp-names">{worked.map((w) => <li>{w}</li>)}</ul>
-        </div>
       </div>
     </section>
 
@@ -152,22 +152,17 @@ const schema = [
       </div>
     </section>
 
-    <!-- Who you'll work with -->
+    <!-- Why Silver Signal -->
     <section class="hp-sec" id="about">
-      <div class="wrap hp-team">
-        <div class="hp-head hp-head--left">
-          <h2>Who you'll work with</h2>
-          <p>You work directly with the person who designs and builds your Salesforce.</p>
+      <div class="wrap">
+        <div class="hp-head">
+          <h2>Why Silver Signal</h2>
+          <p>A boutique Salesforce consultancy built around three commitments.</p>
         </div>
-        <div class="hp-person">
-          <img class="hp-person__photo" src="/images/team/christopher-belfort.jpg" alt="Christopher Belfort, founder of Silver Signal" width="160" height="160" loading="lazy" />
-          <div>
-            <p class="hp-person__name">Christopher Belfort</p>
-            <p class="hp-person__role">Founder and Solution Architect</p>
-            <p class="hp-person__bio">Eight years running Salesforce in-house across Sales, Service, Marketing and Data Cloud. Took Datto's 2,500-user org through its IPO, and has led platform, quote-to-cash and AI work at software and services companies since.</p>
-            <a href={site.booking} class="hp-link">Book 30 minutes with Chris <span aria-hidden="true">→</span></a>
-          </div>
+        <div class="hp-grid3">
+          {why.map((w) => <div class="hp-card hp-card--plain"><h3>{w.h}</h3><p>{w.p}</p></div>)}
         </div>
+        <p class="hp-center"><a href="/about" class="hp-link">About Silver Signal <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -334,15 +329,7 @@ const schema = [
   .hp-case__stats dt { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; color: #fff; line-height: 1.1; }
   .hp-case__stats dd { margin: .3rem 0 0; color: var(--ss-soft); }
 
-  /* Team */
-  .hp-team { display: grid; gap: 2.4rem; align-items: center; }
-  @media (min-width: 980px) { .hp-team { grid-template-columns: 1fr 1.4fr; gap: 4rem; } }
-  .hp-person { display: flex; flex-wrap: wrap; gap: 1.6rem; background: var(--ss-mist); border-radius: 12px; padding: clamp(24px, 3vw, 36px); }
-  .hp-person__photo { flex: none; width: 160px; height: 160px; border-radius: 10px; object-fit: cover; }
-  .hp-person > div:last-child { flex: 1 1 280px; }
-  .hp-person__name { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--ss-navy); }
-  .hp-person__role { margin: .2rem 0 1rem; color: var(--ss-blue); font-weight: 600; }
-  .hp-person__bio { margin: 0 0 1.2rem; color: var(--ss-body); line-height: 1.65; }
+  .hp-center { text-align: center; margin: 2rem 0 0; }
 
   /* Steps */
   .hp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }

@@ -1,9 +1,9 @@
-# Silver Signal Partners
+# Silver Signal
 
-> Silver Signal Partners is an independent Salesforce consultancy that fixes the CRM
+> Silver Signal is an independent Salesforce consultancy that fixes the CRM
 > and revenue systems companies already own. It is not a Salesforce reseller or a
 > registered Salesforce partner, so it earns nothing from licence sales. Operated by
-> Silver Signal Ltd, London, United Kingdom, working with clients in the UK, USA and
+> Silver Signal AI Ltd, London, United Kingdom, working with clients in the UK, USA and
 > Australia.
 
 Engagements are scoped before they start and each one has a defined end. The firm
