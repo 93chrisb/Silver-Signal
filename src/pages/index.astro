@@ -160,12 +160,12 @@ const schema = [
           <p>Boutique means you work with senior people, not a rotating bench of juniors.</p>
         </div>
         <div class="hp-person">
-          <div class="hp-person__avatar" aria-hidden="true">SS</div>
+          <img class="hp-person__photo" src="/images/team/christopher-belfort.jpg" alt="Christopher Belfort, founder of Silver Signal" width="160" height="160" loading="lazy" />
           <div>
-            <p class="hp-person__name">Your Solution Architect</p>
-            <p class="hp-person__role">Founder, Silver Signal</p>
+            <p class="hp-person__name">Christopher Belfort</p>
+            <p class="hp-person__role">Founder and Solution Architect</p>
             <p class="hp-person__bio">Eight years running Salesforce in-house across Sales, Service, Marketing and Data Cloud. Took Datto's 2,500-user org through its IPO, and has led platform, quote-to-cash and AI work at software and services companies since.</p>
-            <a href={site.booking} class="hp-link">Book 30 minutes with the founder <span aria-hidden="true">→</span></a>
+            <a href={site.booking} class="hp-link">Book 30 minutes with Chris <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -338,8 +338,7 @@ const schema = [
   .hp-team { display: grid; gap: 2.4rem; align-items: center; }
   @media (min-width: 980px) { .hp-team { grid-template-columns: 1fr 1.4fr; gap: 4rem; } }
   .hp-person { display: flex; flex-wrap: wrap; gap: 1.6rem; background: var(--ss-mist); border-radius: 12px; padding: clamp(24px, 3vw, 36px); }
-  .hp-person__avatar { flex: none; width: 88px; height: 88px; border-radius: 50%; background: var(--ss-navy); color: #fff;
-                       display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 700; }
+  .hp-person__photo { flex: none; width: 160px; height: 160px; border-radius: 10px; object-fit: cover; }
   .hp-person > div:last-child { flex: 1 1 280px; }
   .hp-person__name { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--ss-navy); }
   .hp-person__role { margin: .2rem 0 1rem; color: var(--ss-blue); font-weight: 600; }
