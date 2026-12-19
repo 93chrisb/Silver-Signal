@@ -127,7 +127,7 @@ const schema = [
       <div class="hp-marquee">
         <div class="hp-marquee__track">
           {[...certs, ...certs].map((c, i) => (
-            <img src={`/images/certs/${c.f}.png`} alt={i < certs.length ? `Salesforce Certified ${c.n}` : ''} aria-hidden={i < certs.length ? undefined : 'true'} width="106" height="117" loading="lazy" />
+            <img src={`/images/certs/${c.f}.png`} alt={i < certs.length ? `Salesforce Certified ${c.n}` : ''} aria-hidden={i < certs.length ? undefined : 'true'} width="240" height="240" loading="lazy" />
           ))}
         </div>
       </div>
@@ -310,10 +310,10 @@ const schema = [
   .hp-creds__label { margin: 0 0 18px; font-size: .85rem; font-weight: 600; color: #6B7A8F; text-align: center; }
   .hp-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
                 mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .hp-marquee__track { display: flex; gap: 28px; width: max-content; animation: hp-scroll 45s linear infinite; }
+  .hp-marquee__track { display: flex; align-items: center; gap: 20px; width: max-content; animation: hp-scroll 45s linear infinite; }
   .hp-marquee:hover .hp-marquee__track { animation-play-state: paused; }
-  .hp-marquee__track img { height: 84px; width: auto; flex: none; }
-  @keyframes hp-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 14px)); } }
+  .hp-marquee__track img { height: 104px; width: 104px; flex: none; display: block; }
+  @keyframes hp-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 10px)); } }
   @media (prefers-reduced-motion: reduce) {
     .hp-marquee__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; padding-inline: 20px; }
     .hp-marquee__track img[aria-hidden="true"] { display: none; }
