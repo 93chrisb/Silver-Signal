@@ -17,7 +17,7 @@ const heroStats = [
 
 const auditItems = [
   'A review of your org, data and automation',
-  'Where leads, time and licences are being lost',
+  'Where you are losing leads and time',
   'A written fix list in priority order',
   'A 45-minute walkthrough with a Solution Architect',
 ];
@@ -25,10 +25,10 @@ const auditItems = [
 const services = [
   { h: 'Salesforce audit', p: 'A senior review of your org, data and processes, with a written plan in priority order.', href: '/services/health-check' },
   { h: 'Implementation', p: 'New Salesforce builds and rebuilds for Sales and Service Cloud, scoped and priced before work starts.', href: '/services/implementation-development' },
-  { h: 'Marketing Cloud', p: 'Journeys, segments and tracking set up so every campaign can be tied back to revenue.', href: '/services/implementation-development' },
+  { h: 'Marketing Cloud', p: 'Journeys and tracking set up so every campaign can be tied back to revenue.', href: '/services/implementation-development' },
   { h: 'Agentforce and AI', p: 'AI agents for booking, qualifying and service requests, with a person approving what matters.', href: '/services/implementation-development' },
-  { h: 'Data and reporting', p: 'Duplicates merged, fields cleaned up, and dashboards your leadership team trusts.', href: '/services/revenue-engine-build' },
-  { h: 'Managed support', p: 'Monthly support for fixes, changes and new features from people who already know your org.', href: '/services/managed-services' },
+  { h: 'Data and reporting', p: 'Clean data and dashboards your leadership team trusts.', href: '/services/revenue-engine-build' },
+  { h: 'Managed support', p: 'Monthly support from people who already know your org.', href: '/services/managed-services' },
 ];
 
 const steps = [
@@ -120,7 +120,7 @@ const schema = [
       <div class="wrap">
         <div class="hp-head">
           <h2>What we do</h2>
-          <p>Six ways to work with us, from a one-off audit to ongoing support.</p>
+          <p>Start with an audit, then pick what you need.</p>
         </div>
         <div class="hp-grid3">
           {services.map((s) => (
@@ -141,7 +141,7 @@ const schema = [
           <p class="hp-over hp-over--light">Case study · Legal</p>
           <h2>Six hours to four minutes</h2>
           <p>A personal injury firm spending heavily on paid search was calling new enquiries back the next morning. By then, many had signed with another firm.</p>
-          <p>We rebuilt intake in Salesforce. Web forms, calls and ad leads now land in one queue, are qualified on arrival, routed to whoever is free, and followed up automatically if nobody answers.</p>
+          <p>We rebuilt intake in Salesforce. Every new enquiry now lands in one queue and goes straight to whoever is free. If nobody answers, a follow-up goes out automatically.</p>
           <a href="/services/speed-to-lead" class="hp-btn hp-btn--white">Read the case study</a>
         </div>
         <dl class="hp-case__stats">
@@ -157,7 +157,7 @@ const schema = [
       <div class="wrap hp-team">
         <div class="hp-head hp-head--left">
           <h2>Who you'll work with</h2>
-          <p>Boutique means you work with senior people, not a rotating bench of juniors.</p>
+          <p>You work directly with the person who designs and builds your Salesforce.</p>
         </div>
         <div class="hp-person">
           <img class="hp-person__photo" src="/images/team/christopher-belfort.jpg" alt="Christopher Belfort, founder of Silver Signal" width="160" height="160" loading="lazy" />
@@ -191,7 +191,7 @@ const schema = [
       <div class="wrap">
         <div class="hp-head">
           <h2>Industries</h2>
-          <p>Salesforce works best when it is set up for the way your industry runs.</p>
+          <p>The sectors we know best.</p>
         </div>
         <div class="hp-grid3">
           {industries.map((d) => <div class="hp-card hp-card--plain"><h3>{d.h}</h3><p>{d.p}</p></div>)}
@@ -237,8 +237,8 @@ const schema = [
     <section class="hp-close" id="contact">
       <div class="wrap hp-close__in">
         <div>
-          <h2>Talk it through with a senior consultant</h2>
-          <p>Book a free audit or a 30-minute call. Or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          <h2>Book a free Salesforce audit</h2>
+          <p>Prefer to talk first? Book a 30-minute call or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
         </div>
         <p class="hp-actions">
           <a href={site.booking} class="hp-btn hp-btn--white">Book a free audit</a>
