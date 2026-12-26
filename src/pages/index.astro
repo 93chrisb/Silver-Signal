@@ -5,7 +5,7 @@ import { site } from '../data/site';
 const heroFacts = [
   { v: 'Fixed price', n: 'Scope and cost agreed in writing before work starts' },
   { v: 'Senior-led', n: 'The architect who scopes the work builds it' },
-  { v: '4 min', n: 'Lead response we got a law firm down to, from 6 hours' },
+  { v: 'Documented', n: 'Everything we build is handed over so your team can own it' },
 ];
 
 const auditItems = [
@@ -15,26 +15,20 @@ const auditItems = [
   'A 30-minute call to walk through the findings',
 ];
 
-/* Ranked by what most often gets a client to buy. Implementation and support
-   are how we deliver these, so they sit in the process section, not here. */
+/* Broad platform areas, equal weight. Specific packages live on /services. */
 const services = [
-  {
-    h: 'Speed to lead', href: '/services/speed-to-lead',
-    p: 'Every new enquiry lands in one queue, goes to whoever is free, and gets an automatic follow-up if nobody answers. This is the build behind our 6 hours to 4 minutes result.',
-    tag: 'Most requested',
-  },
-  {
-    h: 'Marketing Cloud', href: '/services/implementation-development',
-    p: 'Journeys, segments and tracking set up so each campaign can be traced to the deals it produced.',
-  },
-  {
-    h: 'Agentforce', href: '/services/implementation-development',
-    p: 'AI agents that book, reschedule and qualify, with a person approving anything that matters.',
-  },
-  {
-    h: 'Data and reporting', href: '/services/revenue-engine-build',
-    p: 'Duplicates merged, fields that mean one thing, and dashboards leadership can rely on.',
-  },
+  { h: 'Sales Cloud', href: '/services/implementation-development',
+    p: 'Lead and opportunity management, routing, forecasting and quoting, set up around how your team actually sells.' },
+  { h: 'Service Cloud', href: '/services/implementation-development',
+    p: 'Cases, queues, Service Cloud Voice and knowledge, so every request is tracked from first contact to close.' },
+  { h: 'Marketing Cloud', href: '/services/implementation-development',
+    p: 'Journeys, segments and tracking set up so each campaign can be traced to the deals it produced.' },
+  { h: 'Data Cloud and reporting', href: '/services/revenue-engine-build',
+    p: 'Duplicates merged, data joined up across systems, and dashboards leadership can rely on.' },
+  { h: 'Agentforce', href: '/services/implementation-development',
+    p: 'AI agents that answer, book and qualify, with a person approving anything that matters.' },
+  { h: 'Support and integrations', href: '/services/managed-services',
+    p: 'Monthly support, health checks, and connections to tools like HubSpot, DocuSign and NetSuite.' },
 ];
 
 const steps = [
@@ -98,10 +92,10 @@ const schema = [
         <div class="hp-hero__copy">
           <p class="hp-label">Boutique Salesforce consultancy</p>
           <h1>Marketing engines that run themselves.</h1>
-          <p class="hp-lede">We fix and build the Salesforce behind your pipeline: lead routing, automatic follow-ups, Marketing Cloud journeys and Agentforce. Fixed price, and led by a senior architect.</p>
+          <p class="hp-lede">We design, build and support Salesforce across sales, service and marketing, from Sales Cloud to Agentforce. Fixed price, and led by a senior architect.</p>
           <p class="hp-actions">
             <a href={site.booking} class="hp-btn">Book a free audit</a>
-            <a href="#services" class="hp-btn hp-btn--line">See what we fix</a>
+            <a href="#services" class="hp-btn hp-btn--line">Our services</a>
           </p>
         </div>
         <aside class="hp-audit" aria-labelledby="audit-h">
@@ -135,19 +129,18 @@ const schema = [
       </div>
     </section>
 
-    <!-- 3. Services: sidebar + ranked list -->
+    <!-- 3. Services: sidebar + six equal areas -->
     <section class="hp-sec hp-sec--xl" id="services">
       <div class="wrap hp-split">
         <div class="hp-split__side">
-          <h2>What we fix</h2>
-          <p class="hp-intro">Most teams already pay for Salesforce. We find where it is losing leads and time, then fix those parts first.</p>
+          <h2>What we do</h2>
+          <p class="hp-intro">New builds, rebuilds and ongoing support across the Salesforce platform.</p>
           <a href="/services" class="hp-link">All services <span aria-hidden="true">→</span></a>
         </div>
         <ol class="hp-services">
-          {services.map((s, i) => (
-            <li class:list={{ 'hp-services__lead': i === 0 }}>
+          {services.map((s) => (
+            <li>
               <a href={s.href}>
-                {s.tag && <span class="hp-label hp-label--blue">{s.tag}</span>}
                 <span class="hp-services__h">{s.h}</span>
                 <span class="hp-services__p">{s.p}</span>
               </a>
@@ -335,17 +328,15 @@ const schema = [
   .hp-split--head { align-items: end; margin-bottom: 3rem; }
   .hp-split--head .hp-intro { margin: 0; }
 
-  /* 3. Services: ranked list, first item leads */
-  .hp-services { list-style: none; margin: 0; padding: 0; border-top: 1px solid #D3DCE7; }
+  /* 3. Services: six equal areas */
+  .hp-services { list-style: none; margin: 0; padding: 0; border-top: 1px solid #D3DCE7; display: grid; column-gap: 2.5rem; }
+  @media (min-width: 720px) { .hp-services { grid-template-columns: 1fr 1fr; } }
   .hp-services li { border-bottom: 1px solid #D3DCE7; }
   .hp-services a { display: grid; gap: .5rem; padding: 1.6rem .2rem; text-decoration: none; border-radius: 4px; }
   .hp-services a:hover .hp-services__h { color: var(--ss-blue); }
   .hp-services .hp-label { margin: 0; }
   .hp-services__h { font-family: var(--font-sans); font-size: var(--t1); font-weight: 600; color: var(--ss-navy); }
   .hp-services__p { color: var(--ss-body); line-height: 1.6; max-width: 40em; }
-  .hp-services__lead a { padding-block: 2.2rem; }
-  .hp-services__lead .hp-services__h { font-size: var(--t3); letter-spacing: -.015em; }
-  .hp-services__lead .hp-services__p { font-size: 1.08rem; }
 
   /* 4. Case study */
   .hp-case { background: var(--ss-navy); padding-block: var(--s-xl); }
