@@ -3,43 +3,36 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
 const heroFacts = [
-  { v: 'Senior-led', n: 'The architect who scopes the work builds it' },
-  { v: 'Documented', n: 'Everything we build is handed over so your team can own it' },
-  { v: '15', n: 'Salesforce certifications held across the team' },
+  { v: 'Senior-led', n: 'Architect on every project' },
+  { v: 'Documented', n: 'Handed over in full' },
+  { v: '15', n: 'Salesforce certifications' },
 ];
 
 /* Broad platform areas, equal weight. Specific packages live on /services. */
 const services = [
   { h: 'Sales Cloud', href: '/services/implementation-development',
-    p: 'Lead and opportunity management, routing, forecasting and quoting, set up around how your team actually sells.' },
+    p: 'Pipeline, routing, forecasting and quoting.' },
   { h: 'Service Cloud', href: '/services/implementation-development',
-    p: 'Cases, queues, Service Cloud Voice and knowledge, so every request is tracked from first contact to close.' },
+    p: 'Cases, queues, Voice and knowledge.' },
   { h: 'Marketing Cloud', href: '/services/implementation-development',
-    p: 'Journeys, segments and tracking set up so each campaign can be traced to the deals it produced.' },
+    p: 'Journeys, segments and campaign tracking.' },
   { h: 'Data Cloud and reporting', href: '/services/revenue-engine-build',
-    p: 'Duplicates merged, data joined up across systems, and dashboards leadership can rely on.' },
+    p: 'Clean, joined-up data and dashboards you can trust.' },
   { h: 'Agentforce', href: '/services/agentforce',
-    p: 'AI agents that answer, book and qualify, with a person approving anything that matters.' },
+    p: 'AI agents that answer, book and qualify.' },
   { h: 'Support and integrations', href: '/services/managed-services',
-    p: 'Monthly support, health checks, and connections to tools like HubSpot, DocuSign and NetSuite.' },
+    p: 'Monthly support and connected tools.' },
 ];
 
 const steps = [
-  { h: 'Audit', p: 'Free. We review your org and agree what a good result looks like.' },
-  { h: 'Scope', p: 'A fixed scope, timeline and price, signed off before any build.' },
-  { h: 'Build', p: 'Short sprints in a sandbox, with a demo at the end of each one.' },
-  { h: 'Go-live', p: 'Deployment, training and documentation your team can use.' },
-  { h: 'After', p: 'A monthly support plan, or a clean hand-back to your own admin.' },
+  { h: 'Audit', p: 'A free review of your org.' },
+  { h: 'Scope', p: 'Fixed scope and price.' },
+  { h: 'Build', p: 'Short sprints, regular demos.' },
+  { h: 'Go-live', p: 'Deploy, train, document.' },
+  { h: 'After', p: 'Ongoing support or hand-back.' },
 ];
 
-const industries = [
-  { h: 'Financial services', p: 'Client onboarding, service requests and compliance-friendly reporting.' },
-  { h: 'Healthcare', p: 'Patient and member service, bookings and secure case handling.' },
-  { h: 'Retail and ecommerce', p: 'Marketing Cloud journeys, customer service and loyalty data.' },
-  { h: 'Technology and SaaS', p: 'Sales Cloud, quote-to-cash and product integrations.' },
-  { h: 'Professional services', p: 'Client intake, matter and project pipelines, and reporting.' },
-  { h: 'Legal', p: 'Intake, case pipelines and marketing attribution.' },
-];
+const industries = ['Financial services', 'Healthcare', 'Retail and ecommerce', 'Technology and SaaS', 'Professional services', 'Legal'];
 
 const platforms = ['Sales Cloud', 'Service Cloud', 'Marketing Cloud', 'Data Cloud', 'Agentforce', 'Experience Cloud', 'Slack', 'MuleSoft', 'Tableau', 'HubSpot', 'DocuSign', 'NetSuite'];
 
@@ -90,12 +83,11 @@ const schema = [
         <div class="hp-hero__frame">
           <p class="hp-label hp-hero__label">Boutique Salesforce consultancy</p>
           <h1>Salesforce and AI consulting, built around your business.</h1>
-          <p class="hp-lede">We design, build and support Salesforce across sales, service and marketing, from Sales Cloud to Agentforce. Every project is led by a senior architect.</p>
+          <p class="hp-lede">We design, build and support Salesforce, from Sales Cloud to Agentforce.</p>
           <p class="hp-actions hp-hero__actions">
             <a href={site.booking} class="hp-btn hp-btn--white">Book a free audit <span aria-hidden="true">›</span></a>
             <a href="#services" class="hp-btn hp-btn--ghostlight">Our services</a>
           </p>
-          <p class="hp-hero__note">Free 30-minute audit. You get a written fix list, most valuable first.</p>
         </div>
         <dl class="hp-facts">
           {heroFacts.map((s) => <div><dt>{s.v}</dt><dd>{s.n}</dd></div>)}
@@ -122,7 +114,7 @@ const schema = [
       <div class="wrap hp-split">
         <div class="hp-split__side">
           <h2>What we do</h2>
-          <p class="hp-intro">New builds, rebuilds and ongoing support across the Salesforce platform. Projects are fixed price, with scope and cost agreed before work starts.</p>
+          <p class="hp-intro">New builds, rebuilds and ongoing support. Fixed price, agreed up front.</p>
           <a href="/services" class="hp-link">All services <span aria-hidden="true">→</span></a>
         </div>
         <ol class="hp-services">
@@ -151,7 +143,7 @@ const schema = [
       <div class="wrap">
         <div class="hp-split hp-split--head">
           <h2>How a project runs</h2>
-          <p class="hp-intro">The same five steps every time. Fixed scope and price, and everything documented so your team can own it.</p>
+          <p class="hp-intro">Five steps, every project.</p>
         </div>
         <ol class="hp-steps">
           {steps.map((s, i) => (
@@ -166,9 +158,7 @@ const schema = [
         <div class="hp-split__side">
           <h2 class="hp-h3">Who we work with</h2>
         </div>
-        <dl class="hp-rows">
-          {industries.map((d) => <div><dt>{d.h}</dt><dd>{d.p}</dd></div>)}
-        </dl>
+        <ul class="hp-tags">{industries.map((d) => <li>{d}</li>)}</ul>
       </div>
     </section>
 
@@ -273,7 +263,7 @@ const schema = [
   }
   .hp-hero__frame {
     position: relative; text-align: center; border-radius: 36px;
-    padding: clamp(56px, 8vw, 104px) clamp(20px, 6vw, 80px);
+    padding: clamp(64px, 9vw, 120px) clamp(20px, 6vw, 80px);
     border: 1px solid rgba(165,199,224,.16);
     background: linear-gradient(180deg, rgba(13,70,105,.22), rgba(2,5,7,.2));
     box-shadow: inset 0 1px 0 rgba(217,234,246,.08), inset 0 0 80px rgba(83,154,193,.08);
@@ -286,8 +276,8 @@ const schema = [
     -webkit-mask-composite: xor; mask-composite: exclude;
   }
   .hp-hero__label { color: var(--h-pale); }
-  .hp-hero h1 { color: #fff; font-size: clamp(2.441rem, 5.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.025em; margin: 0 auto 1.4rem; max-width: 21ch; }
-  .hp-hero .hp-lede { font-size: var(--t1); line-height: 1.55; color: var(--h-pale); margin: 0 auto 2.2rem; max-width: 34em !important; }
+  .hp-hero h1 { color: #fff; font-size: clamp(2.2rem, 4.2vw, 3.4rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 auto 1.6rem; max-width: 22ch; }
+  .hp-hero .hp-lede { font-size: var(--t1); line-height: 1.6; color: var(--h-pale); margin: 0 auto 2.6rem; max-width: 30em !important; }
   .hp-hero__actions { justify-content: center; }
   .hp-hero .hp-btn:focus-visible { outline-color: #fff; }
   .hp-hero__note { margin: 1.2rem 0 0; font-size: .9rem; color: rgba(165,199,224,.8); }
@@ -336,7 +326,7 @@ const schema = [
   .hp-services { list-style: none; margin: 0; padding: 0; border-top: 1px solid #D3DCE7; display: grid; column-gap: 2.5rem; }
   @media (min-width: 720px) { .hp-services { grid-template-columns: 1fr 1fr; } }
   .hp-services li { border-bottom: 1px solid #D3DCE7; }
-  .hp-services a { display: grid; gap: .5rem; padding: 1.6rem .2rem; text-decoration: none; border-radius: 4px; }
+  .hp-services a { display: grid; gap: .4rem; padding: 1.8rem .2rem; text-decoration: none; border-radius: 4px; }
   .hp-services a:hover .hp-services__h { color: var(--ss-blue); }
   .hp-services .hp-label { margin: 0; }
   .hp-services__h { font-family: var(--font-sans); font-size: var(--t1); font-weight: 600; color: var(--ss-navy); }
@@ -369,8 +359,10 @@ const schema = [
   .hp-steps li:first-child { border-top-color: var(--ss-blue); }
   .hp-steps__n { font-family: var(--font-mono); font-size: var(--t-1); color: #5A6B80; }
   .hp-steps h3 { font-size: var(--t1); margin: .5rem 0 .5rem; }
-  .hp-steps p { margin: 0; color: var(--ss-body); line-height: 1.55; font-size: .95rem; }
+  .hp-steps p { margin: 0; color: var(--ss-body); line-height: 1.55; font-size: 1rem; }
 
+.hp-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; align-self: center; }
+  .hp-tags li { border: 1px solid #D3DCE7; border-radius: 6px; padding: 8px 14px; font-weight: 500; color: var(--ss-navy); }
   .hp-rows { margin: 0; }
   .hp-rows div { display: grid; gap: .3rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid #E6EBF2; }
   .hp-rows div:first-child { border-top: 1px solid #E6EBF2; }
