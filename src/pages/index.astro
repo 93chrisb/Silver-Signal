@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
 const heroFacts = [
-  { v: 'Fixed price', n: 'Scope and cost agreed in writing before work starts' },
   { v: 'Senior-led', n: 'The architect who scopes the work builds it' },
   { v: 'Documented', n: 'Everything we build is handed over so your team can own it' },
   { v: '15', n: 'Salesforce certifications held across the team' },
@@ -98,7 +97,7 @@ const schema = [
         <div class="hp-hero__copy">
           <p class="hp-label">Boutique Salesforce consultancy</p>
           <h1>Marketing engines that run themselves.</h1>
-          <p class="hp-lede">We design, build and support Salesforce across sales, service and marketing, from Sales Cloud to Agentforce. Fixed price, and led by a senior architect.</p>
+          <p class="hp-lede">We design, build and support Salesforce across sales, service and marketing, from Sales Cloud to Agentforce. Every project is led by a senior architect.</p>
           <p class="hp-actions">
             <a href={site.booking} class="hp-btn">Book a free audit</a>
             <a href="#services" class="hp-btn hp-btn--line">Our services</a>
@@ -140,7 +139,7 @@ const schema = [
       <div class="wrap hp-split">
         <div class="hp-split__side">
           <h2>What we do</h2>
-          <p class="hp-intro">New builds, rebuilds and ongoing support across the Salesforce platform.</p>
+          <p class="hp-intro">New builds, rebuilds and ongoing support across the Salesforce platform. Projects are fixed price, with scope and cost agreed before work starts.</p>
           <a href="/services" class="hp-link">All services <span aria-hidden="true">→</span></a>
         </div>
         <ol class="hp-services">
@@ -287,8 +286,7 @@ const schema = [
   .hp-audit__note { margin: .8rem 0 0; font-size: var(--t-1); color: #5A6B80; text-align: center; }
 
   .hp-facts { display: grid; gap: 1.6rem; margin: var(--s-md) 0 0; padding-top: 2rem; border-top: 1px solid #D3DCE7; }
-  @media (min-width: 760px) { .hp-facts { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .hp-facts { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 760px) { .hp-facts { grid-template-columns: repeat(3, 1fr); } }
   .hp-facts dt { font-family: var(--font-sans); font-size: var(--t2); font-weight: 600; color: var(--ss-navy); letter-spacing: -.01em; }
   .hp-facts dd { margin: .3rem 0 0; font-size: .9rem; line-height: 1.45; color: var(--ss-body); max-width: 26em; }
 
