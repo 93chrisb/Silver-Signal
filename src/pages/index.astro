@@ -79,18 +79,25 @@ const schema = [
   <div class="hp">
     <!-- 1. Hero -->
     <section class="hp-hero">
-      <div class="wrap">
-        <div class="hp-hero__frame">
-          <div class="hp-hero__copy">
-            <p class="hp-label hp-hero__label">Boutique Salesforce consultancy</p>
-            <h1>Salesforce and AI consulting, built around your business.</h1>
-            <p class="hp-lede">We design, build and support Salesforce, from Sales Cloud to Agentforce.</p>
-            <p class="hp-actions hp-hero__actions">
-              <a href={site.booking} class="hp-btn hp-btn--white">Book a free audit <span aria-hidden="true">›</span></a>
-              <a href="#services" class="hp-btn hp-btn--ghostlight">Our services</a>
-            </p>
-          </div>
-        </div>
+      <div class="wrap hp-hero__in">
+        <p class="hp-label hp-hero__label">Boutique Salesforce consultancy</p>
+        <h1>Salesforce and AI consulting, built around your business.</h1>
+        <p class="hp-lede">We design, build and support Salesforce, from Sales Cloud to Agentforce.</p>
+        <p class="hp-actions hp-hero__actions">
+          <a href={site.booking} class="hp-btn hp-btn--white">Book a free audit <span aria-hidden="true">›</span></a>
+          <a href="#services" class="hp-btn hp-btn--ghostlight">Our services</a>
+        </p>
+      </div>
+      <!-- Dotted globe with floating labels, after the Oyster HR layout -->
+      <div class="hp-globe" aria-hidden="true">
+        <div class="hp-globe__dots"></div>
+        <span class="hp-chip" style="left:22%;top:40%">Sales Cloud</span>
+        <span class="hp-chip" style="left:35%;top:20%">Service Cloud</span>
+        <span class="hp-chip" style="left:50%;top:48%">Agentforce</span>
+        <span class="hp-chip" style="left:64%;top:18%">Marketing Cloud</span>
+        <span class="hp-chip" style="left:77%;top:42%">Data Cloud</span>
+        <span class="hp-chip" style="left:33%;top:74%">Integrations</span>
+        <span class="hp-chip" style="left:67%;top:76%">Support</span>
       </div>
     </section>
 
@@ -250,44 +257,47 @@ const schema = [
   .hp-link { font-weight: 600; text-decoration: none; }
   .hp-link:hover { text-decoration: underline; }
 
-  /* 1. Hero: dark, centred, type-led. Palette from the Paradigm reference. */
+  /* 1. Hero: centred, after the Oyster HR layout, in Silver Signal colours */
   .hp-hero {
     --h-ink: #020507; --h-deep: #033051; --h-mid: #0D4669; --h-blue: #235D94;
     --h-sky: #539AC1; --h-pale: #A5C7E0; --h-ice: #D9EAF6;
+    position: relative; overflow: hidden; text-align: center;
     background:
-      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(13,70,105,.85), transparent 70%),
-      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(3,48,81,.6), transparent 75%),
+      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(13,70,105,.8), transparent 70%),
       var(--h-ink);
-    padding-block: 72px 64px; color: var(--h-ice);
+    padding-top: clamp(80px, 10vw, 128px); color: var(--h-ice);
   }
-  .hp-hero__frame {
-    position: relative; text-align: left; border-radius: 36px;
-    display: grid; gap: 3rem; align-items: end;
-    padding: clamp(64px, 9vw, 120px) clamp(20px, 6vw, 80px);
-    border: 1px solid rgba(165,199,224,.16);
-    background: linear-gradient(180deg, rgba(13,70,105,.22), rgba(2,5,7,.2));
-    box-shadow: inset 0 1px 0 rgba(217,234,246,.08), inset 0 0 80px rgba(83,154,193,.08);
-  }
-  /* Soft light along the top and side edges of the frame */
-  .hp-hero__frame::before {
-    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
-    background: linear-gradient(160deg, rgba(83,154,193,.9), rgba(83,154,193,0) 28%, rgba(83,154,193,0) 72%, rgba(83,154,193,.7));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-  }
+  .hp-hero__in { position: relative; z-index: 2; }
   .hp-hero__label { color: var(--h-pale); }
-  .hp-hero h1 { color: #fff; font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 1.4rem; max-width: 19ch; }
-  .hp-hero .hp-lede { font-size: var(--t1); line-height: 1.6; color: var(--h-pale); margin: 0 0 2.4rem; max-width: 30em !important; }
-  .hp-hero__actions { justify-content: flex-start; }
+  .hp-hero h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -.025em; margin: 0 auto 1.4rem; max-width: 20ch; }
+  .hp-hero .hp-lede { font-size: var(--t1); line-height: 1.6; color: var(--h-pale); margin: 0 auto 2.4rem; max-width: 32em !important; }
+  .hp-hero__actions { justify-content: center; }
   .hp-hero .hp-btn:focus-visible { outline-color: #fff; }
-  .hp-hero__note { margin: 1.2rem 0 0; font-size: .9rem; color: rgba(165,199,224,.8); }
 
-  @media (min-width: 980px) { .hp-hero__frame { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 5rem; } }
-  .hp-facts { display: grid; gap: 0; margin: 0; }
-  .hp-facts div { padding: 1.1rem 0; border-top: 1px solid rgba(165,199,224,.16); }
-  .hp-facts div:last-child { border-bottom: 1px solid rgba(165,199,224,.16); }
-  .hp-facts dt { font-family: var(--font-sans); font-size: var(--t2); font-weight: 600; color: #fff; letter-spacing: -.01em; }
-  .hp-facts dd { margin: .2rem 0 0; font-size: .92rem; color: var(--h-pale); }
+  /* Dotted globe: the top of a large circle filled with dots, fading out at the edges */
+  .hp-globe { position: relative; height: clamp(260px, 32vw, 400px); margin-top: clamp(40px, 6vw, 72px); }
+  .hp-globe__dots {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    width: min(1400px, 150vw); aspect-ratio: 1; border-radius: 50%;
+    background-image: radial-gradient(circle, rgba(165,199,224,.42) 1.2px, transparent 1.6px);
+    background-size: 14px 14px;
+    -webkit-mask-image: radial-gradient(ellipse 48% 30% at 50% 0%, #000 0%, #000 45%, transparent 100%);
+    mask-image: radial-gradient(ellipse 48% 30% at 50% 0%, #000 0%, #000 45%, transparent 100%);
+    box-shadow: inset 0 2px 0 rgba(83,154,193,.25);
+  }
+  .hp-chip {
+    position: absolute; transform: translate(-50%, -50%); z-index: 1; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: 6px 12px 6px 10px; border-radius: 8px; font-size: .85rem; font-weight: 500;
+    color: var(--h-ice); background: rgba(3,48,81,.75); border: 1px solid rgba(165,199,224,.22);
+    backdrop-filter: blur(4px);
+  }
+  .hp-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--h-sky);
+                     box-shadow: 0 0 0 4px rgba(83,154,193,.2), 0 0 12px rgba(83,154,193,.8); }
+  @media (max-width: 640px) {
+    .hp-chip { font-size: .72rem; padding: 4px 8px; }
+    .hp-chip:nth-of-type(n+6) { display: none; }
+  }
 
   /* 2. Certifications */
   .hp-creds { padding-block: var(--s-sm); border-bottom: 1px solid #E6EBF2; overflow: hidden; }
@@ -389,8 +399,6 @@ const schema = [
 
   /* Phones: tighter rhythm; the offer card follows the headline and buttons */
   @media (max-width: 979px) {
-    .hp-hero { padding-block: 32px 48px; }
-    .hp-hero__frame { border-radius: 24px; }
     .hp-sec--xl, .hp-case { padding-block: 80px; }
     .hp-sec--lg { padding-block: 64px; }
   }
