@@ -5,7 +5,7 @@ import { site } from '../data/site';
 const heroFacts = [
   { v: 'Senior-led', n: 'Architect on every project' },
   { v: 'Documented', n: 'Handed over in full' },
-  { v: '15 certifications', n: '' },
+  { v: '15', n: 'Salesforce certifications' },
 ];
 
 /* Broad platform areas, equal weight. Specific packages live on /services. */
@@ -55,10 +55,12 @@ const certs = [
 ];
 
 const faqs = [
+  { q: 'What does Silver Signal do?', a: 'We design, build and support Salesforce for marketing, sales and service teams: lead routing and follow-up, Marketing Cloud, Agentforce, data clean-up and reporting.' },
   { q: 'Who does the work?', a: 'Every project is led by a senior Salesforce architect. You talk to the person doing the work, from the first call to go-live.' },
   { q: 'How do engagements start?', a: 'With a free Salesforce audit. We review your org, send a written fix list and walk you through it. If you want help with the fixes, we scope them as a fixed-price project.' },
   { q: 'How is pricing set?', a: 'Projects are fixed scope and fixed price, agreed before work starts. Ongoing support is a monthly plan sized to how much change you need.' },
   { q: 'Which Salesforce products do you work with?', a: 'Sales Cloud, Service Cloud, Service Cloud Voice, Marketing Cloud, Data Cloud, Experience Cloud and Agentforce, plus integrations with tools like HubSpot, DocuSign, NetSuite and Google Ads.' },
+  { q: 'Can you work with our existing admin or partner?', a: 'Yes. We often work alongside an in-house admin, and we document everything we build so your team can own it afterwards.' },
 ];
 
 const schema = [
@@ -80,6 +82,7 @@ const schema = [
       <div class="wrap">
         <div class="hp-hero__frame">
           <div class="hp-hero__copy">
+            <p class="hp-label hp-hero__label">Boutique Salesforce consultancy</p>
             <h1>Salesforce and AI consulting, built around your business.</h1>
             <p class="hp-lede">We design, build and support Salesforce, from Sales Cloud to Agentforce.</p>
             <p class="hp-actions hp-hero__actions">
@@ -88,7 +91,7 @@ const schema = [
             </p>
           </div>
           <dl class="hp-facts">
-            {heroFacts.map((s) => <div><dt>{s.v}</dt></div>)}
+            {heroFacts.map((s) => <div><dt>{s.v}</dt><dd>{s.n}</dd></div>)}
           </dl>
         </div>
       </div>
@@ -113,6 +116,7 @@ const schema = [
       <div class="wrap hp-split">
         <div class="hp-split__side">
           <h2>What we do</h2>
+          <p class="hp-intro">New builds, rebuilds and ongoing support. Fixed price, agreed up front.</p>
           <a href="/services" class="hp-link">All services <span aria-hidden="true">→</span></a>
         </div>
         <ol class="hp-services">
@@ -120,6 +124,7 @@ const schema = [
             <li>
               <a href={s.href}>
                 <span class="hp-services__h">{s.h}</span>
+                <span class="hp-services__p">{s.p}</span>
               </a>
             </li>
           ))}
@@ -127,16 +132,24 @@ const schema = [
       </div>
     </section>
 
+    <!-- 4. Platforms -->
+    <section class="hp-plat" aria-labelledby="plat-h">
+      <div class="wrap hp-plat__in">
+        <p class="hp-label" id="plat-h">Platforms we work with</p>
+        <ul>{platforms.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </section>
+
     <!-- 5. Process + who we work with (one group, tighter gap between them) -->
     <section class="hp-sec hp-sec--xl hp-sec--flushbottom" id="about">
       <div class="wrap">
-        <div class="hp-head">
+        <div class="hp-split hp-split--head">
           <h2>How a project runs</h2>
-          
+          <p class="hp-intro">Five steps, every project.</p>
         </div>
         <ol class="hp-steps">
           {steps.map((s, i) => (
-            <li><span class="hp-steps__n">{String(i + 1).padStart(2, '0')}</span><h3>{s.h}</h3></li>
+            <li><span class="hp-steps__n">{String(i + 1).padStart(2, '0')}</span><h3>{s.h}</h3><p>{s.p}</p></li>
           ))}
         </ol>
       </div>
@@ -156,6 +169,7 @@ const schema = [
       <div class="wrap hp-split">
         <div class="hp-split__side">
           <h2>Questions</h2>
+          <p class="hp-intro">Anything else, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
         </div>
         <div class="hp-faq">
           {faqs.map((f) => (
@@ -173,7 +187,7 @@ const schema = [
       <div class="wrap hp-close__in">
         <div>
           <h2>Not sure where to start?</h2>
-          <p>Book a free 30-minute Salesforce audit.</p>
+          <p>The audit is free and takes 30 minutes. You keep the fix list whether or not you work with us.</p>
         </div>
         <p class="hp-actions">
           <a href={site.booking} class="hp-btn hp-btn--white">Book the free audit</a>
@@ -236,7 +250,7 @@ const schema = [
   .hp-case .hp-btn:focus-visible, .hp-close .hp-btn:focus-visible { outline-color: #fff; }
   .hp-btn--full { display: block; width: 100%; }
   .hp-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0; }
-  .hp-link { font-weight: 600; text-decoration: none; display: inline-block; margin-top: 1rem; }
+  .hp-link { font-weight: 600; text-decoration: none; }
   .hp-link:hover { text-decoration: underline; }
 
   /* 1. Hero: dark, centred, type-led. Palette from the Paradigm reference. */
@@ -308,14 +322,14 @@ const schema = [
     .hp-split { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
     .hp-split__side { position: sticky; top: 110px; align-self: start; }
   }
-  .hp-head { margin-bottom: 3rem; }
+  .hp-split--head { align-items: end; margin-bottom: 3rem; }
   .hp-split--head .hp-intro { margin: 0; }
 
   /* 3. Services: six equal areas */
   .hp-services { list-style: none; margin: 0; padding: 0; border-top: 1px solid #D3DCE7; display: grid; column-gap: 2.5rem; }
   @media (min-width: 720px) { .hp-services { grid-template-columns: 1fr 1fr; } }
   .hp-services li { border-bottom: 1px solid #D3DCE7; }
-  .hp-services a { display: grid; gap: .4rem; padding: 1.5rem .2rem; text-decoration: none; border-radius: 4px; }
+  .hp-services a { display: grid; gap: .4rem; padding: 1.8rem .2rem; text-decoration: none; border-radius: 4px; }
   .hp-services a:hover .hp-services__h { color: var(--ss-blue); }
   .hp-services .hp-label { margin: 0; }
   .hp-services__h { font-family: var(--font-sans); font-size: var(--t1); font-weight: 600; color: var(--ss-navy); }
