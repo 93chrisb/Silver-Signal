@@ -6,7 +6,7 @@ import { site } from '../data/site';
     <p class="eyebrow">Estimate</p>
     <h2>What slow response is costing you.</h2>
     <p class="lede" style="margin-bottom:2.6rem;">
-      Three inputs. Order of magnitude, not a forecast.
+      A rough estimate, not a forecast. It assumes one in five lost enquiries would have become a client, and that fast follow-up wins back half of them.
     </p>
 
     <div class="calc">
@@ -30,23 +30,23 @@ import { site } from '../data/site';
           </select>
         </div>
         <div class="calc__field">
-          <label for="calc-value">Average value of a closed deal (USD)</label>
-          <input id="calc-value" type="number" inputmode="numeric" min="1000" step="1000" value="52000" />
+          <label for="calc-value">Average value of a new client (USD)</label>
+          <input id="calc-value" type="number" inputmode="numeric" min="1000" step="1000" value="10000" />
         </div>
       </div>
 
       <div class="calc__out" aria-live="polite">
         <div class="calc__row">
-          <span class="k">Deals lost per month</span>
+          <span class="k">Enquiries lost per month</span>
           <span class="v is-loss" id="out-deals">31</span>
         </div>
         <div class="calc__row">
           <span class="k">Annual revenue leak</span>
-          <span class="v is-loss" id="out-leak">$19.5M</span>
+          <span class="v is-loss" id="out-leak">$750K</span>
         </div>
         <div class="calc__row">
           <span class="k">Recoverable under five minutes</span>
-          <span class="v is-gain" id="out-gain">$13.7M</span>
+          <span class="v is-gain" id="out-gain">$375K</span>
         </div>
 
         <form class="calc__email" id="calc-form" novalidate>
@@ -73,10 +73,11 @@ import { site } from '../data/site';
     const submitBtn = $('calc-submit'), success = $('calc-success');
     if (!leadsEl) return;
 
-    // Share of inbound that never converts because the response was too slow,
-    // by response-time band. Recovery assumes getting under five minutes claws
-    // back 70% of that, which is the conservative end of what we have measured.
-    const RECOVERY_RATE = 0.7;
+    // Share of inbound lost to slow response, by response-time band.
+    // Only CLOSE_RATE of those would have become clients, and fast follow-up
+    // is assumed to win back RECOVERY_RATE of that. Kept deliberately low.
+    const CLOSE_RATE = 0.2;
+    const RECOVERY_RATE = 0.5;
 
     const money = (n) => {
       if (n >= 1e9) return '$' + (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
@@ -95,8 +96,8 @@ import { site } from '../data/site';
       const { leads, lossRate, value } = read();
       const dealsLost = leads * lossRate;
       outDeals.textContent = Math.round(dealsLost).toLocaleString();
-      outLeak.textContent = money(dealsLost * value * 12);
-      outGain.textContent = money(dealsLost * RECOVERY_RATE * value * 12);
+      outLeak.textContent = money(dealsLost * CLOSE_RATE * value * 12);
+      outGain.textContent = money(dealsLost * CLOSE_RATE * RECOVERY_RATE * value * 12);
     }
 
     ['change', 'input'].forEach((ev) => {
@@ -125,8 +126,8 @@ import { site } from '../data/site';
       payload.append('response_band', timeEl.options[timeEl.selectedIndex].text);
       payload.append('avg_deal_value_usd', String(value));
       payload.append('deals_lost_per_month', String(Math.round(dealsLost)));
-      payload.append('annual_revenue_leak_usd', String(Math.round(dealsLost * value * 12)));
-      payload.append('annual_recoverable_usd', String(Math.round(dealsLost * RECOVERY_RATE * value * 12)));
+      payload.append('annual_revenue_leak_usd', String(Math.round(dealsLost * CLOSE_RATE * value * 12)));
+      payload.append('annual_recoverable_usd', String(Math.round(dealsLost * CLOSE_RATE * RECOVERY_RATE * value * 12)));
       payload.append('page', location.href);
 
       submitBtn.textContent = 'Sending';

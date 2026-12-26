@@ -1,5 +1,5 @@
 ---
-import { engagements, site } from '../data/site';
+import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
@@ -9,11 +9,16 @@ const year = new Date().getFullYear();
         <img src="/logo.svg" alt="" width="26" height="20" />
         <span>Silver<span class="grad">Signal</span></span>
       </a>
-      <p class="ftr__blurb">Independent Salesforce consultancy. We fix the CRM your pipeline runs on, then hand it back working.</p>
+      <p class="ftr__blurb">Boutique Salesforce consultancy. We fix and build the Salesforce behind your pipeline.</p>
     </div>
     <div>
-      <h2 class="ftr__h">Engagements</h2>
-      <ul>{engagements.map((s) => <li><a href={`/services/${s.slug}`}>{s.title}</a></li>)}</ul>
+      <h2 class="ftr__h">What we fix</h2>
+      <ul>
+        <li><a href="/services/speed-to-lead">Speed to lead</a></li>
+        <li><a href="/services/implementation-development">Marketing Cloud</a></li>
+        <li><a href="/services/implementation-development">Agentforce</a></li>
+        <li><a href="/services/revenue-engine-build">Data and reporting</a></li>
+      </ul>
       <p class="ftr__all"><a href="/services">All services &rarr;</a></p>
     </div>
     <div>
@@ -21,7 +26,6 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href="/contact">Contact</a></li>
         <li><a href={site.booking}>Book an audit</a></li>
-        <li><a href="/blog">Blog</a></li>
         <li><a href={site.linkedin}>LinkedIn</a></li>
       </ul>
       <h2 class="ftr__h" style="margin-top:1.8rem;">Legal</h2>

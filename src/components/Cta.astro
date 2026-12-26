@@ -2,22 +2,33 @@
 import { site } from '../data/site';
 interface Props { heading?: string; body?: string; }
 const {
-  heading = 'Tell us what is broken.',
-  body = 'Thirty minutes. Bring the org or the problem. You leave with a straight answer on whether it is worth fixing.',
+  heading = 'Not sure where to start?',
+  body = 'The audit is free and takes 30 minutes. You keep the fix list whether or not you work with us.',
 } = Astro.props;
 ---
-<section class="section section--raised">
-  <div class="wrap wrap--narrow cta">
-    <p class="eyebrow">Next step</p>
-    <h2>{heading}</h2>
-    <p class="lede">{body}</p>
+<section class="cta">
+  <div class="wrap cta__in">
+    <div>
+      <h2>{heading}</h2>
+      <p>{body}</p>
+    </div>
     <p class="cta__actions">
-      <a href={site.booking} class="btn">Book an audit</a>
-      <a href={site.linkedin} class="btn btn--ghost">Connect on LinkedIn</a>
+      <a href={site.booking} class="btn cta__btn">Book the free audit</a>
+      <a href={`mailto:${site.email}`} class="btn cta__btn cta__btn--ghost">Email a question first</a>
     </p>
   </div>
 </section>
 
 <style>
-  .cta__actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+  .cta { background: var(--ss-navy); padding-block: 96px; }
+  .cta__in { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; }
+  .cta h2 { color: #fff; margin: 0 0 .8rem; }
+  .cta p:not(.cta__actions) { margin: 0; color: var(--ss-soft); font-size: 1.08rem; max-width: 36em; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0; }
+  .cta__btn { background: #fff; color: var(--ss-navy); border-color: #fff; }
+  .cta__btn:hover { background: var(--ss-mist-2); border-color: var(--ss-mist-2); color: var(--ss-navy); }
+  .cta__btn--ghost { background: transparent; color: #fff; border-color: var(--ss-blue-2); }
+  .cta__btn--ghost:hover { background: var(--ss-panel); border-color: var(--ss-blue-2); color: #fff; }
+  .cta__btn:focus-visible { outline-color: #fff; }
+  @media (max-width: 979px) { .cta { padding-block: 64px; } }
 </style>

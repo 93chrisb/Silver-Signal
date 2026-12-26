@@ -7,11 +7,11 @@
 :root {
   /* --- Ground ----------------------------------------------------------- */
   --bg:            #ffffff;   /* page canvas (was near-black)              */
-  --bg-raised:     #efefef;   /* Ash — section bands, alt surfaces         */
-  --card:          #efefef;   /* Ash — cards float on canvas               */
-  --card-hover:    #e8e8e8;
-  --card-inset:    #f5f5f5;   /* Fog — rows inside cards                   */
-  --light:         #ebe6dd;   /* Ivory — warm accent wash                  */
+  --bg-raised:     #EEF2F7;   /* Ash — section bands, alt surfaces         */
+  --card:          #EEF2F7;   /* Ash — cards float on canvas               */
+  --card-hover:    #E3EAF3;
+  --card-inset:    #F4F7FA;   /* Fog — rows inside cards                   */
+  --light:         #EEF2F7;   /* Ivory — warm accent wash                  */
 
   /* --- Accents ---------------------------------------------------------- */
   /* Signal Blue is the single accent — link underlines, small icon
@@ -24,14 +24,14 @@
   --gradient:      #2879C0;   /* single accent, no gradient                */
 
   /* --- Text ------------------------------------------------------------- */
-  --ink:           #202020;   /* Graphite                                  */
-  --ink-body:      #4d4d4d;   /* Steel                                     */
-  --ink-muted:     #828282;   /* Slate                                     */
-  --ink-onLight:   #202020;
+  --ink:           #1A2B40;   /* Graphite                                  */
+  --ink-body:      #3A4B60;   /* Steel                                     */
+  --ink-muted:     #5A6B80;   /* Slate                                     */
+  --ink-onLight:   #1A2B40;
 
   /* --- Lines ------------------------------------------------------------ */
-  --line:          #e8e8e8;   /* Mist                                      */
-  --line-strong:   #d5d5d5;
+  --line:          #E6EBF2;   /* Mist                                      */
+  --line-strong:   #D3DCE7;
 
   /* --- Signal ----------------------------------------------------------- */
   --loss:          #b85449;   /* muted warm red, harmonises with palette   */
@@ -50,7 +50,7 @@
   --radius: 8px;
   --radius-lg: 8px;
   --radius-pill: 200px;
-  --radius-asym: 6px 0 0 0;
+  --radius-asym: 10px;
 
   /* --- Homepage dark palette (Silver Signal navy) ----------------------- */
   --ss-ink:        #0A111C;   /* page ground                               */
