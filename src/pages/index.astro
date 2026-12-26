@@ -8,13 +8,6 @@ const heroFacts = [
   { v: '15', n: 'Salesforce certifications held across the team' },
 ];
 
-const auditItems = [
-  'A review of your org, data and automation',
-  'Where processes break and time is lost',
-  'A written fix list, most valuable first',
-  'A 30-minute call to walk through the findings',
-];
-
 /* Broad platform areas, equal weight. Specific packages live on /services. */
 const services = [
   { h: 'Sales Cloud', href: '/services/implementation-development',
@@ -93,27 +86,17 @@ const schema = [
   <div class="hp">
     <!-- 1. Hero -->
     <section class="hp-hero">
-      <div class="wrap hp-hero__in">
-        <div class="hp-hero__copy">
-          <p class="hp-label">Boutique Salesforce consultancy</p>
+      <div class="wrap">
+        <div class="hp-hero__frame">
+          <p class="hp-label hp-hero__label">Boutique Salesforce consultancy</p>
           <h1>Marketing engines that run themselves.</h1>
           <p class="hp-lede">We design, build and support Salesforce across sales, service and marketing, from Sales Cloud to Agentforce. Every project is led by a senior architect.</p>
-          <p class="hp-actions">
-            <a href={site.booking} class="hp-btn">Book a free audit</a>
-            <a href="#services" class="hp-btn hp-btn--line">Our services</a>
+          <p class="hp-actions hp-hero__actions">
+            <a href={site.booking} class="hp-btn hp-btn--white">Book a free audit <span aria-hidden="true">›</span></a>
+            <a href="#services" class="hp-btn hp-btn--ghostlight">Our services</a>
           </p>
+          <p class="hp-hero__note">Free 30-minute audit. You get a written fix list, most valuable first.</p>
         </div>
-        <aside class="hp-audit" aria-labelledby="audit-h">
-          <p class="hp-label hp-label--blue">Free · 30 minutes</p>
-          <h2 id="audit-h">Salesforce audit</h2>
-          <ul>
-            {auditItems.map((i) => <li>{i}</li>)}
-          </ul>
-          <a href={site.booking} class="hp-btn hp-btn--line hp-btn--full">Choose a time</a>
-          <p class="hp-audit__note">No cost and no obligation.</p>
-        </aside>
-      </div>
-      <div class="wrap">
         <dl class="hp-facts">
           {heroFacts.map((s) => <div><dt>{s.v}</dt><dd>{s.n}</dd></div>)}
         </dl>
@@ -225,8 +208,17 @@ const schema = [
 
 <style>
   /* Homepage only: header CTA steps back so the hero button leads */
-  :global(.hdr__cta) { background: transparent !important; color: var(--ss-navy) !important; border-color: var(--ss-navy) !important; }
-  :global(.hdr__cta:hover) { background: var(--ss-navy) !important; color: #fff !important; }
+  /* Homepage only: header sits on the dark hero */
+  :global(.hdr) { background: #020507 !important; border-bottom-color: rgba(165,199,224,.12) !important; }
+  :global(.hdr__brand), :global(.hdr__brand:hover) { color: #fff !important; }
+  :global(.hdr__name .grad) { color: #539AC1 !important; }
+  :global(.hdr__pill) { background: rgba(217,234,246,.07) !important; border: 1px solid rgba(165,199,224,.14); }
+  :global(.hdr__pill > a), :global(.drop__top) { color: #D9EAF6 !important; }
+  :global(.hdr__pill > a:hover), :global(.drop__top:hover), :global(.hdr__pill a[aria-current="page"]) { color: #fff !important; }
+  :global(.hdr__burger span) { background: #D9EAF6 !important; }
+  :global(.hdr__cta) { background: transparent !important; color: #fff !important; border-color: rgba(165,199,224,.45) !important; }
+  :global(.hdr__cta:hover) { background: rgba(217,234,246,.1) !important; color: #fff !important; }
+  @media (max-width: 980px) { :global(.drop__menu a) { color: #D9EAF6 !important; } :global(.drop__menu a:hover) { background: transparent !important; color: #fff !important; } }
 
   /* Type scale: 1.25 ratio from 16px. Larger steps get tighter tracking. */
   .hp {
@@ -269,26 +261,43 @@ const schema = [
   .hp-link { font-weight: 600; text-decoration: none; }
   .hp-link:hover { text-decoration: underline; }
 
-  /* 1. Hero: asymmetric, copy left, offer right */
-  .hp-hero { background: var(--ss-mist); padding-block: var(--s-lg) var(--s-md); }
-  .hp-hero__in { display: grid; gap: 3rem; align-items: start; }
-  @media (min-width: 980px) { .hp-hero__in { grid-template-columns: 1.5fr 1fr; gap: 5rem; } }
-  .hp-hero h1 { font-size: clamp(2.441rem, 5vw, var(--t6)); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 1.4rem; max-width: 14ch; }
-  .hp-lede { font-size: var(--t1); line-height: 1.55; color: var(--ss-body); margin: 0 0 2rem; max-width: 34em !important; }
+  /* 1. Hero: dark, centred, type-led. Palette from the Paradigm reference. */
+  .hp-hero {
+    --h-ink: #020507; --h-deep: #033051; --h-mid: #0D4669; --h-blue: #235D94;
+    --h-sky: #539AC1; --h-pale: #A5C7E0; --h-ice: #D9EAF6;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(13,70,105,.85), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(3,48,81,.6), transparent 75%),
+      var(--h-ink);
+    padding-block: 72px 64px; color: var(--h-ice);
+  }
+  .hp-hero__frame {
+    position: relative; text-align: center; border-radius: 36px;
+    padding: clamp(56px, 8vw, 104px) clamp(20px, 6vw, 80px);
+    border: 1px solid rgba(165,199,224,.16);
+    background: linear-gradient(180deg, rgba(13,70,105,.22), rgba(2,5,7,.2));
+    box-shadow: inset 0 1px 0 rgba(217,234,246,.08), inset 0 0 80px rgba(83,154,193,.08);
+  }
+  /* Soft light along the top and side edges of the frame */
+  .hp-hero__frame::before {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(160deg, rgba(83,154,193,.9), rgba(83,154,193,0) 28%, rgba(83,154,193,0) 72%, rgba(83,154,193,.7));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .hp-hero__label { color: var(--h-pale); }
+  .hp-hero h1 { color: #fff; font-size: clamp(2.441rem, 5.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.025em; margin: 0 auto 1.4rem; max-width: 15ch; }
+  .hp-hero .hp-lede { font-size: var(--t1); line-height: 1.55; color: var(--h-pale); margin: 0 auto 2.2rem; max-width: 34em !important; }
+  .hp-hero__actions { justify-content: center; }
+  .hp-hero .hp-btn:focus-visible { outline-color: #fff; }
+  .hp-hero__note { margin: 1.2rem 0 0; font-size: .9rem; color: rgba(165,199,224,.8); }
 
-  /* Elevation level 1: border only. Nothing on the page uses a resting shadow. */
-  .hp-audit { background: #fff; border: 1px solid #D3DCE7; border-radius: 10px; padding: 28px 30px; margin-top: .4rem; }
-  .hp-audit h2 { font-size: var(--t2); letter-spacing: -.01em; margin: 0 0 1rem; }
-  .hp-audit ul { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: .6rem; }
-  .hp-audit li { position: relative; padding-left: 26px; line-height: 1.45; color: var(--ss-body); }
-  .hp-audit li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 10px; height: 6px;
-                         border-left: 2px solid var(--ss-blue); border-bottom: 2px solid var(--ss-blue); transform: rotate(-45deg); }
-  .hp-audit__note { margin: .8rem 0 0; font-size: var(--t-1); color: #5A6B80; text-align: center; }
-
-  .hp-facts { display: grid; gap: 1.6rem; margin: var(--s-md) 0 0; padding-top: 2rem; border-top: 1px solid #D3DCE7; }
+  .hp-facts { display: grid; gap: 1.6rem; margin: 48px 0 0; text-align: center; }
   @media (min-width: 760px) { .hp-facts { grid-template-columns: repeat(3, 1fr); } }
-  .hp-facts dt { font-family: var(--font-sans); font-size: var(--t2); font-weight: 600; color: var(--ss-navy); letter-spacing: -.01em; }
-  .hp-facts dd { margin: .3rem 0 0; font-size: .9rem; line-height: 1.45; color: var(--ss-body); max-width: 26em; }
+  .hp-facts div { padding-inline: 1rem; }
+  @media (min-width: 760px) { .hp-facts div + div { border-left: 1px solid rgba(165,199,224,.14); } }
+  .hp-facts dt { font-family: var(--font-sans); font-size: var(--t2); font-weight: 600; color: #fff; letter-spacing: -.01em; }
+  .hp-facts dd { margin: .3rem auto 0; font-size: .9rem; line-height: 1.45; color: var(--h-pale); max-width: 24em; }
 
   /* 2. Certifications */
   .hp-creds { padding-block: var(--s-sm); border-bottom: 1px solid #E6EBF2; overflow: hidden; }
@@ -388,7 +397,8 @@ const schema = [
 
   /* Phones: tighter rhythm; the offer card follows the headline and buttons */
   @media (max-width: 979px) {
-    .hp-hero { padding-block: 56px 48px; }
+    .hp-hero { padding-block: 32px 48px; }
+    .hp-hero__frame { border-radius: 24px; }
     .hp-sec--xl, .hp-case { padding-block: 80px; }
     .hp-sec--lg { padding-block: 64px; }
   }
