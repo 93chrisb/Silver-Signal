@@ -1,7 +1,7 @@
 ---
 import { services, engagements, site } from '../data/site';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isServices = path.startsWith('/services');
+const isServices = path.startsWith('/services') && path !== '/services/agentforce';
 ---
 <header class="hdr">
   <div class="wrap hdr__in">
@@ -22,12 +22,11 @@ const isServices = path.startsWith('/services');
             Services <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </a>
           <div class="drop__menu">
-            {services.map((s) => <a href={`/services/${s.slug}`}>{s.nav}</a>)}
-            <p class="drop__label">Specific engagements</p>
-            {engagements.map((s) => <a href={`/services/${s.slug}`}>{s.nav}</a>)}
+            {[...services, ...engagements].filter((s) => s.slug !== 'speed-to-lead' && s.slug !== 'agentforce').map((s) => <a href={`/services/${s.slug}`}>{s.nav}</a>)}
           </div>
         </div>
 
+        <a href="/services/agentforce" aria-current={path === '/services/agentforce' ? 'page' : undefined}>Agentforce</a>
         <a href="/about" aria-current={path === '/about' ? 'page' : undefined}>About</a>
       </div>
       <a href="/contact" class="btn hdr__cta">Contact us</a>

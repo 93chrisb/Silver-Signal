@@ -1,0 +1,40 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { services } from '../../data/site';
+const service = services.find((s) => s.slug === 'agentforce')!;
+const faqs = [
+  { q: 'Do we need Data Cloud first?', a: 'Not always. Many agents work from standard Salesforce records. We check your data during the audit and tell you plainly if anything needs fixing before an agent can rely on it.' },
+  { q: 'Where do agents usually start?', a: 'With high-volume, low-risk work: answering common questions, booking and rescheduling, and qualifying new enquiries. Anything sensitive is routed to a person.' },
+  { q: 'How do you stop an agent getting things wrong?', a: 'Each agent has a narrow job, limited actions and clear hand-off rules. We test it against real examples in a sandbox before it goes live, and keep reviewing its conversations afterwards.' },
+  { q: 'Can you help with licensing?', a: 'Yes. We can review what you are being quoted and check it matches the agents you actually plan to run.' },
+];
+---
+<ServiceLayout service={service} faqs={faqs}>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">Where it helps</p>
+      <ul class="rows">
+        <li>Service teams answering the same questions every day.</li>
+        <li>Booking, rescheduling and reminders that take up staff time.</li>
+        <li>New enquiries that need qualifying before a person picks them up.</li>
+        <li>Staff who need quick answers from records, policies or past cases.</li>
+      </ul>
+
+      <p class="eyebrow" style="margin-top:2.6rem;">What we do</p>
+      <ul class="rows">
+        <li>Pick the first use cases, based on volume, risk and value.</li>
+        <li>Check the data and permissions the agent will depend on.</li>
+        <li>Design each agent's topics, actions and hand-off rules.</li>
+        <li>Test against real examples in a sandbox, then roll out in stages.</li>
+        <li>Track accuracy and hand-offs after go-live, and tune as you go.</li>
+      </ul>
+
+      <p class="eyebrow" style="margin-top:2.6rem;">How we keep it safe</p>
+      <ul class="rows">
+        <li>Agents only see and change what their job needs.</li>
+        <li>A person approves anything that matters, such as refunds or legal advice.</li>
+        <li>Every conversation is logged in Salesforce so you can review it.</li>
+      </ul>
+    </div>
+  </section>
+</ServiceLayout>

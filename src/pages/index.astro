@@ -6,11 +6,12 @@ const heroFacts = [
   { v: 'Fixed price', n: 'Scope and cost agreed in writing before work starts' },
   { v: 'Senior-led', n: 'The architect who scopes the work builds it' },
   { v: 'Documented', n: 'Everything we build is handed over so your team can own it' },
+  { v: '15', n: 'Salesforce certifications held across the team' },
 ];
 
 const auditItems = [
   'A review of your org, data and automation',
-  'Where enquiries stall and time is lost',
+  'Where processes break and time is lost',
   'A written fix list, most valuable first',
   'A 30-minute call to walk through the findings',
 ];
@@ -25,7 +26,7 @@ const services = [
     p: 'Journeys, segments and tracking set up so each campaign can be traced to the deals it produced.' },
   { h: 'Data Cloud and reporting', href: '/services/revenue-engine-build',
     p: 'Duplicates merged, data joined up across systems, and dashboards leadership can rely on.' },
-  { h: 'Agentforce', href: '/services/implementation-development',
+  { h: 'Agentforce', href: '/services/agentforce',
     p: 'AI agents that answer, book and qualify, with a person approving anything that matters.' },
   { h: 'Support and integrations', href: '/services/managed-services',
     p: 'Monthly support, health checks, and connections to tools like HubSpot, DocuSign and NetSuite.' },
@@ -40,10 +41,15 @@ const steps = [
 ];
 
 const industries = [
-  { h: 'Legal', p: 'Intake, speed to lead, case pipelines and marketing attribution.' },
-  { h: 'Technology and SaaS', p: 'Sales Cloud, quote-to-cash and integrations.' },
-  { h: 'Professional services', p: 'Client onboarding, service requests and reporting.' },
+  { h: 'Financial services', p: 'Client onboarding, service requests and compliance-friendly reporting.' },
+  { h: 'Healthcare', p: 'Patient and member service, bookings and secure case handling.' },
+  { h: 'Retail and ecommerce', p: 'Marketing Cloud journeys, customer service and loyalty data.' },
+  { h: 'Technology and SaaS', p: 'Sales Cloud, quote-to-cash and product integrations.' },
+  { h: 'Professional services', p: 'Client intake, matter and project pipelines, and reporting.' },
+  { h: 'Legal', p: 'Intake, case pipelines and marketing attribution.' },
 ];
+
+const platforms = ['Sales Cloud', 'Service Cloud', 'Marketing Cloud', 'Data Cloud', 'Agentforce', 'Experience Cloud', 'Slack', 'MuleSoft', 'Tableau', 'HubSpot', 'DocuSign', 'NetSuite'];
 
 const certs = [
   { f: 'agentforce-specialist', n: 'Agentforce Specialist' },
@@ -150,21 +156,11 @@ const schema = [
       </div>
     </section>
 
-    <!-- 4. Case study: full-bleed, biggest shift on the page -->
-    <section class="hp-case" id="results">
-      <div class="wrap hp-case__in">
-        <div class="hp-case__copy">
-          <p class="hp-label hp-label--light">Case study · Legal</p>
-          <h2>Six hours to four minutes</h2>
-          <p>A personal injury firm spending heavily on paid search was calling new enquiries back the next morning. By then, many had signed with another firm.</p>
-          <p>We rebuilt intake in Salesforce. Every new enquiry now lands in one queue and goes straight to whoever is free. If nobody answers, a follow-up goes out automatically.</p>
-          <a href="/services/speed-to-lead" class="hp-btn hp-btn--white">How we did it</a>
-        </div>
-        <dl class="hp-case__stats">
-          <div><dt>4 min</dt><dd>Lead response, down from 6 hours</dd></div>
-          <div><dt>+38%</dt><dd>Appointments booked</dd></div>
-          <div><dt>$1.2M</dt><dd>Pipeline in the first 12 months</dd></div>
-        </dl>
+    <!-- 4. Platforms -->
+    <section class="hp-plat" aria-labelledby="plat-h">
+      <div class="wrap hp-plat__in">
+        <p class="hp-label" id="plat-h">Platforms we work with</p>
+        <ul>{platforms.map((p) => <li>{p}</li>)}</ul>
       </div>
     </section>
 
@@ -291,7 +287,8 @@ const schema = [
   .hp-audit__note { margin: .8rem 0 0; font-size: var(--t-1); color: #5A6B80; text-align: center; }
 
   .hp-facts { display: grid; gap: 1.6rem; margin: var(--s-md) 0 0; padding-top: 2rem; border-top: 1px solid #D3DCE7; }
-  @media (min-width: 760px) { .hp-facts { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 760px) { .hp-facts { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .hp-facts { grid-template-columns: repeat(4, 1fr); } }
   .hp-facts dt { font-family: var(--font-sans); font-size: var(--t2); font-weight: 600; color: var(--ss-navy); letter-spacing: -.01em; }
   .hp-facts dd { margin: .3rem 0 0; font-size: .9rem; line-height: 1.45; color: var(--ss-body); max-width: 26em; }
 
@@ -338,7 +335,15 @@ const schema = [
   .hp-services__h { font-family: var(--font-sans); font-size: var(--t1); font-weight: 600; color: var(--ss-navy); }
   .hp-services__p { color: var(--ss-body); line-height: 1.6; max-width: 40em; }
 
-  /* 4. Case study */
+  /* 4. Platforms */
+  .hp-plat { background: var(--ss-mist); padding-block: var(--s-sm); }
+  .hp-plat__in { display: grid; gap: 1rem 3rem; align-items: center; }
+  @media (min-width: 980px) { .hp-plat__in { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+  .hp-plat .hp-label { margin: 0; }
+  .hp-plat ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .hp-plat li { background: #fff; border: 1px solid #D3DCE7; border-radius: 6px; padding: 6px 12px; font-size: .92rem; font-weight: 500; color: var(--ss-navy); }
+
+  /* (case study styles kept for reuse when real client stories are added) */
   .hp-case { background: var(--ss-navy); padding-block: var(--s-xl); }
   .hp-case__in { display: grid; gap: 3.5rem; align-items: center; }
   @media (min-width: 980px) { .hp-case__in { grid-template-columns: 1.15fr 1fr; gap: 6rem; } }

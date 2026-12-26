@@ -13,13 +13,13 @@ const main = [
     p: 'Journeys, segments and tracking set up so each campaign can be traced to the deals it produced.' },
   { h: 'Data Cloud and reporting', href: '/services/revenue-engine-build',
     p: 'Duplicates merged, data joined up across systems, and dashboards leadership can rely on.' },
-  { h: 'Agentforce', href: '/services/implementation-development',
+  { h: 'Agentforce', href: '/services/agentforce',
     p: 'AI agents that answer, book and qualify, with a person approving anything that matters.' },
   { h: 'Support and integrations', href: '/services/managed-services',
     p: 'Monthly support, health checks, and connections to tools like HubSpot, DocuSign and NetSuite.' },
 ];
 
-const mainSlugs = ['implementation-development', 'revenue-engine-build', 'managed-services'];
+const mainSlugs = ['agentforce', 'implementation-development', 'revenue-engine-build', 'managed-services'];
 const also = [...services, ...engagements].filter((s) => !mainSlugs.includes(s.slug));
 
 const schema = [

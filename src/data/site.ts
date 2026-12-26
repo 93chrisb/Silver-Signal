@@ -5,7 +5,7 @@ export const site = {
   url: 'https://silversignal.ai',
   tagline: 'Salesforce-led revenue systems.',
   description:
-    'Independent Salesforce consultancy. We fix the CRM your pipeline runs on, then hand it back working.',
+    'Boutique Salesforce consultancy. We design, build and support Salesforce across sales, service and marketing.',
   booking: 'https://cal.com/silversignal/audit',
   form: 'https://formspree.io/f/xkoklypl',
   email: 'hello@silversignal.ai',
@@ -35,6 +35,18 @@ export type Service = {
  * These are the top-level services in the nav and the /services/ index.
  */
 export const services: Service[] = [
+  {
+    slug: 'agentforce',
+    nav: 'Agentforce',
+    title: 'Agentforce',
+    h1: 'AI agents in Salesforce that your team can trust.',
+    metaTitle: 'Agentforce Consulting and Implementation | Silver Signal',
+    metaDescription:
+      'Agentforce consulting and implementation. Use-case selection, data readiness, agent design, testing and rollout, with people approving what matters.',
+    summary:
+      'AI agents that answer, book and qualify inside Salesforce, built on clean data and tested before they talk to a customer.',
+    buyer: 'You want AI agents working in Salesforce, but need them to be accurate, safe and worth the licence cost.',
+  },
   {
     slug: 'implementation-development',
     nav: 'Implementation & Development',
