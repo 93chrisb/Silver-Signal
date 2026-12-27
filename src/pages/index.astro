@@ -2,39 +2,37 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
-const heroFacts = [
-  { v: 'Senior-led', n: 'Architect on every project' },
-  { v: 'Documented', n: 'Handed over in full' },
-  { v: '15', n: 'Salesforce certifications' },
+/* Layout and writing pattern after spauldingridge.com: statement headline, proof strip,
+   positioning line with three results, tabbed "what we do", platforms, FAQ, close. */
+
+const results = [
+  { b: 'Clarity', t: 'across your pipeline, cases and campaigns' },
+  { b: 'Adoption', t: 'from teams who use Salesforce every day' },
+  { b: 'Time', t: 'back from manual work and workarounds' },
 ];
 
-/* Broad platform areas, equal weight. Specific packages live on /services. */
-const services = [
-  { h: 'Sales Cloud', href: '/services/implementation-development',
-    p: 'Pipeline, routing, forecasting and quoting.' },
-  { h: 'Service Cloud', href: '/services/implementation-development',
-    p: 'Cases, queues, Voice and knowledge.' },
-  { h: 'Marketing Cloud', href: '/services/implementation-development',
-    p: 'Journeys, segments and campaign tracking.' },
-  { h: 'Data Cloud and reporting', href: '/services/revenue-engine-build',
-    p: 'Clean, joined-up data and dashboards you can trust.' },
-  { h: 'Agentforce', href: '/services/agentforce',
-    p: 'AI agents that answer, book and qualify.' },
-  { h: 'Support and integrations', href: '/services/managed-services',
-    p: 'Monthly support and connected tools.' },
+const tabs = [
+  { id: 'assess', name: 'Assess', h: 'Assessing your Salesforce org and processes',
+    p: 'We review your setup, data and automation, find where leads and time are lost, and give you a written fix list, most valuable first.',
+    href: '/services/health-check', chip: 'Reviewing your org' },
+  { id: 'design', name: 'Design', h: 'Designing the right solution before anything is built',
+    p: 'We map how your teams sell, serve and market, then agree a fixed scope, timeline and price in writing.',
+    href: '/services/advisory', chip: 'Scoping the work' },
+  { id: 'build', name: 'Build', h: 'Building across Sales, Service, Marketing and Data Cloud',
+    p: 'Short sprints in a sandbox, with a demo at the end of each one, so you see progress every week.',
+    href: '/services/implementation-development', chip: 'Building in sprints' },
+  { id: 'automate', name: 'Automate', h: 'Putting AI to work with Agentforce',
+    p: 'AI agents that answer, book and qualify inside Salesforce, with a person approving anything that matters.',
+    href: '/services/agentforce', chip: 'Deploying agents' },
+  { id: 'support', name: 'Support', h: 'Supporting and improving it every month',
+    p: 'A monthly support plan, or a clean hand-back to your own admin with everything documented.',
+    href: '/services/managed-services', chip: 'Keeping it running' },
 ];
 
-const steps = [
-  { h: 'Audit', p: 'A free review of your org.' },
-  { h: 'Scope', p: 'Fixed scope and price.' },
-  { h: 'Build', p: 'Short sprints, regular demos.' },
-  { h: 'Go-live', p: 'Deploy, train, document.' },
-  { h: 'After', p: 'Ongoing support or hand-back.' },
+const platformRows = [
+  ['Sales Cloud', 'Service Cloud', 'Marketing Cloud', 'Data Cloud', 'Agentforce', 'Experience Cloud', 'Service Cloud Voice'],
+  ['Slack', 'MuleSoft', 'Tableau', 'HubSpot', 'DocuSign', 'NetSuite', 'Google Ads'],
 ];
-
-const industries = ['Financial services', 'Healthcare', 'Retail and ecommerce', 'Technology and SaaS', 'Professional services', 'Legal'];
-
-const platforms = ['Sales Cloud', 'Service Cloud', 'Marketing Cloud', 'Data Cloud', 'Agentforce', 'Experience Cloud', 'Slack', 'MuleSoft', 'Tableau', 'HubSpot', 'DocuSign', 'NetSuite'];
 
 const certs = [
   { f: 'agentforce-specialist', n: 'Agentforce Specialist' },
@@ -77,103 +75,94 @@ const schema = [
   schema={schema}
 >
   <div class="hp">
-    <!-- 1. Hero -->
+    <!-- 1. Hero: statement headline, one line, buttons, proof strip -->
     <section class="hp-hero">
       <div class="wrap hp-hero__in">
-        <p class="hp-label hp-hero__label">Boutique Salesforce consultancy</p>
-        <h1>Salesforce and AI consulting, built around your business.</h1>
+        <h1><span class="hp-hero__light">Salesforce and AI consulting,</span> built around your business.</h1>
         <p class="hp-lede">We design, build and support Salesforce, from Sales Cloud to Agentforce.</p>
         <p class="hp-actions hp-hero__actions">
           <a href={site.booking} class="hp-btn hp-btn--white">Book a free audit <span aria-hidden="true">›</span></a>
           <a href="#services" class="hp-btn hp-btn--ghostlight">Our services</a>
         </p>
       </div>
-      <!-- Dotted globe with floating labels, after the Oyster HR layout -->
-      <div class="hp-globe" aria-hidden="true">
-        <div class="hp-globe__dots"></div>
-        <span class="hp-chip" style="left:22%;top:40%">Sales Cloud</span>
-        <span class="hp-chip" style="left:35%;top:20%">Service Cloud</span>
-        <span class="hp-chip" style="left:50%;top:48%">Agentforce</span>
-        <span class="hp-chip" style="left:64%;top:18%">Marketing Cloud</span>
-        <span class="hp-chip" style="left:77%;top:42%">Data Cloud</span>
-        <span class="hp-chip" style="left:33%;top:74%">Integrations</span>
-        <span class="hp-chip" style="left:67%;top:76%">Support</span>
+      <div class="hp-hero__proof">
+        <p class="hp-hero__prooflabel">Salesforce certified team:</p>
+        <div class="hp-marquee">
+          <div class="hp-marquee__track">
+            {[...certs, ...certs].map((c, i) => (
+              <img src={`/images/certs/${c.f}.webp`} alt={i < certs.length ? `Salesforce Certified ${c.n}` : ''} aria-hidden={i < certs.length ? undefined : 'true'} width="240" height="240" loading="lazy" />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Certifications (tight band, related to hero) -->
-    <section class="hp-creds" aria-labelledby="creds-h">
+    <!-- 2. Positioning line and three results -->
+    <section class="hp-pos">
       <div class="wrap">
-        <p class="hp-label hp-creds__label" id="creds-h">Salesforce certified team</p>
-      </div>
-      <div class="hp-marquee">
-        <div class="hp-marquee__track">
-          {[...certs, ...certs].map((c, i) => (
-            <img src={`/images/certs/${c.f}.webp`} alt={i < certs.length ? `Salesforce Certified ${c.n}` : ''} aria-hidden={i < certs.length ? undefined : 'true'} width="240" height="240" loading="lazy" />
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Services: sidebar + six equal areas -->
-    <section class="hp-sec hp-sec--xl" id="services">
-      <div class="wrap hp-split">
-        <div class="hp-split__side">
-          <h2>What we do</h2>
-          <p class="hp-intro">New builds, rebuilds and ongoing support. Fixed price, agreed up front.</p>
-          <a href="/services" class="hp-link">All services <span aria-hidden="true">→</span></a>
-        </div>
-        <ol class="hp-services">
-          {services.map((s) => (
-            <li>
-              <a href={s.href}>
-                <span class="hp-services__h">{s.h}</span>
-                <span class="hp-services__p">{s.p}</span>
-              </a>
+        <p class="hp-pos__line">Silver Signal combines the focus of a boutique consultancy with the depth of a certified Salesforce team. <strong>The results:</strong></p>
+        <ul class="hp-results">
+          {results.map((r, i) => (
+            <li class={`hp-results__card hp-results__card--${i + 1}`}>
+              <span class="hp-results__icon" aria-hidden="true"></span>
+              <p><strong>{r.b}</strong> {r.t}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. What we do: tabs inside a navy panel -->
+    <section class="hp-do" id="services">
+      <div class="wrap">
+        <div class="hp-do__panel">
+          <p class="hp-eyebrow hp-eyebrow--light">What we do</p>
+          <h2>Silver Signal helps you get more from Salesforce by:</h2>
+          <div class="hp-tabs" role="tablist" aria-label="What we do">
+            {tabs.map((t, i) => (
+              <button class="hp-tabs__btn" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.name}</button>
+            ))}
+          </div>
+          {tabs.map((t, i) => (
+            <div class="hp-tabpanel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
+              <div class="hp-tabpanel__copy">
+                <p class="hp-eyebrow">{t.name}</p>
+                <h3>{t.h}</h3>
+                <p>{t.p}</p>
+                <a href={t.href} class="hp-more">Learn more <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="hp-tabpanel__art" aria-hidden="true">
+                <span class="hp-ring hp-ring--1"></span><span class="hp-ring hp-ring--2"></span><span class="hp-ring hp-ring--3"></span>
+                <span class="hp-core"></span>
+                <span class="hp-chip">{t.chip}</span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
     <!-- 4. Platforms -->
-    <section class="hp-plat" aria-labelledby="plat-h">
-      <div class="wrap hp-plat__in">
-        <p class="hp-label" id="plat-h">Platforms we work with</p>
-        <ul>{platforms.map((p) => <li>{p}</li>)}</ul>
-      </div>
-    </section>
-
-    <!-- 5. Process + who we work with (one group, tighter gap between them) -->
-    <section class="hp-sec hp-sec--xl hp-sec--flushbottom" id="about">
+    <section class="hp-plat">
       <div class="wrap">
-        <div class="hp-split hp-split--head">
-          <h2>How a project runs</h2>
-          <p class="hp-intro">Five steps, every project.</p>
-        </div>
-        <ol class="hp-steps">
-          {steps.map((s, i) => (
-            <li><span class="hp-steps__n">{String(i + 1).padStart(2, '0')}</span><h3>{s.h}</h3><p>{s.p}</p></li>
-          ))}
-        </ol>
+        <p class="hp-eyebrow hp-eyebrow--center">Our platforms</p>
+        <h2 class="hp-center">The right Salesforce products, connected to the tools you already use.</h2>
       </div>
+      {platformRows.map((row, r) => (
+        <div class="hp-plat__row">
+          <div class={`hp-plat__track${r === 1 ? ' hp-plat__track--rev' : ''}`}>
+            {[...row, ...row].map((n, i) => <span class="hp-plat__tile" aria-hidden={i >= row.length ? 'true' : undefined}>{n}</span>)}
+          </div>
+        </div>
+      ))}
     </section>
 
-    <section class="hp-sec hp-sec--md">
-      <div class="wrap hp-split">
-        <div class="hp-split__side">
-          <h2 class="hp-h3">Who we work with</h2>
-        </div>
-        <ul class="hp-tags">{industries.map((d) => <li>{d}</li>)}</ul>
-      </div>
-    </section>
-
-    <!-- 6. FAQ -->
-    <section class="hp-sec hp-sec--lg hp-sec--mist" id="faq">
-      <div class="wrap hp-split">
-        <div class="hp-split__side">
-          <h2>Questions</h2>
-          <p class="hp-intro">Anything else, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <!-- 5. FAQ -->
+    <section class="hp-faqsec" id="faq">
+      <div class="wrap hp-faqsec__in">
+        <div>
+          <p class="hp-eyebrow">Questions</p>
+          <h2>What clients ask before they start.</h2>
         </div>
         <div class="hp-faq">
           {faqs.map((f) => (
@@ -186,26 +175,50 @@ const schema = [
       </div>
     </section>
 
-    <!-- 7. Close -->
+    <!-- 6. Close -->
     <section class="hp-close" id="contact">
-      <div class="wrap hp-close__in">
-        <div>
-          <h2>Not sure where to start?</h2>
-          <p>The audit is free and takes 30 minutes. You keep the fix list whether or not you work with us.</p>
+      <div class="wrap">
+        <div class="hp-close__panel">
+          <p class="hp-eyebrow hp-eyebrow--light">Start here</p>
+          <h2>See where your Salesforce stands.</h2>
+          <p>A free 30-minute audit. You keep the fix list whether or not you work with us.</p>
+          <p class="hp-actions">
+            <a href={site.booking} class="hp-btn hp-btn--white">Book the free audit</a>
+            <a href={`mailto:${site.email}`} class="hp-btn hp-btn--ghostlight">Email a question first</a>
+          </p>
         </div>
-        <p class="hp-actions">
-          <a href={site.booking} class="hp-btn hp-btn--white">Book the free audit</a>
-          <a href={`mailto:${site.email}`} class="hp-btn hp-btn--ghostlight">Email a question first</a>
-        </p>
       </div>
     </section>
   </div>
 </Base>
 
+<script>
+  // Tabs: click or use arrow keys to switch panels
+  document.querySelectorAll('.hp-tabs').forEach((list) => {
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    const show = (tab) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        show(next); next.focus();
+      });
+    });
+  });
+</script>
+
 <style>
-  /* Homepage only: header CTA steps back so the hero button leads */
   /* Homepage only: header sits on the dark hero */
-  :global(.hdr) { background: #020507 !important; border-bottom-color: rgba(165,199,224,.12) !important; }
+  :global(.hdr) { background: #020507 !important; border-bottom-color: rgba(165,199,224,.10) !important; }
   :global(.hdr__brand), :global(.hdr__brand:hover) { color: #fff !important; }
   :global(.hdr__name .grad) { color: #539AC1 !important; }
   :global(.hdr__pill) { background: rgba(217,234,246,.07) !important; border: 1px solid rgba(165,199,224,.14); }
@@ -216,190 +229,133 @@ const schema = [
   :global(.hdr__cta:hover) { background: rgba(217,234,246,.1) !important; color: #fff !important; }
   @media (max-width: 980px) { :global(.drop__menu a) { color: #D9EAF6 !important; } :global(.drop__menu a:hover) { background: transparent !important; color: #fff !important; } }
 
-  /* Type scale: 1.25 ratio from 16px. Larger steps get tighter tracking. */
   .hp {
-    --t-1: .8rem;    /* 12.8  labels, small print        */
-    --t0: 1rem;      /* 16    body                       */
-    --t1: 1.25rem;   /* 20    lede, card titles          */
-    --t2: 1.563rem;  /* 25    sub-section headings       */
-    --t3: 1.953rem;  /* 31    lead service title         */
-    --t4: 2.441rem;  /* 39    section headings           */
-    --t5: 3.052rem;  /* 49    case study numbers         */
-    --t6: 3.815rem;  /* 61    page headline              */
-    /* Vertical rhythm */
-    --s-sm: 40px; --s-md: 64px; --s-lg: 96px; --s-xl: 128px;
+    --ink: #020507; --navy: #0F1E33; --deep: #033051; --mid: #0D4669; --blue: #235D94;
+    --sky: #539AC1; --pale: #A5C7E0; --ice: #D9EAF6; --mist: #EEF2F7;
     color: var(--ss-navy); background: #fff; font-family: var(--font-body);
   }
   .hp h1, .hp h2, .hp h3 { font-family: var(--font-sans); color: var(--ss-navy); font-weight: 600; }
   .hp p { max-width: none; }
-  .hp a:not(.hp-btn) { color: var(--ss-blue); }
+  .hp h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.15; letter-spacing: -.02em; margin: 0; max-width: 22ch; }
+  .hp-center { text-align: center; margin-inline: auto !important; }
+  .hp-eyebrow { font-family: var(--font-body); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A6B80; margin: 0 0 1rem; }
+  .hp-eyebrow--light { color: var(--pale); }
+  .hp-eyebrow--center { text-align: center; }
 
-  .hp-label { font-family: var(--font-mono); font-size: var(--t-1); font-weight: 500; letter-spacing: .04em; color: #5A6B80; margin: 0 0 1rem; }
-  .hp-label--blue { color: var(--ss-blue); }
-  .hp-label--light { color: var(--ss-blue-3); }
-
-  /* Buttons: one primary per view; every state defined */
-  .hp-btn { display: inline-block; background: var(--ss-navy); color: #fff; border: 1.5px solid var(--ss-navy); border-radius: 6px;
-            padding: 13px 22px; font-weight: 600; font-size: var(--t0); text-decoration: none; text-align: center;
+  /* Buttons */
+  .hp-btn { display: inline-block; border: 1.5px solid transparent; border-radius: 999px; padding: 13px 24px;
+            font-weight: 600; font-size: 1rem; text-decoration: none; text-align: center;
             transition: background-color .15s ease, border-color .15s ease, transform .05s ease; }
-  .hp-btn:hover { background: var(--ss-navy-2); border-color: var(--ss-navy-2); color: #fff; }
   .hp-btn:active { transform: translateY(1px); }
-  .hp-btn:focus-visible, .hp summary:focus-visible, .hp-services a:focus-visible { outline: 3px solid var(--ss-blue-2); outline-offset: 3px; }
-  .hp-btn--line { background: transparent; color: var(--ss-navy); }
-  .hp-btn--line:hover { background: var(--ss-navy); color: #fff; }
+  .hp-btn:focus-visible, .hp summary:focus-visible, .hp-tabs__btn:focus-visible, .hp-more:focus-visible { outline: 3px solid var(--ss-blue-2); outline-offset: 3px; }
   .hp-btn--white { background: #fff; color: var(--ss-navy); border-color: #fff; }
   .hp-btn--white:hover { background: var(--ss-mist-2); border-color: var(--ss-mist-2); color: var(--ss-navy); }
-  .hp-btn--ghostlight { background: transparent; color: #fff; border-color: var(--ss-blue-2); }
-  .hp-btn--ghostlight:hover { background: var(--ss-panel); color: #fff; }
-  .hp-case .hp-btn:focus-visible, .hp-close .hp-btn:focus-visible { outline-color: #fff; }
-  .hp-btn--full { display: block; width: 100%; }
-  .hp-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0; }
-  .hp-link { font-weight: 600; text-decoration: none; }
-  .hp-link:hover { text-decoration: underline; }
+  .hp-btn--ghostlight { background: transparent; color: #fff; border-color: rgba(165,199,224,.45); }
+  .hp-btn--ghostlight:hover { background: rgba(217,234,246,.1); color: #fff; }
+  .hp-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
 
-  /* 1. Hero: centred, after the Oyster HR layout, in Silver Signal colours */
+  /* 1. Hero: dark card with rounded bottom, centred statement, proof strip inside */
   .hp-hero {
-    --h-ink: #020507; --h-deep: #033051; --h-mid: #0D4669; --h-blue: #235D94;
-    --h-sky: #539AC1; --h-pale: #A5C7E0; --h-ice: #D9EAF6;
-    position: relative; overflow: hidden; text-align: center;
+    position: relative; overflow: hidden; text-align: center; color: var(--ice);
+    border-radius: 0 0 32px 32px;
     background:
-      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(13,70,105,.8), transparent 70%),
-      var(--h-ink);
-    padding-top: clamp(80px, 10vw, 128px); color: var(--h-ice);
+      radial-gradient(ellipse 60% 70% at 70% 20%, rgba(35,93,148,.55), transparent 70%),
+      radial-gradient(ellipse 50% 60% at 15% 90%, rgba(13,70,105,.7), transparent 70%),
+      var(--ink);
+    padding-top: clamp(88px, 11vw, 140px);
   }
-  .hp-hero__in { position: relative; z-index: 2; }
-  .hp-hero__label { color: var(--h-pale); }
-  .hp-hero h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -.025em; margin: 0 auto 1.4rem; max-width: 20ch; }
-  .hp-hero .hp-lede { font-size: var(--t1); line-height: 1.6; color: var(--h-pale); margin: 0 auto 2.4rem; max-width: 32em !important; }
+  .hp-hero h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 auto 1.4rem; max-width: 26ch; }
+  .hp-hero__light { display: block; font-weight: 400; color: var(--ice); }
+  .hp-hero .hp-lede { font-size: 1.15rem; line-height: 1.6; color: var(--pale); margin: 0 auto 2.2rem; max-width: 32em; }
   .hp-hero__actions { justify-content: center; }
   .hp-hero .hp-btn:focus-visible { outline-color: #fff; }
-
-  /* Dotted globe: the top of a large circle filled with dots, fading out at the edges */
-  .hp-globe { position: relative; height: clamp(260px, 32vw, 400px); margin-top: clamp(40px, 6vw, 72px); }
-  .hp-globe__dots {
-    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
-    width: min(1400px, 150vw); aspect-ratio: 1; border-radius: 50%;
-    background-image: radial-gradient(circle, rgba(165,199,224,.42) 1.2px, transparent 1.6px);
-    background-size: 14px 14px;
-    -webkit-mask-image: radial-gradient(ellipse 48% 30% at 50% 0%, #000 0%, #000 45%, transparent 100%);
-    mask-image: radial-gradient(ellipse 48% 30% at 50% 0%, #000 0%, #000 45%, transparent 100%);
-    box-shadow: inset 0 2px 0 rgba(83,154,193,.25);
-  }
-  .hp-chip {
-    position: absolute; transform: translate(-50%, -50%); z-index: 1; white-space: nowrap;
-    display: inline-flex; align-items: center; gap: .5rem;
-    padding: 6px 12px 6px 10px; border-radius: 8px; font-size: .85rem; font-weight: 500;
-    color: var(--h-ice); background: rgba(3,48,81,.75); border: 1px solid rgba(165,199,224,.22);
-    backdrop-filter: blur(4px);
-  }
-  .hp-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--h-sky);
-                     box-shadow: 0 0 0 4px rgba(83,154,193,.2), 0 0 12px rgba(83,154,193,.8); }
-  @media (max-width: 640px) {
-    .hp-chip { font-size: .72rem; padding: 4px 8px; }
-    .hp-chip:nth-of-type(n+6) { display: none; }
-  }
-
-  /* 2. Certifications */
-  .hp-creds { padding-block: var(--s-sm); border-bottom: 1px solid #E6EBF2; overflow: hidden; }
-  .hp-creds__label { margin-bottom: 1.4rem; }
+  .hp-hero__proof { margin-top: clamp(64px, 8vw, 96px); padding-bottom: 40px; }
+  .hp-hero__prooflabel { font-weight: 600; color: #fff; margin: 0 0 1.2rem; }
   .hp-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
                 mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .hp-marquee__track { display: flex; align-items: center; gap: 20px; width: max-content; animation: hp-scroll 45s linear infinite; }
-  .hp-marquee__track img { height: 96px; width: 96px; flex: none; display: block; }
-  @keyframes hp-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 10px)); } }
-  @media (prefers-reduced-motion: reduce) {
-    .hp-marquee__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; padding-inline: 20px; }
-    .hp-marquee__track img[aria-hidden="true"] { display: none; }
-  }
+  .hp-marquee__track { display: flex; align-items: center; gap: 22px; width: max-content; animation: hp-scroll 50s linear infinite; }
+  .hp-marquee__track img { height: 76px; width: 76px; flex: none; display: block; }
+  @keyframes hp-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 11px)); } }
 
-  /* Section rhythm: related sections tighter, major shifts wider */
-  .hp-sec { padding-block: var(--s-lg); }
-  .hp-sec--xl { padding-block: var(--s-xl); }
-  .hp-sec--lg { padding-block: var(--s-lg); }
-  .hp-sec--md { padding-block: var(--s-md); }
-  .hp-sec--flushbottom { padding-bottom: var(--s-md); border-bottom: 1px solid #E6EBF2; }
-  .hp-sec--mist { background: var(--ss-mist); }
-  .hp h2 { font-size: var(--t4); line-height: 1.1; letter-spacing: -.02em; margin: 0; }
-  .hp .hp-h3 { font-size: var(--t2); }
-  .hp-intro { margin: 1rem 0 1.4rem; font-size: 1.05rem; line-height: 1.6; color: var(--ss-body); }
+  /* 2. Positioning + results */
+  .hp-pos { padding-block: clamp(80px, 10vw, 120px); }
+  .hp-pos__line { text-align: center; font-family: var(--font-sans); font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.4; font-weight: 500;
+                  margin: 0 auto 3rem; max-width: 30em;
+                  background: linear-gradient(90deg, var(--sky), var(--blue) 45%, var(--ss-navy)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hp-pos__line strong { font-weight: 700; }
+  .hp-results { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 1rem; max-width: 1000px; }
+  @media (min-width: 760px) { .hp-results { grid-template-columns: repeat(3, 1fr); } }
+  .hp-results__card { position: relative; aspect-ratio: 1 / 1; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; color: #fff;
+                      background: radial-gradient(ellipse 80% 60% at 30% 30%, rgba(165,199,224,.55), transparent 60%), linear-gradient(160deg, var(--blue), var(--deep) 70%); }
+  @media (max-width: 759px) { .hp-results__card { aspect-ratio: auto; min-height: 200px; } }
+  .hp-results__card--2 { background: radial-gradient(ellipse 70% 70% at 70% 20%, rgba(165,199,224,.5), transparent 60%), linear-gradient(200deg, var(--blue), var(--deep) 75%); }
+  .hp-results__card--3 { background: radial-gradient(ellipse 80% 60% at 80% 80%, rgba(165,199,224,.45), transparent 60%), linear-gradient(140deg, var(--deep), var(--blue)); }
+  .hp-results__icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); position: relative; }
+  .hp-results__icon::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: #fff; }
+  .hp-results__card p { margin: 0; text-align: center; font-size: 1.15rem; line-height: 1.4; color: rgba(255,255,255,.9); }
+  .hp-results__card strong { color: #fff; font-weight: 700; }
 
-  /* Sidebar + content: the left column carries the heading and its argument */
-  .hp-split { display: grid; gap: 2rem 4rem; }
-  @media (min-width: 980px) {
-    .hp-split { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-    .hp-split__side { position: sticky; top: 110px; align-self: start; }
-  }
-  .hp-split--head { align-items: end; margin-bottom: 3rem; }
-  .hp-split--head .hp-intro { margin: 0; }
-
-  /* 3. Services: six equal areas */
-  .hp-services { list-style: none; margin: 0; padding: 0; border-top: 1px solid #D3DCE7; display: grid; column-gap: 2.5rem; }
-  @media (min-width: 720px) { .hp-services { grid-template-columns: 1fr 1fr; } }
-  .hp-services li { border-bottom: 1px solid #D3DCE7; }
-  .hp-services a { display: grid; gap: .4rem; padding: 1.8rem .2rem; text-decoration: none; border-radius: 4px; }
-  .hp-services a:hover .hp-services__h { color: var(--ss-blue); }
-  .hp-services .hp-label { margin: 0; }
-  .hp-services__h { font-family: var(--font-sans); font-size: var(--t1); font-weight: 600; color: var(--ss-navy); }
-  .hp-services__p { color: var(--ss-body); line-height: 1.6; max-width: 40em; }
+  /* 3. What we do */
+  .hp-do__panel { border-radius: 28px; padding: clamp(40px, 6vw, 72px); color: #fff;
+                  background: radial-gradient(ellipse 60% 60% at 100% 100%, rgba(35,93,148,.6), transparent 70%), var(--navy); }
+  .hp-do__panel h2 { color: #fff; max-width: 20ch; margin-bottom: 2.2rem; }
+  .hp-tabs { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: 5px; border-radius: 999px; background: rgba(217,234,246,.08); border: 1px solid rgba(165,199,224,.14); margin-bottom: 1.6rem; }
+  .hp-tabs__btn { font: inherit; font-weight: 500; font-size: .95rem; color: var(--ice); background: transparent; border: 0; border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+  .hp-tabs__btn:hover { color: #fff; background: rgba(217,234,246,.08); }
+  .hp-tabs__btn[aria-selected="true"] { background: #fff; color: var(--ss-navy); font-weight: 600; }
+  .hp-tabpanel { background: #fff; border-radius: 22px; padding: clamp(20px, 3vw, 28px); display: grid; gap: 2rem; align-items: center; color: var(--ss-navy); }
+  .hp-tabpanel[hidden] { display: none; }
+  @media (min-width: 900px) { .hp-tabpanel { grid-template-columns: 1fr 1fr; } }
+  .hp-tabpanel__copy { padding: clamp(8px, 2vw, 24px); }
+  .hp-tabpanel h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.25; margin: 0 0 .9rem; }
+  .hp-tabpanel p:not(.hp-eyebrow) { color: var(--ss-body); line-height: 1.65; margin: 0 0 1.4rem; font-size: 1.05rem; }
+  .hp-more { font-weight: 600; color: var(--ss-navy); text-decoration: none; display: inline-flex; gap: .5rem; align-items: center; border-radius: 4px; }
+  .hp-more span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ice); color: var(--ss-navy); font-size: .85rem; }
+  .hp-more:hover { color: var(--ss-blue); }
+  .hp-tabpanel__art { position: relative; min-height: 300px; border-radius: 18px; overflow: hidden; display: grid; place-items: center;
+                      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(165,199,224,.8), transparent 70%), linear-gradient(180deg, var(--navy), var(--blue)); }
+  .hp-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(217,234,246,.35); }
+  .hp-ring--1 { width: 120px; height: 120px; } .hp-ring--2 { width: 220px; height: 220px; } .hp-ring--3 { width: 330px; height: 330px; border-color: rgba(217,234,246,.18); }
+  .hp-core { position: relative; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); }
+  .hp-core::after { content: ""; position: absolute; inset: 22px; border-radius: 4px; background: #fff; transform: rotate(45deg); }
+  .hp-chip { position: absolute; left: calc(50% + 48px); top: calc(50% - 16px); white-space: nowrap; padding: 6px 12px; border-radius: 999px; font-size: .85rem;
+             color: #fff; background: rgba(2,5,7,.35); border: 1px solid rgba(217,234,246,.4); backdrop-filter: blur(4px); }
+  @media (max-width: 600px) { .hp-chip { left: 50%; top: calc(50% + 44px); transform: translateX(-50%); } }
 
   /* 4. Platforms */
-  .hp-plat { background: var(--ss-mist); padding-block: var(--s-sm); }
-  .hp-plat__in { display: grid; gap: 1rem 3rem; align-items: center; }
-  @media (min-width: 980px) { .hp-plat__in { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
-  .hp-plat .hp-label { margin: 0; }
-  .hp-plat ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .hp-plat li { background: #fff; border: 1px solid #D3DCE7; border-radius: 6px; padding: 6px 12px; font-size: .92rem; font-weight: 500; color: var(--ss-navy); }
+  .hp-plat { padding-block: clamp(88px, 10vw, 128px) clamp(64px, 8vw, 96px); overflow: hidden;
+             background: radial-gradient(ellipse 50% 35% at 50% 0%, rgba(165,199,224,.25), transparent 70%); }
+  .hp-plat h2 { margin-bottom: 2.6rem; }
+  .hp-plat__row { overflow: hidden; margin-bottom: 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .hp-plat__track { display: flex; gap: 14px; width: max-content; animation: hp-scroll 40s linear infinite; }
+  .hp-plat__track--rev { animation-direction: reverse; }
+  .hp-plat__tile { flex: none; padding: 18px 26px; border-radius: 16px; background: #fff; border: 1px solid #E1E8F1; box-shadow: 0 1px 0 rgba(15,30,51,.03);
+                   font-family: var(--font-sans); font-weight: 600; font-size: 1.05rem; color: var(--ss-navy); }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-marquee__track, .hp-plat__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; padding-inline: 20px; }
+    .hp-marquee__track img[aria-hidden="true"], .hp-plat__tile[aria-hidden="true"] { display: none; }
+  }
 
-  /* (case study styles kept for reuse when real client stories are added) */
-  .hp-case { background: var(--ss-navy); padding-block: var(--s-xl); }
-  .hp-case__in { display: grid; gap: 3.5rem; align-items: center; }
-  @media (min-width: 980px) { .hp-case__in { grid-template-columns: 1.15fr 1fr; gap: 6rem; } }
-  .hp-case h2 { color: #fff; margin-bottom: 1.4rem; }
-  .hp-case__copy p:not(.hp-label) { color: var(--ss-soft); font-size: 1.08rem; line-height: 1.65; margin: 0 0 1rem; }
-  .hp-case__copy .hp-btn { margin-top: 1rem; }
-  .hp-case__stats { margin: 0; display: grid; gap: 2rem; }
-  .hp-case__stats div { border-left: 2px solid var(--ss-blue-2); padding-left: 1.4rem; }
-  .hp-case__stats dt { font-family: var(--font-sans); font-size: var(--t5); font-weight: 500; color: var(--ss-mist-2); line-height: 1; letter-spacing: -.02em; }
-  .hp-case__stats dd { margin: .5rem 0 0; color: var(--ss-soft); }
-
-  /* 5. Process: a timeline, not cards */
-  .hp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
-  @media (min-width: 900px) { .hp-steps { grid-template-columns: repeat(5, 1fr); gap: 1.6rem; } }
-  .hp-steps li { border-top: 2px solid var(--ss-navy); padding-top: 1.2rem; }
-  .hp-steps li:first-child { border-top-color: var(--ss-blue); }
-  .hp-steps__n { font-family: var(--font-mono); font-size: var(--t-1); color: #5A6B80; }
-  .hp-steps h3 { font-size: var(--t1); margin: .5rem 0 .5rem; }
-  .hp-steps p { margin: 0; color: var(--ss-body); line-height: 1.55; font-size: 1rem; }
-
-.hp-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; align-self: center; }
-  .hp-tags li { border: 1px solid #D3DCE7; border-radius: 6px; padding: 8px 14px; font-weight: 500; color: var(--ss-navy); }
-  .hp-rows { margin: 0; }
-  .hp-rows div { display: grid; gap: .3rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid #E6EBF2; }
-  .hp-rows div:first-child { border-top: 1px solid #E6EBF2; }
-  @media (min-width: 640px) { .hp-rows div { grid-template-columns: 14rem 1fr; } }
-  .hp-rows dt { font-weight: 600; color: var(--ss-navy); }
-  .hp-rows dd { margin: 0; color: var(--ss-body); }
-
-  /* 6. FAQ */
-  .hp-faq details { border-bottom: 1px solid #D3DCE7; padding: 1.1rem 0; }
-  .hp-faq details:first-child { border-top: 1px solid #D3DCE7; }
-  .hp-faq summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; color: var(--ss-navy); list-style: none;
-                    display: flex; justify-content: space-between; gap: 1rem; border-radius: 4px; }
+  /* 5. FAQ */
+  .hp-faqsec { padding-block: clamp(64px, 8vw, 104px); }
+  .hp-faqsec__in { display: grid; gap: 2rem 4rem; }
+  @media (min-width: 980px) { .hp-faqsec__in { grid-template-columns: 1fr 1.6fr; } }
+  .hp-faqsec h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); max-width: 14ch; }
+  .hp-faq details { border-bottom: 1px solid #E6EBF2; padding: 1.15rem 0; }
+  .hp-faq details:first-child { border-top: 1px solid #E6EBF2; }
+  .hp-faq summary { cursor: pointer; font-weight: 600; font-size: 1.06rem; color: var(--ss-navy); list-style: none; display: flex; justify-content: space-between; gap: 1rem; border-radius: 4px; }
   .hp-faq summary::-webkit-details-marker { display: none; }
   .hp-faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--ss-blue); }
   .hp-faq details[open] summary::after { content: "–"; }
   .hp-faq summary:hover { color: var(--ss-blue); }
-  .hp-faq details p { margin: .8rem 0 0; color: var(--ss-body); line-height: 1.65; max-width: 44em; }
+  .hp-faq details p { margin: .8rem 0 0; color: var(--ss-body); line-height: 1.65; }
 
-  /* 7. Close */
-  .hp-close { background: var(--ss-navy); padding-block: var(--s-lg); }
-  .hp-close__in { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; }
-  .hp-close h2 { color: #fff; margin: 0 0 .8rem; }
-  .hp-close p:not(.hp-actions) { margin: 0; color: var(--ss-soft); font-size: 1.08rem; max-width: 36em; }
-
-  /* Phones: tighter rhythm; the offer card follows the headline and buttons */
-  @media (max-width: 979px) {
-    .hp-sec--xl, .hp-case { padding-block: 80px; }
-    .hp-sec--lg { padding-block: 64px; }
-  }
+  /* 6. Close */
+  .hp-close { padding-bottom: clamp(64px, 8vw, 104px); }
+  .hp-close__panel { border-radius: 28px; padding: clamp(48px, 7vw, 88px); text-align: center;
+                     background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(35,93,148,.6), transparent 70%), var(--ink); }
+  .hp-close__panel h2 { color: #fff; margin: 0 auto 1rem; }
+  .hp-close__panel p:not(.hp-actions):not(.hp-eyebrow) { color: var(--pale); font-size: 1.12rem; line-height: 1.6; margin: 0 auto 2.2rem; max-width: 32em; }
+  .hp-close__panel .hp-actions { justify-content: center; }
+  .hp-close .hp-btn:focus-visible { outline-color: #fff; }
 </style>
