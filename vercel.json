@@ -10,5 +10,19 @@
       "destination": "/sitemap-index.xml",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/v/:id/",
+      "destination": "/v/index.html"
+    },
+    {
+      "source": "/api/clip/",
+      "destination": "/api/clip"
+    },
+    {
+      "source": "/api/clip-activity/",
+      "destination": "/api/clip-activity"
+    }
   ]
 }

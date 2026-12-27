@@ -11,9 +11,11 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** Set on post-conversion / thank-you pages so crawlers skip them. */
   noindex?: boolean;
+  /** One page serving many addresses (/v/<id>/): leave out the single canonical address, analytics and the cookie banner. */
+  shared?: boolean;
 }
 
-const { title, description, schema = [], noindex = false } = Astro.props;
+const { title, description, schema = [], noindex = false, shared = false } = Astro.props;
 
 // Vercel serves every URL with a trailing slash (vercel.json trailingSlash:true).
 // The canonical has to match, or the /contact -> /contact/ 308 makes canonicals
@@ -65,7 +67,7 @@ import '@fontsource/ibm-plex-mono/500.css';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {!shared && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex,follow" />}
   <meta name="theme-color" content="#ffffff" />
 
@@ -73,13 +75,14 @@ import '@fontsource/ibm-plex-mono/500.css';
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
+  {!shared && <meta property="og:url" content={canonical} />}
   <meta property="og:image" content={site.ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={site.ogImage} />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
+  {!shared && <Fragment>
   <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
   <script is:inline define:vars={{ gaId }}>
     window.dataLayer = window.dataLayer || [];
@@ -92,6 +95,7 @@ import '@fontsource/ibm-plex-mono/500.css';
     gtag('config', gaId, { anonymize_ip: true });
   </script>
   <script is:inline defer src="/scripts/site-cookies.js"></script>
+  </Fragment>}
 
   <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
 </head>

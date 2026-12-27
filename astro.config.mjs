@@ -12,7 +12,7 @@ export default defineConfig({
     sitemap({
       // /thank-you is a post-conversion page. It should not be indexed and it
       // should not be in the sitemap. Anything else deemed private goes here.
-      filter: (page) => !/\/thank-you\/?$/.test(page),
+      filter: (page) => !/\/(thank-you|record|v)\/?$/.test(page),
       serialize(item) {
         return { ...item, lastmod };
       },
