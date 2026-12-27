@@ -1,0 +1,148 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import '../../styles/sections.css';
+
+const products = [
+  'Account Engagement', 'Agentforce', 'Data 360 (Data Cloud)', 'Experience Cloud',
+  'Field Service', 'Marketing Cloud Engagement', 'Marketing Cloud Next', 'MuleSoft',
+  'Platform and custom apps', 'Revenue Cloud and CPQ', 'Sales Cloud', 'Service Cloud',
+  'Service Cloud Voice', 'Slack', 'Tableau', 'Shield and security',
+];
+
+const lifecycle = [
+  { h: 'Agentforce', href: '/services/agentforce',
+    p: 'AI agents that answer questions, book appointments and qualify new enquiries inside Salesforce. We start with high-volume, low-risk work, test every agent against real examples, and keep a person in charge of anything that matters.' },
+  { h: 'Sales Cloud', href: '/services/implementation-development',
+    p: 'Lead and opportunity management, routing, forecasting and quoting, set up around how your team actually sells. Leadership gets a pipeline and forecast they can rely on.' },
+  { h: 'Service Cloud', href: '/services/implementation-development',
+    p: 'Cases, queues, knowledge and Service Cloud Voice, so every customer request is tracked from first contact to resolution, and calls, transcripts and cases sit in one place.' },
+  { h: 'Marketing Cloud', href: '/services/implementation-development',
+    p: 'Journeys, segments and tracking in Marketing Cloud Engagement and Marketing Cloud Next, so every campaign can be traced to the enquiries and revenue it produced.' },
+  { h: 'Data 360 (Data Cloud)', href: '/services/revenue-engine-build',
+    p: 'Customer data joined up across your systems into one profile that sales, service, marketing and AI can all use, with duplicates merged and fields that mean one thing.' },
+  { h: 'Experience Cloud', href: '/services/implementation-development',
+    p: 'Portals for customers and partners, connected to the same records your team works in, so people can help themselves and your team sees everything.' },
+  { h: 'Integrations', href: '/services/implementation-development',
+    p: 'MuleSoft and direct API connections to the tools you already use, such as HubSpot, DocuSign, NetSuite and Google Ads, so data moves without anyone retyping it.' },
+];
+
+const impact = [
+  { b: 'Clearer', t: 'reporting leadership can trust' },
+  { b: 'Faster', t: 'response to every customer' },
+  { b: 'Less', t: 'manual work for your teams' },
+];
+
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': `${site.url}/salesforce/#service`,
+    name: 'Salesforce consulting and implementation',
+    serviceType: 'Salesforce consulting',
+    provider: { '@id': `${site.url}/#organization` },
+    url: `${site.url}/salesforce/`,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Salesforce', item: `${site.url}/salesforce/` },
+    ],
+  },
+];
+---
+<Base
+  title="Salesforce Consulting and Implementation | Silver Signal"
+  description="Salesforce consulting across Sales Cloud, Service Cloud, Marketing Cloud, Data 360 and Agentforce. A certified team, fixed-price projects, led by a senior architect."
+  schema={schema}
+>
+  <div class="sx">
+    <section class="sx-hero">
+      <div class="wrap sx-hero__grid">
+        <div>
+          <p class="sx-eyebrow sx-eyebrow--light">Cloud applications</p>
+          <h1><span class="sx-hero__light">Salesforce and</span> Silver Signal</h1>
+          <p class="sx-hero__lede">Work with a certified Salesforce team and get your platform ready for growth.</p>
+          <p class="sx-actions">
+            <a href={site.booking} class="sx-btn sx-btn--white">Book a Salesforce audit <span aria-hidden="true">›</span></a>
+            <a href="#products" class="sx-btn sx-btn--ghost">Our Salesforce expertise</a>
+          </p>
+        </div>
+        <div class="sx-stats">
+          <div class="sx-stat"><strong>15</strong><span>Salesforce certifications</span></div>
+          <div class="sx-stat"><strong>Fixed</strong><span>price on every project</span></div>
+          <div class="sx-stat"><strong>Senior</strong><span>architect on every project</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sx-sec" id="products">
+      <div class="wrap">
+        <div class="sx-split">
+          <div>
+            <p class="sx-eyebrow">Our Salesforce expertise</p>
+            <h2 class="sx-h2">Your partner for Salesforce implementation and transformation</h2>
+          </div>
+          <p class="sx-intro">One complete, trusted view of your customers is what lets sales, service and marketing work as one team. We design, build and support Salesforce so your data is complete, your processes are simple, and your people can act on what they see.</p>
+        </div>
+        <ul class="sx-checks">
+          {products.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sx-sec--tight">
+      <div class="wrap">
+        <div class="sx-navy" style="padding: clamp(48px, 7vw, 96px) clamp(24px, 6vw, 80px);">
+          <div class="sx-split">
+            <div>
+              <p class="sx-eyebrow sx-eyebrow--light">Across the customer lifecycle</p>
+              <h2 class="sx-h2">We work with you at every stage of the customer journey</h2>
+            </div>
+            <div class="sx-acc">
+              {lifecycle.map((l, i) => (
+                <details open={i === 0}>
+                  <summary>{l.h}</summary>
+                  <div class="sx-acc__body">
+                    <p>{l.p}</p>
+                    <a href={l.href} class="sx-more sx-more--light">Read more <span aria-hidden="true">→</span></a>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sx-sec sx-wash">
+      <div class="wrap">
+        <p class="sx-eyebrow sx-center">The impact</p>
+        <h2 class="sx-h2 sx-center">What a well-run Salesforce gives your business</h2>
+        <p class="sx-intro sx-center" style="margin-bottom: 3rem;">We don't just set up products. We build Salesforce around how your business works, so every team sees more, does less by hand, and can grow without adding headcount to keep up.</p>
+        <ul class="sx-results">
+          {impact.map((r) => (
+            <li class="sx-result">
+              <div class="sx-result__art" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+              <p><strong>{r.b}</strong> {r.t}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sx-sec--tight" style="padding-bottom: clamp(72px, 9vw, 120px);">
+      <div class="wrap">
+        <div class="sx-close">
+          <p class="sx-eyebrow sx-eyebrow--light">Let's talk</p>
+          <h2 class="sx-h2">Implement Salesforce with confidence</h2>
+          <p>Start with a free 30-minute audit. You keep the written fix list whether or not you work with us.</p>
+          <p class="sx-actions">
+            <a href={site.booking} class="sx-btn sx-btn--white">Talk to a Salesforce expert</a>
+            <a href={`mailto:${site.email}`} class="sx-btn sx-btn--ghost">Email a question first</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

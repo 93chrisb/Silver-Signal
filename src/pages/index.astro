@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import WhatWeDo from '../components/WhatWeDo.astro';
+import '../styles/sections.css';
 
 /* Layout and writing pattern after spauldingridge.com: statement headline, proof strip,
    positioning line with three results, tabbed "what we do", platforms, FAQ, close. */
@@ -9,24 +11,6 @@ const results = [
   { b: 'Clarity', t: 'across your pipeline, cases and campaigns' },
   { b: 'Adoption', t: 'from teams who use Salesforce every day' },
   { b: 'Time', t: 'back from manual work and workarounds' },
-];
-
-const tabs = [
-  { id: 'assess', name: 'Assess', h: 'Assessing your Salesforce org and processes',
-    p: 'We review your setup, data and automation, find where leads and time are lost, and give you a written fix list, most valuable first.',
-    href: '/services/health-check', chip: 'Reviewing your org' },
-  { id: 'design', name: 'Design', h: 'Designing the right solution before anything is built',
-    p: 'We map how your teams sell, serve and market, then agree a fixed scope, timeline and price in writing.',
-    href: '/services/advisory', chip: 'Scoping the work' },
-  { id: 'build', name: 'Build', h: 'Building across Sales, Service, Marketing and Data Cloud',
-    p: 'Short sprints in a sandbox, with a demo at the end of each one, so you see progress every week.',
-    href: '/services/implementation-development', chip: 'Building in sprints' },
-  { id: 'automate', name: 'Automate', h: 'Putting AI to work with Agentforce',
-    p: 'AI agents that answer, book and qualify inside Salesforce, with a person approving anything that matters.',
-    href: '/services/agentforce', chip: 'Deploying agents' },
-  { id: 'support', name: 'Support', h: 'Supporting and improving it every month',
-    p: 'A monthly support plan, or a clean hand-back to your own admin with everything documented.',
-    href: '/services/managed-services', chip: 'Keeping it running' },
 ];
 
 const platformRows = [
@@ -81,7 +65,7 @@ const schema = [
         <h1><span class="hp-hero__light">Salesforce and AI consulting,</span> built around your business.</h1>
         <p class="hp-lede">We design, build and support Salesforce, from Sales Cloud to Agentforce.</p>
         <p class="hp-actions hp-hero__actions">
-          <a href={site.booking} class="hp-btn hp-btn--white">Book a free audit <span aria-hidden="true">›</span></a>
+          <a href={site.booking} class="hp-btn hp-btn--white">Start your journey <span aria-hidden="true">›</span></a>
           <a href="#services" class="hp-btn hp-btn--ghostlight">Our services</a>
         </p>
       </div>
@@ -98,63 +82,42 @@ const schema = [
     </section>
 
     <!-- 2. Positioning line and three results -->
-    <section class="hp-pos">
+    <section class="hp-pos sx">
       <div class="wrap">
         <p class="hp-pos__line">Silver Signal combines the focus of a boutique consultancy with the depth of a certified Salesforce team. <strong>The results:</strong></p>
-        <ul class="hp-results">
-          {results.map((r, i) => (
-            <li class={`hp-results__card hp-results__card--${i + 1}`}>
-              <span class="hp-results__icon" aria-hidden="true"></span>
+        <ul class="sx-results">
+          {results.map((r) => (
+            <li class="sx-result">
               <p><strong>{r.b}</strong> {r.t}</p>
+              <div class="sx-result__art" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
             </li>
           ))}
         </ul>
       </div>
     </section>
 
-    <!-- 3. What we do: tabs inside a navy panel -->
-    <section class="hp-do" id="services">
-      <div class="wrap">
-        <div class="hp-do__panel">
-          <p class="hp-eyebrow hp-eyebrow--light">What we do</p>
-          <h2>Silver Signal helps you get more from Salesforce by:</h2>
-          <div class="hp-tabs" role="tablist" aria-label="What we do">
-            {tabs.map((t, i) => (
-              <button class="hp-tabs__btn" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.name}</button>
-            ))}
-          </div>
-          {tabs.map((t, i) => (
-            <div class="hp-tabpanel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
-              <div class="hp-tabpanel__copy">
-                <p class="hp-eyebrow">{t.name}</p>
-                <h3>{t.h}</h3>
-                <p>{t.p}</p>
-                <a href={t.href} class="hp-more">Learn more <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="hp-tabpanel__art" aria-hidden="true">
-                <span class="hp-ring hp-ring--1"></span><span class="hp-ring hp-ring--2"></span><span class="hp-ring hp-ring--3"></span>
-                <span class="hp-core"></span>
-                <span class="hp-chip">{t.chip}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <WhatWeDo id="services" />
 
-    <!-- 4. Platforms -->
-    <section class="hp-plat">
+    <!-- 3b. Cloud applications teaser -->
+    <section class="sx sx-sec">
       <div class="wrap">
-        <p class="hp-eyebrow hp-eyebrow--center">Our platforms</p>
-        <h2 class="hp-center">The right Salesforce products, connected to the tools you already use.</h2>
-      </div>
-      {platformRows.map((row, r) => (
-        <div class="hp-plat__row">
-          <div class={`hp-plat__track${r === 1 ? ' hp-plat__track--rev' : ''}`}>
-            {[...row, ...row].map((n, i) => <span class="hp-plat__tile" aria-hidden={i >= row.length ? 'true' : undefined}>{n}</span>)}
+        <div class="sx-split">
+          <div>
+            <p class="sx-eyebrow">Cloud applications</p>
+            <h2 class="sx-h2">Salesforce, end to end</h2>
+          </div>
+          <div>
+            <p class="sx-intro" style="margin-bottom: 1.6rem;">Sales, service, marketing, data and AI on one platform. We set up the products you need, connect them properly, and keep them running.</p>
+            <p class="sx-actions">
+              <a href="/salesforce" class="sx-btn sx-btn--navy">Explore our Salesforce practice <span aria-hidden="true">›</span></a>
+              <a href="/business-transformation" class="sx-more">Business transformation <span aria-hidden="true">→</span></a>
+            </p>
           </div>
         </div>
-      ))}
+        <ul class="sx-checks">
+          {['Sales Cloud', 'Service Cloud', 'Marketing Cloud', 'Data 360 (Data Cloud)', 'Agentforce', 'Experience Cloud', 'Service Cloud Voice', 'Revenue Cloud and CPQ'].map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
     </section>
 
     <!-- 5. FAQ -->
@@ -192,42 +155,24 @@ const schema = [
   </div>
 </Base>
 
-<script>
-  // Tabs: click or use arrow keys to switch panels
-  document.querySelectorAll('.hp-tabs').forEach((list) => {
-    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
-    const show = (tab) => {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !on;
-      });
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(t));
-      t.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-        show(next); next.focus();
-      });
-    });
-  });
-</script>
 
 <style>
   /* Homepage only: header sits on the dark hero */
   :global(.hdr) { background: #020507 !important; border-bottom-color: rgba(165,199,224,.10) !important; }
   :global(.hdr__brand), :global(.hdr__brand:hover) { color: #fff !important; }
   :global(.hdr__name .grad) { color: #539AC1 !important; }
-  :global(.hdr__pill) { background: rgba(217,234,246,.07) !important; border: 1px solid rgba(165,199,224,.14); }
-  :global(.hdr__pill > a), :global(.drop__top) { color: #D9EAF6 !important; }
-  :global(.hdr__pill > a:hover), :global(.drop__top:hover), :global(.hdr__pill a[aria-current="page"]) { color: #fff !important; }
+  :global(.mega__top) { color: #D9EAF6 !important; }
+  :global(.mega:hover .mega__top), :global(.mega__top[aria-current="page"]) { color: #fff !important; }
+  :global(.hdr__search) { background: rgba(217,234,246,.12) !important; }
+  :global(.hdr__search:hover) { background: rgba(217,234,246,.22) !important; }
+  :global(.hdr__cta) { background: #fff !important; color: #0F1E33 !important; }
+  :global(.hdr__cta:hover) { background: #D9EAF6 !important; }
   :global(.hdr__burger span) { background: #D9EAF6 !important; }
-  :global(.hdr__cta) { background: transparent !important; color: #fff !important; border-color: rgba(165,199,224,.45) !important; }
-  :global(.hdr__cta:hover) { background: rgba(217,234,246,.1) !important; color: #fff !important; }
-  @media (max-width: 980px) { :global(.drop__menu a) { color: #D9EAF6 !important; } :global(.drop__menu a:hover) { background: transparent !important; color: #fff !important; } }
+  @media (max-width: 1080px) {
+    :global(.mega__link), :global(.mega__app), :global(.mega__all), :global(.mega__h) { color: #D9EAF6 !important; }
+    :global(.mega__all span) { color: #0F1E33 !important; }
+    :global(.mega__link:hover), :global(.mega__app:hover) { background: rgba(217,234,246,.08) !important; }
+  }
 
   .hp {
     --ink: #020507; --navy: #0F1E33; --deep: #033051; --mid: #0D4669; --blue: #235D94;
@@ -264,9 +209,9 @@ const schema = [
       var(--ink);
     padding-top: clamp(88px, 11vw, 140px);
   }
-  .hp-hero h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 auto 1.4rem; max-width: 26ch; }
+  .hp-hero h1 { color: #fff; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 auto 1.4rem; max-width: 26ch; }
   .hp-hero__light { display: block; font-weight: 400; color: var(--ice); }
-  .hp-hero .hp-lede { font-size: 1.15rem; line-height: 1.6; color: var(--pale); margin: 0 auto 2.2rem; max-width: 32em; }
+  .hp-hero .hp-lede { font-size: 1.25rem; line-height: 1.6; color: var(--pale); margin: 0 auto 2.2rem; max-width: 32em; }
   .hp-hero__actions { justify-content: center; }
   .hp-hero .hp-btn:focus-visible { outline-color: #fff; }
   .hp-hero__proof { margin-top: clamp(64px, 8vw, 96px); padding-bottom: 40px; }
@@ -280,7 +225,7 @@ const schema = [
   /* 2. Positioning + results */
   .hp-pos { padding-block: clamp(80px, 10vw, 120px); }
   .hp-pos__line { text-align: center; font-family: var(--font-sans); font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.4; font-weight: 500;
-                  margin: 0 auto 3rem; max-width: 30em;
+                  margin: 0 auto 3.4rem; max-width: 34em;
                   background: linear-gradient(90deg, var(--sky), var(--blue) 45%, var(--ss-navy)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hp-pos__line strong { font-weight: 700; }
   .hp-results { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 1rem; max-width: 1000px; }

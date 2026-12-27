@@ -1,0 +1,177 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatWeDo from '../../components/WhatWeDo.astro';
+import { site } from '../../data/site';
+import '../../styles/sections.css';
+
+const results = [
+  { b: 'Clarity', t: 'across your pipeline, cases and campaigns' },
+  { b: 'Adoption', t: 'from teams who use Salesforce every day' },
+  { b: 'Time', t: 'back from manual work and workarounds' },
+];
+
+const expertise = [
+  { id: 'sales', name: 'Sales', href: '/services/implementation-development', items: [
+    { h: 'Pipeline and forecasting', p: 'Clear stages and forecasts your leadership can rely on, built from data your team actually enters.' },
+    { h: 'Lead routing', p: 'Every new enquiry reaches the right person quickly, with automatic follow-ups if nobody picks it up.' },
+    { h: 'Quoting and approvals', p: 'Accurate quotes and approvals in Salesforce, without spreadsheets or email chains.' },
+  ] },
+  { id: 'service', name: 'Service', href: '/services/implementation-development', items: [
+    { h: 'Case management', p: 'Every customer request tracked from first contact to resolution, with clear owners and response targets.' },
+    { h: 'Contact centre', p: 'Service Cloud Voice puts calls, transcripts and cases in one place, so nothing gets lost between systems.' },
+    { h: 'Self-service', p: 'Portals and knowledge articles that let customers find answers without waiting in a queue.' },
+  ] },
+  { id: 'marketing', name: 'Marketing', href: '/services/implementation-development', items: [
+    { h: 'Journeys', p: 'Automated emails and messages that respond to what each customer does, not a fixed send date.' },
+    { h: 'Segmentation', p: 'Audiences built from clean, joined-up data, so the right people get the right message.' },
+    { h: 'Attribution', p: 'Each campaign traced to the enquiries and revenue it produced, so budget goes where it works.' },
+  ] },
+];
+
+const industries = [
+  { h: 'Financial services', p: 'Client onboarding, service requests and reporting that stands up to review.', i: 'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18' },
+  { h: 'Healthcare', p: 'Patient and member service, bookings and secure case handling.', i: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z' },
+  { h: 'Retail and ecommerce', p: 'Marketing Cloud journeys, customer service and loyalty data in one view.', i: 'M4 5h2l2 10h10l2-7H7M9 20h.01M17 20h.01' },
+  { h: 'Technology and SaaS', p: 'Sales Cloud, quote-to-cash and product usage connected to the CRM.', i: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4' },
+  { h: 'Professional services', p: 'Client intake, project pipelines and reporting across the firm.', i: 'M4 8h16v11H4zM9 8V5h6v3' },
+  { h: 'Legal', p: 'Intake, case pipelines and marketing attribution for growing firms.', i: 'M12 4v16M5 8h14M7 8l-3 6h6zM17 8l-3 6h6z' },
+];
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Business transformation', item: `${site.url}/business-transformation/` },
+    ],
+  },
+];
+---
+<Base
+  title="Business Transformation with Salesforce and AI | Silver Signal"
+  description="We help growing businesses run better on Salesforce: sales, service and marketing on one platform, clean data, and AI that does real work. Start with a free audit."
+  schema={schema}
+>
+  <div class="sx">
+    <section class="sx-hero sx-hero--center">
+      <div class="wrap">
+        <p class="sx-eyebrow sx-eyebrow--light">Business transformation</p>
+        <h1><span class="sx-hero__light">Run your business better</span> with Salesforce and AI</h1>
+        <p class="sx-hero__lede">We help growing businesses get more from the systems they already pay for.</p>
+        <p class="sx-actions">
+          <a href={site.booking} class="sx-btn sx-btn--white">Start your journey <span aria-hidden="true">›</span></a>
+        </p>
+      </div>
+    </section>
+
+    <section class="sx-sec">
+      <div class="wrap">
+        <p class="sx-h2 sx-center" style="font-family: var(--font-sans); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2rem); max-width: 30ch; margin-bottom: 3rem;">We help sales, service and marketing teams work from one platform. Align your organisation to achieve:</p>
+        <ul class="sx-results">
+          {results.map((r) => (
+            <li class="sx-result">
+              <p><strong>{r.b}</strong> {r.t}</p>
+              <div class="sx-result__art" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <WhatWeDo id="how" eyebrow="Business transformation services" heading="What we do" />
+
+    <section class="sx-sec sx-wash" id="expertise">
+      <div class="wrap">
+        <p class="sx-eyebrow">Our expertise</p>
+        <h2 class="sx-h2">Expertise across sales, service and marketing</h2>
+        <p class="sx-intro" style="margin-bottom: 2.4rem;">We work across the parts of your business that deal with customers, so every team works from the same data:</p>
+        <div class="bt-tabs" role="tablist" aria-label="Our expertise">
+          {expertise.map((e, i) => <button class="bt-tab" role="tab" id={`ex-tab-${e.id}`} aria-controls={`ex-panel-${e.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{e.name}</button>)}
+        </div>
+        {expertise.map((e, i) => (
+          <div class="bt-panel" role="tabpanel" id={`ex-panel-${e.id}`} aria-labelledby={`ex-tab-${e.id}`} hidden={i !== 0}>
+            <div class="sx-cards sx-cards--3">
+              {e.items.map((it) => <div class="sx-card"><h3>{it.h}</h3><p>{it.p}</p></div>)}
+            </div>
+            <p style="margin-top: 1.6rem;"><a href={e.href} class="sx-more">Explore {e.name.toLowerCase()} <span aria-hidden="true">→</span></a></p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sx-sec">
+      <div class="wrap">
+        <div class="sx-split">
+          <div>
+            <p class="sx-eyebrow">Data-driven decisions</p>
+            <h2 class="sx-h2">Move from data to action</h2>
+          </div>
+          <p class="sx-intro">Good decisions need data people trust. We clean up and connect your customer data, then turn it into reporting and AI your teams can use every day. Our approach has three parts:</p>
+        </div>
+        <ol class="sx-pillars">
+          <li><h3>Clean and connect</h3><p>Merge duplicates, fix fields that mean different things, and join data across your systems.</p></li>
+          <li><h3>Report with confidence</h3><p>Dashboards that answer the questions leadership actually asks, from numbers everyone agrees on.</p></li>
+          <li><h3>Put AI to work</h3><p>Agentforce agents built on data you can trust, doing real work with a person in charge.</p></li>
+        </ol>
+        <p style="margin-top: 2rem;"><a href="/services/revenue-engine-build" class="sx-more">Learn more <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="sx-sec sx-wash" id="industries">
+      <div class="wrap">
+        <p class="sx-eyebrow sx-center">Industries</p>
+        <h2 class="sx-h2 sx-center">Who we work with</h2>
+        <p class="sx-intro sx-center" style="margin-bottom: 3rem;">Mid-size businesses that already run on Salesforce, or are about to, and want it to work harder.</p>
+        <div class="sx-cards sx-cards--3">
+          {industries.map((d) => (
+            <div class="sx-card">
+              <span class="sx-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d.i} /></svg></span>
+              <h3>{d.h}</h3>
+              <p>{d.p}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sx-sec--tight" style="padding-bottom: clamp(72px, 9vw, 120px);">
+      <div class="wrap">
+        <div class="sx-close">
+          <p class="sx-eyebrow sx-eyebrow--light">Start your journey</p>
+          <h2 class="sx-h2">See where your Salesforce stands</h2>
+          <p>A free 30-minute audit and a written fix list, most valuable first.</p>
+          <p class="sx-actions">
+            <a href={site.booking} class="sx-btn sx-btn--white">Book the free audit</a>
+            <a href="/services" class="sx-btn sx-btn--ghost">See all services</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[role="tablist"][aria-label="Our expertise"]').forEach((list) => {
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const show = (tab: HTMLButtonElement) => tabs.forEach((t) => {
+      const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(t.getAttribute('aria-controls') || ''); if (p) p.hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; show(n); n.focus();
+      });
+    });
+  });
+</script>
+
+<style>
+  .bt-tabs { display: inline-flex; gap: .25rem; padding: 6px; border-radius: 999px; background: #fff; border: 1px solid #E1E8F1; margin-bottom: 1.6rem; }
+  .bt-tab { font: inherit; font-weight: 500; font-size: 1rem; color: var(--ss-navy); background: transparent; border: 0; border-radius: 999px; padding: 10px 24px; cursor: pointer; }
+  .bt-tab:hover { background: var(--ss-mist); }
+  .bt-tab[aria-selected="true"] { background: var(--ss-navy); color: #fff; font-weight: 600; }
+  .bt-tab:focus-visible { outline: 3px solid var(--ss-blue-2); outline-offset: 3px; }
+  .bt-panel[hidden] { display: none; }
+</style>

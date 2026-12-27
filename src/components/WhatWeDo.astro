@@ -1,0 +1,106 @@
+---
+/* Tabbed "what we do" panel: Assess, Design, Build, Automate, Support */
+interface Props { id?: string; eyebrow?: string; heading?: string; }
+const { id = 'how', eyebrow = 'What we do', heading = 'Silver Signal helps you get more from Salesforce by:' } = Astro.props;
+
+const tabs = [
+  { id: 'assess', name: 'Assess', h: 'Assessing your Salesforce org and processes',
+    p: 'We review your setup, data and automation, find where leads and time are lost, and give you a written fix list, most valuable first.',
+    href: '/services/health-check', chip: 'Reviewing your org' },
+  { id: 'design', name: 'Design', h: 'Designing the right solution before anything is built',
+    p: 'We map how your teams sell, serve and market, then agree a fixed scope, timeline and price in writing.',
+    href: '/services/advisory', chip: 'Scoping the work' },
+  { id: 'build', name: 'Build', h: 'Building across Sales, Service, Marketing and Data Cloud',
+    p: 'Short sprints in a sandbox, with a demo at the end of each one, so you see progress every week.',
+    href: '/services/implementation-development', chip: 'Building in sprints' },
+  { id: 'automate', name: 'Automate', h: 'Putting AI to work with Agentforce',
+    p: 'AI agents that answer, book and qualify inside Salesforce, with a person approving anything that matters.',
+    href: '/services/agentforce', chip: 'Deploying agents' },
+  { id: 'support', name: 'Support', h: 'Supporting and improving it every month',
+    p: 'A monthly support plan, or a clean hand-back to your own admin with everything documented.',
+    href: '/services/managed-services', chip: 'Keeping it running' },
+];
+---
+<section class="wwd" id={id}>
+  <div class="wrap">
+    <div class="wwd__panel">
+      <p class="wwd__eyebrow">{eyebrow}</p>
+      <h2>{heading}</h2>
+      <div class="wwd__tabs" role="tablist" aria-label={eyebrow}>
+        {tabs.map((t, i) => (
+          <button class="wwd__tab" role="tab" id={`${id}-tab-${t.id}`} aria-controls={`${id}-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.name}</button>
+        ))}
+      </div>
+      {tabs.map((t, i) => (
+        <div class="wwd__card" role="tabpanel" id={`${id}-panel-${t.id}`} aria-labelledby={`${id}-tab-${t.id}`} hidden={i !== 0}>
+          <div class="wwd__copy">
+            <p class="wwd__label">{t.name}</p>
+            <h3>{t.h}</h3>
+            <p>{t.p}</p>
+            <a href={t.href} class="wwd__more">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="wwd__art" aria-hidden="true">
+            <span class="r r1"></span><span class="r r2"></span><span class="r r3"></span>
+            <span class="core"></span>
+            <span class="chip">{t.chip}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.wwd__tabs').forEach((list) => {
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const show = (tab: HTMLButtonElement) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        show(next); next.focus();
+      });
+    });
+  });
+</script>
+
+<style>
+  .wwd { padding-block: clamp(24px, 4vw, 48px); }
+  .wwd__panel { border-radius: 32px; padding: clamp(40px, 6vw, 80px); color: #fff;
+                background: radial-gradient(ellipse 60% 60% at 100% 100%, rgba(35,93,148,.6), transparent 70%), #0F1E33; }
+  .wwd__eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #A5C7E0; margin: 0 0 1rem; }
+  .wwd h2 { font-family: var(--font-sans); font-weight: 600; color: #fff; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.15; letter-spacing: -.02em; max-width: 20ch; margin: 0 0 2.4rem; }
+  .wwd__tabs { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: 6px; border-radius: 999px; background: rgba(217,234,246,.08); border: 1px solid rgba(165,199,224,.14); margin-bottom: 1.8rem; }
+  .wwd__tab { font: inherit; font-weight: 500; font-size: 1rem; color: #D9EAF6; background: transparent; border: 0; border-radius: 999px; padding: 10px 22px; cursor: pointer; }
+  .wwd__tab:hover { color: #fff; background: rgba(217,234,246,.08); }
+  .wwd__tab[aria-selected="true"] { background: #fff; color: var(--ss-navy); font-weight: 600; }
+  .wwd__tab:focus-visible, .wwd__more:focus-visible { outline: 3px solid var(--ss-blue-2); outline-offset: 3px; }
+  .wwd__card { background: #fff; border-radius: 24px; padding: clamp(20px, 3vw, 32px); display: grid; gap: 2rem; align-items: center; color: var(--ss-navy); }
+  .wwd__card[hidden] { display: none; }
+  @media (min-width: 900px) { .wwd__card { grid-template-columns: 1fr 1fr; } }
+  .wwd__copy { padding: clamp(8px, 2.5vw, 32px); }
+  .wwd__label { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8A99AD; margin: 0 0 1rem; }
+  .wwd h3 { font-family: var(--font-sans); font-weight: 600; color: var(--ss-navy); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; margin: 0 0 1rem; }
+  .wwd__copy p:not(.wwd__label) { color: var(--ss-body); line-height: 1.7; margin: 0 0 1.6rem; font-size: 1.08rem; max-width: 34em; }
+  .wwd__more { font-weight: 600; color: var(--ss-navy); text-decoration: none; display: inline-flex; gap: .55rem; align-items: center; border-radius: 4px; }
+  .wwd__more span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #D9EAF6; color: var(--ss-navy); font-size: .85rem; }
+  .wwd__more:hover { color: var(--ss-blue); }
+  .wwd__art { position: relative; min-height: 340px; border-radius: 20px; overflow: hidden; display: grid; place-items: center;
+              background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(165,199,224,.85), transparent 70%), linear-gradient(180deg, #0F1E33, #235D94); }
+  .r { position: absolute; border-radius: 50%; border: 1px solid rgba(217,234,246,.35); }
+  .r1 { width: 130px; height: 130px; } .r2 { width: 240px; height: 240px; } .r3 { width: 360px; height: 360px; border-color: rgba(217,234,246,.18); }
+  .core { position: relative; width: 68px; height: 68px; border-radius: 50%; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); }
+  .core::after { content: ""; position: absolute; inset: 24px; border-radius: 4px; background: #fff; transform: rotate(45deg); }
+  .chip { position: absolute; left: calc(50% + 50px); top: calc(50% - 16px); white-space: nowrap; padding: 6px 12px; border-radius: 999px; font-size: .85rem;
+          color: #fff; background: rgba(2,5,7,.35); border: 1px solid rgba(217,234,246,.4); backdrop-filter: blur(4px); }
+  @media (max-width: 600px) { .chip { left: 50%; top: calc(50% + 46px); transform: translateX(-50%); } .wwd__art { min-height: 260px; } }
+</style>
